@@ -1,14 +1,213 @@
 {
-  "generado": "2026-11-28T03:26:10.341379+00:00",
-  "fecha_datos": "2026-11-27",
+  "generado": "2026-12-01T10:04:48.531364+00:00",
+  "fecha_datos": "2026-11-30",
   "es_demo": false,
   "regimen": {
-    "alcista": false,
-    "spy": 728.32,
-    "sma200": 730.98,
-    "distancia_pct": -0.36
+    "alcista": true,
+    "spy": 732.92,
+    "sma200": 731.27,
+    "distancia_pct": 0.23
   },
-  "senales": [],
+  "senales": [
+    {
+      "ticker": "VEEV",
+      "precio_ref": 264.85,
+      "stop": 240.17,
+      "rsi": 21.7,
+      "atr": 9.87,
+      "roc": 40.4,
+      "sma200": 217.87,
+      "sma50": 293.41,
+      "vol_dolar_m": 430.0,
+      "ranking": 1,
+      "fundamental": {
+        "sector": "Healthcare",
+        "per": 43.4,
+        "cap_b": 42.9,
+        "margen_pct": 29.3
+      },
+      "num_candidatos": 9,
+      "acciones": 1.95,
+      "importe": 516.46,
+      "riesgo_eur": 48.12
+    },
+    {
+      "ticker": "MDT",
+      "precio_ref": 94.74,
+      "stop": 88.27,
+      "rsi": 10.7,
+      "atr": 2.59,
+      "roc": 30.3,
+      "sma200": 87.11,
+      "sma50": 94.93,
+      "vol_dolar_m": 842.0,
+      "ranking": 2,
+      "fundamental": {
+        "sector": "Healthcare",
+        "per": 23.3,
+        "cap_b": 121.2,
+        "margen_pct": 17.5
+      },
+      "num_candidatos": 9,
+      "acciones": 7.42,
+      "importe": 702.97,
+      "riesgo_eur": 48.04
+    },
+    {
+      "ticker": "VRTX",
+      "precio_ref": 517.73,
+      "stop": 467.17,
+      "rsi": 30.0,
+      "atr": 20.22,
+      "roc": 18.1,
+      "sma200": 486.78,
+      "sma50": 525.66,
+      "vol_dolar_m": 886.0,
+      "ranking": 3,
+      "fundamental": {
+        "sector": "Healthcare",
+        "per": 33.3,
+        "cap_b": 131.3,
+        "margen_pct": 30.7
+      },
+      "num_candidatos": 9,
+      "acciones": 0.95,
+      "importe": 491.84,
+      "riesgo_eur": 48.03
+    },
+    {
+      "ticker": "J",
+      "precio_ref": 144.66,
+      "stop": 132.1,
+      "rsi": 25.8,
+      "atr": 5.02,
+      "roc": 17.9,
+      "sma200": 134.94,
+      "sma50": 146.9,
+      "vol_dolar_m": 157.0,
+      "ranking": 4,
+      "fundamental": {
+        "sector": "Industrials",
+        "per": 42.5,
+        "cap_b": 16.8,
+        "margen_pct": 2.4
+      },
+      "num_candidatos": 9,
+      "acciones": 3.82,
+      "importe": 552.6,
+      "riesgo_eur": 47.97
+    },
+    {
+      "ticker": "WST",
+      "precio_ref": 370.77,
+      "stop": 341.48,
+      "rsi": 26.2,
+      "atr": 11.72,
+      "roc": 17.4,
+      "sma200": 328.65,
+      "sma50": 388.09,
+      "vol_dolar_m": 299.6,
+      "ranking": 5,
+      "fundamental": {
+        "sector": "Healthcare",
+        "per": 41.6,
+        "cap_b": 25.8,
+        "margen_pct": 18.8
+      },
+      "num_candidatos": 9,
+      "acciones": 1.64,
+      "importe": 608.06,
+      "riesgo_eur": 48.04
+    },
+    {
+      "ticker": "KDP",
+      "precio_ref": 34.11,
+      "stop": 31.27,
+      "rsi": 23.3,
+      "atr": 1.14,
+      "roc": 14.6,
+      "sma200": 30.49,
+      "sma50": 33.98,
+      "vol_dolar_m": 859.5,
+      "ranking": 6,
+      "fundamental": {
+        "sector": "Consumer Defensive",
+        "per": 30.7,
+        "cap_b": 48.7,
+        "margen_pct": 7.1
+      },
+      "num_candidatos": 9,
+      "acciones": 16.89,
+      "importe": 576.12,
+      "riesgo_eur": 48.03
+    },
+    {
+      "ticker": "BF-B",
+      "precio_ref": 28.31,
+      "stop": 25.98,
+      "rsi": 23.3,
+      "atr": 0.93,
+      "roc": 14.5,
+      "sma200": 26.96,
+      "sma50": 28.4,
+      "vol_dolar_m": 75.0,
+      "ranking": 7,
+      "fundamental": {
+        "sector": "Consumer Defensive",
+        "per": 18.3,
+        "cap_b": 13.0,
+        "margen_pct": 18.4
+      },
+      "num_candidatos": 9,
+      "acciones": 20.65,
+      "importe": 584.6,
+      "riesgo_eur": 48.02
+    },
+    {
+      "ticker": "KR",
+      "precio_ref": 67.06,
+      "stop": 62.35,
+      "rsi": 29.7,
+      "atr": 1.88,
+      "roc": 10.4,
+      "sma200": 63.33,
+      "sma50": 64.46,
+      "vol_dolar_m": 404.4,
+      "ranking": 8,
+      "fundamental": {
+        "sector": "Consumer Defensive",
+        "per": 37.3,
+        "cap_b": 39.6,
+        "margen_pct": 0.7
+      },
+      "num_candidatos": 9,
+      "acciones": 10.2,
+      "importe": 684.01,
+      "riesgo_eur": 48.03
+    },
+    {
+      "ticker": "EBAY",
+      "precio_ref": 109.39,
+      "stop": 99.18,
+      "rsi": 19.9,
+      "atr": 4.08,
+      "roc": -0.6,
+      "sma200": 106.5,
+      "sma50": 115.95,
+      "vol_dolar_m": 524.6,
+      "ranking": 9,
+      "fundamental": {
+        "sector": "Consumer Cyclical",
+        "per": 23.0,
+        "cap_b": 48.0,
+        "margen_pct": 16.9
+      },
+      "num_candidatos": 9,
+      "acciones": 4.7,
+      "importe": 514.13,
+      "riesgo_eur": 47.97
+    }
+  ],
   "parametros_pullback": {
     "riesgo_por_op": 0.01,
     "atr_multiplo_stop": 2.5,
@@ -18,20 +217,50 @@
     "max_dias_posicion": 15
   },
   "cartera": {
-    "equity": 4818.29,
-    "cash": 4271.29,
+    "equity": 4802.08,
+    "cash": 2520.11,
     "capital_inicial": 5000.0,
-    "retorno_pct": -3.63,
+    "retorno_pct": -3.96,
     "posiciones": [
       {
         "ticker": "VEEV",
         "fecha": "2026-11-18",
         "precio": 277.34,
-        "precio_actual": 271.6,
+        "precio_actual": 264.85,
         "acciones": 2.014,
         "stop": 253.49,
-        "pnl_pct": -2.07,
-        "dias": 7
+        "pnl_pct": -4.5,
+        "dias": 8
+      },
+      {
+        "ticker": "MDT",
+        "fecha": "2026-11-30",
+        "precio": 94.79,
+        "precio_actual": 94.74,
+        "acciones": 7.4214,
+        "stop": 88.27,
+        "pnl_pct": -0.05,
+        "dias": 0
+      },
+      {
+        "ticker": "VRTX",
+        "fecha": "2026-11-30",
+        "precio": 517.99,
+        "precio_actual": 517.73,
+        "acciones": 0.9503,
+        "stop": 467.17,
+        "pnl_pct": -0.05,
+        "dias": 0
+      },
+      {
+        "ticker": "J",
+        "fecha": "2026-11-30",
+        "precio": 144.73,
+        "precio_actual": 144.66,
+        "acciones": 3.8259,
+        "stop": 132.1,
+        "pnl_pct": -0.05,
+        "dias": 0
       }
     ],
     "cerradas": [
@@ -564,24 +793,28 @@
       {
         "d": "2026-11-27",
         "v": 4818.29
+      },
+      {
+        "d": "2026-11-30",
+        "v": 4802.08
       }
     ],
     "ultimo_rebalanceo": null
   },
   "cartera_momentum": {
-    "equity": 3739.45,
+    "equity": 3214.31,
     "cash": 3181.77,
     "capital_inicial": 5000.0,
-    "retorno_pct": -25.21,
+    "retorno_pct": -35.71,
     "posiciones": [
       {
         "ticker": "SNDK",
         "fecha": "2026-08-20",
         "precio": 1539.71,
-        "precio_actual": 1539.71,
+        "precio_actual": 89.83,
         "acciones": 0.3622,
         "stop": 0,
-        "pnl_pct": 0.0,
+        "pnl_pct": -94.17,
         "dias": 0
       }
     ],
@@ -1043,6 +1276,10 @@
       {
         "d": "2026-11-27",
         "v": 3739.45
+      },
+      {
+        "d": "2026-11-30",
+        "v": 3214.31
       }
     ],
     "ultimo_rebalanceo": "2026-11-23"
