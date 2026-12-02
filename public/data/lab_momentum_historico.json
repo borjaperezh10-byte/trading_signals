@@ -1,0 +1,524 @@
+{
+  "universo": {
+    "modo": "historico",
+    "composicion_hasta": "2026-08-18",
+    "cobertura_disenyo": {
+      "media": 0.9831,
+      "minima": 0.96,
+      "invisibles": 14
+    },
+    "cobertura_validacion": {
+      "media": 0.9992,
+      "minima": 0.9934,
+      "invisibles": 3
+    }
+  },
+  "spy_disenyo": [
+    0.1484734327044288,
+    -0.3371725386608829
+  ],
+  "spy_validacion": [
+    0.10704284573495437,
+    -0.24496387186503066
+  ],
+  "resultados": [
+    {
+      "nombre": "6m|n10|c1.5|inv_|reg",
+      "disenyo": {
+        "ops": 316.0,
+        "final": 8806.5433,
+        "cagr": 0.0843,
+        "dd": -0.2599,
+        "pf": 1.4202,
+        "win": 0.5229,
+        "sharpe": 0.5009,
+        "dias": 71.0556,
+        "rot": 45.1738,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 193.0,
+        "final": 10266.2844,
+        "cagr": 0.1577,
+        "dd": -0.4576,
+        "pf": 1.6725,
+        "win": 0.5246,
+        "sharpe": 0.6027,
+        "dias": 75.6339,
+        "rot": 39.2939,
+        "peor_dia": 0.1431
+      },
+      "config": {
+        "capital_inicial": 5000.0,
+        "lookback": 126,
+        "gap": 21,
+        "momentum_absoluto": true,
+        "n_cartera": 10,
+        "colchon": 1.5,
+        "ponderacion": "inv_vol",
+        "dias_rebalanceo": 21,
+        "take_profit": null,
+        "stop_catastrofe": null,
+        "usar_regimen": true,
+        "sma_tendencia": 200,
+        "precio_minimo": 10.0,
+        "volumen_dolar_min": 10000000,
+        "comision_pct": 0.001,
+        "slippage_pct": 0.0005
+      }
+    },
+    {
+      "nombre": "6m|n10|c1.0|inv_|reg",
+      "disenyo": {
+        "ops": 381.0,
+        "final": 8470.2261,
+        "cagr": 0.0783,
+        "dd": -0.2631,
+        "pf": 1.3655,
+        "win": 0.5445,
+        "sharpe": 0.4757,
+        "dias": 58.5202,
+        "rot": 54.4659,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 236.0,
+        "final": 9345.1328,
+        "cagr": 0.1358,
+        "dd": -0.4121,
+        "pf": 1.3594,
+        "win": 0.5265,
+        "sharpe": 0.5469,
+        "dias": 60.9823,
+        "rot": 48.0485,
+        "peor_dia": 0.1351
+      },
+      "config": {
+        "capital_inicial": 5000.0,
+        "lookback": 126,
+        "gap": 21,
+        "momentum_absoluto": true,
+        "n_cartera": 10,
+        "colchon": 1.0,
+        "ponderacion": "inv_vol",
+        "dias_rebalanceo": 21,
+        "take_profit": null,
+        "stop_catastrofe": null,
+        "usar_regimen": true,
+        "sma_tendencia": 200,
+        "precio_minimo": 10.0,
+        "volumen_dolar_min": 10000000,
+        "comision_pct": 0.001,
+        "slippage_pct": 0.0005
+      }
+    },
+    {
+      "nombre": "6m|n15|c1.5|inv_|reg",
+      "disenyo": {
+        "ops": 464.0,
+        "final": 8484.0477,
+        "cagr": 0.0785,
+        "dd": -0.2692,
+        "pf": 1.3711,
+        "win": 0.5234,
+        "sharpe": 0.4959,
+        "dias": 72.6659,
+        "rot": 66.3311,
+        "peor_dia": 0.0513
+      },
+      "validacion": {
+        "ops": 288.0,
+        "final": 9002.5479,
+        "cagr": 0.1272,
+        "dd": -0.345,
+        "pf": 1.5395,
+        "win": 0.5092,
+        "sharpe": 0.5523,
+        "dias": 75.8315,
+        "rot": 58.6355,
+        "peor_dia": 0.1304
+      },
+      "config": {
+        "capital_inicial": 5000.0,
+        "lookback": 126,
+        "gap": 21,
+        "momentum_absoluto": true,
+        "n_cartera": 15,
+        "colchon": 1.5,
+        "ponderacion": "inv_vol",
+        "dias_rebalanceo": 21,
+        "take_profit": null,
+        "stop_catastrofe": null,
+        "usar_regimen": true,
+        "sma_tendencia": 200,
+        "precio_minimo": 10.0,
+        "volumen_dolar_min": 10000000,
+        "comision_pct": 0.001,
+        "slippage_pct": 0.0005
+      }
+    },
+    {
+      "nombre": "6m|n15|c1.0|inv_|reg",
+      "disenyo": {
+        "ops": 560.0,
+        "final": 7987.3021,
+        "cagr": 0.0693,
+        "dd": -0.2655,
+        "pf": 1.3318,
+        "win": 0.5284,
+        "sharpe": 0.4526,
+        "dias": 60.0862,
+        "rot": 80.0548,
+        "peor_dia": 0.0565
+      },
+      "validacion": {
+        "ops": 350.0,
+        "final": 8938.8532,
+        "cagr": 0.1256,
+        "dd": -0.3509,
+        "pf": 1.409,
+        "win": 0.5104,
+        "sharpe": 0.5595,
+        "dias": 61.5313,
+        "rot": 71.2584,
+        "peor_dia": 0.1283
+      },
+      "config": {
+        "capital_inicial": 5000.0,
+        "lookback": 126,
+        "gap": 21,
+        "momentum_absoluto": true,
+        "n_cartera": 15,
+        "colchon": 1.0,
+        "ponderacion": "inv_vol",
+        "dias_rebalanceo": 21,
+        "take_profit": null,
+        "stop_catastrofe": null,
+        "usar_regimen": true,
+        "sma_tendencia": 200,
+        "precio_minimo": 10.0,
+        "volumen_dolar_min": 10000000,
+        "comision_pct": 0.001,
+        "slippage_pct": 0.0005
+      }
+    },
+    {
+      "nombre": "6m|n15|c1.5|igua|reg",
+      "disenyo": {
+        "ops": 464.0,
+        "final": 8377.6415,
+        "cagr": 0.0766,
+        "dd": -0.2962,
+        "pf": 1.2887,
+        "win": 0.5234,
+        "sharpe": 0.4735,
+        "dias": 72.6659,
+        "rot": 66.3311,
+        "peor_dia": 0.0521
+      },
+      "validacion": {
+        "ops": 288.0,
+        "final": 9654.3009,
+        "cagr": 0.1433,
+        "dd": -0.3552,
+        "pf": 1.4678,
+        "win": 0.5092,
+        "sharpe": 0.5815,
+        "dias": 75.8315,
+        "rot": 58.6355,
+        "peor_dia": 0.1332
+      },
+      "config": {
+        "capital_inicial": 5000.0,
+        "lookback": 126,
+        "gap": 21,
+        "momentum_absoluto": true,
+        "n_cartera": 15,
+        "colchon": 1.5,
+        "ponderacion": "igual",
+        "dias_rebalanceo": 21,
+        "take_profit": null,
+        "stop_catastrofe": null,
+        "usar_regimen": true,
+        "sma_tendencia": 200,
+        "precio_minimo": 10.0,
+        "volumen_dolar_min": 10000000,
+        "comision_pct": 0.001,
+        "slippage_pct": 0.0005
+      }
+    }
+  ],
+  "take_profit": [
+    {
+      "variante": "sin take profit",
+      "disenyo": {
+        "ops": 316.0,
+        "final": 8806.5433,
+        "cagr": 0.0843,
+        "dd": -0.2599,
+        "pf": 1.4202,
+        "win": 0.5229,
+        "sharpe": 0.5009,
+        "dias": 71.0556,
+        "rot": 45.1738,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 193.0,
+        "final": 10266.2844,
+        "cagr": 0.1577,
+        "dd": -0.4576,
+        "pf": 1.6725,
+        "win": 0.5246,
+        "sharpe": 0.6027,
+        "dias": 75.6339,
+        "rot": 39.2939,
+        "peor_dia": 0.1431
+      }
+    },
+    {
+      "variante": "TP +15%",
+      "disenyo": {
+        "ops": 385.0,
+        "final": 8086.4971,
+        "cagr": 0.0711,
+        "dd": -0.2526,
+        "pf": 1.4299,
+        "win": 0.5346,
+        "sharpe": 0.4587,
+        "dias": 55.0,
+        "rot": 55.0377,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 280.0,
+        "final": 8904.3602,
+        "cagr": 0.1247,
+        "dd": -0.3451,
+        "pf": 1.4331,
+        "win": 0.6347,
+        "sharpe": 0.5532,
+        "dias": 45.31,
+        "rot": 57.0067,
+        "peor_dia": 0.1347
+      }
+    },
+    {
+      "variante": "TP +25%",
+      "disenyo": {
+        "ops": 344.0,
+        "final": 9201.3201,
+        "cagr": 0.0911,
+        "dd": -0.2604,
+        "pf": 1.5927,
+        "win": 0.521,
+        "sharpe": 0.5442,
+        "dias": 63.7485,
+        "rot": 49.1765,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 243.0,
+        "final": 10079.963,
+        "cagr": 0.1534,
+        "dd": -0.3558,
+        "pf": 1.5461,
+        "win": 0.6009,
+        "sharpe": 0.6216,
+        "dias": 56.7425,
+        "rot": 49.4737,
+        "peor_dia": 0.1347
+      }
+    },
+    {
+      "variante": "TP +40%",
+      "disenyo": {
+        "ops": 326.0,
+        "final": 8797.0954,
+        "cagr": 0.0841,
+        "dd": -0.2599,
+        "pf": 1.5421,
+        "win": 0.53,
+        "sharpe": 0.5024,
+        "dias": 68.9653,
+        "rot": 46.6033,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 223.0,
+        "final": 9147.4346,
+        "cagr": 0.1309,
+        "dd": -0.4026,
+        "pf": 1.3863,
+        "win": 0.554,
+        "sharpe": 0.5508,
+        "dias": 62.2723,
+        "rot": 45.4018,
+        "peor_dia": 0.1431
+      }
+    },
+    {
+      "variante": "stop -25%",
+      "disenyo": {
+        "ops": 320.0,
+        "final": 8683.7025,
+        "cagr": 0.0821,
+        "dd": -0.2589,
+        "pf": 1.381,
+        "win": 0.5194,
+        "sharpe": 0.4922,
+        "dias": 70.0839,
+        "rot": 45.7456,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 204.0,
+        "final": 9076.6569,
+        "cagr": 0.1291,
+        "dd": -0.5002,
+        "pf": 1.3869,
+        "win": 0.5052,
+        "sharpe": 0.5373,
+        "dias": 70.2887,
+        "rot": 41.5334,
+        "peor_dia": 0.1199
+      }
+    },
+    {
+      "variante": "stop -35%",
+      "disenyo": {
+        "ops": 317.0,
+        "final": 8715.8601,
+        "cagr": 0.0827,
+        "dd": -0.2625,
+        "pf": 1.378,
+        "win": 0.5212,
+        "sharpe": 0.4939,
+        "dias": 71.0489,
+        "rot": 45.3167,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 194.0,
+        "final": 9512.6377,
+        "cagr": 0.1399,
+        "dd": -0.4765,
+        "pf": 1.4571,
+        "win": 0.5189,
+        "sharpe": 0.5607,
+        "dias": 74.8378,
+        "rot": 39.4975,
+        "peor_dia": 0.1328
+      }
+    },
+    {
+      "variante": "TP +40% y stop -25%",
+      "disenyo": {
+        "ops": 330.0,
+        "final": 8674.1234,
+        "cagr": 0.0819,
+        "dd": -0.2589,
+        "pf": 1.4993,
+        "win": 0.5265,
+        "sharpe": 0.4936,
+        "dias": 68.053,
+        "rot": 47.1751,
+        "peor_dia": 0.0593
+      },
+      "validacion": {
+        "ops": 237.0,
+        "final": 7990.4493,
+        "cagr": 0.1002,
+        "dd": -0.4574,
+        "pf": 1.2617,
+        "win": 0.5286,
+        "sharpe": 0.4755,
+        "dias": 57.4581,
+        "rot": 48.2521,
+        "peor_dia": 0.1029
+      }
+    }
+  ],
+  "sesgo": [
+    {
+      "nombre": "6m|n10|c1.5|inv_|reg",
+      "tramo": "disenyo",
+      "cagr_sesgado": 0.2644,
+      "cagr_real": 0.0843,
+      "dd_sesgado": -0.3415,
+      "dd_real": -0.2599
+    },
+    {
+      "nombre": "6m|n10|c1.5|inv_|reg",
+      "tramo": "validacion",
+      "cagr_sesgado": 0.2848,
+      "cagr_real": 0.1577,
+      "dd_sesgado": -0.4577,
+      "dd_real": -0.4576
+    },
+    {
+      "nombre": "6m|n10|c1.0|inv_|reg",
+      "tramo": "disenyo",
+      "cagr_sesgado": 0.2692,
+      "cagr_real": 0.0783,
+      "dd_sesgado": -0.3478,
+      "dd_real": -0.2631
+    },
+    {
+      "nombre": "6m|n10|c1.0|inv_|reg",
+      "tramo": "validacion",
+      "cagr_sesgado": 0.2912,
+      "cagr_real": 0.1358,
+      "dd_sesgado": -0.4017,
+      "dd_real": -0.4121
+    },
+    {
+      "nombre": "6m|n15|c1.5|inv_|reg",
+      "tramo": "disenyo",
+      "cagr_sesgado": 0.2152,
+      "cagr_real": 0.0785,
+      "dd_sesgado": -0.2719,
+      "dd_real": -0.2692
+    },
+    {
+      "nombre": "6m|n15|c1.5|inv_|reg",
+      "tramo": "validacion",
+      "cagr_sesgado": 0.3193,
+      "cagr_real": 0.1272,
+      "dd_sesgado": -0.3415,
+      "dd_real": -0.345
+    },
+    {
+      "nombre": "6m|n15|c1.0|inv_|reg",
+      "tramo": "disenyo",
+      "cagr_sesgado": 0.2222,
+      "cagr_real": 0.0693,
+      "dd_sesgado": -0.2609,
+      "dd_real": -0.2655
+    },
+    {
+      "nombre": "6m|n15|c1.0|inv_|reg",
+      "tramo": "validacion",
+      "cagr_sesgado": 0.274,
+      "cagr_real": 0.1256,
+      "dd_sesgado": -0.3528,
+      "dd_real": -0.3509
+    },
+    {
+      "nombre": "6m|n15|c1.5|igua|reg",
+      "tramo": "disenyo",
+      "cagr_sesgado": 0.2289,
+      "cagr_real": 0.0766,
+      "dd_sesgado": -0.3004,
+      "dd_real": -0.2962
+    },
+    {
+      "nombre": "6m|n15|c1.5|igua|reg",
+      "tramo": "validacion",
+      "cagr_sesgado": 0.3586,
+      "cagr_real": 0.1433,
+      "dd_sesgado": -0.3545,
+      "dd_real": -0.3552
+    }
+  ]
+}
