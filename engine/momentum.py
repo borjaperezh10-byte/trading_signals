@@ -64,7 +64,12 @@ BASE_MOM = {
 class MotorMomentum:
     """Rebalanceo periodico. Trabaja con paneles (fechas x tickers)."""
 
-    def __init__(self, cierres, volumenes, benchmark, cfg):
+    def __init__(self, cierres, volumenes, benchmark, cfg, miembros=None):
+        """miembros: matriz opcional fechas x tickers (True = el valor estaba
+        en el indice ese dia). Si se pasa, solo se pueden comprar valores
+        que pertenecian al indice EN ESA FECHA, no los de hoy. Un valor que
+        sale del indice deja de ser elegible y se vende en el siguiente
+        rebalanceo, igual que haria un fondo indexado."""
         self.cfg = cfg
         self.precios = cierres
         self.bench = benchmark
@@ -85,6 +90,9 @@ class MotorMomentum:
         )
         if cfg["momentum_absoluto"]:
             elegible &= self.momentum > 0
+        if miembros is not None:
+            elegible &= (miembros.reindex(index=p.index, columns=p.columns)
+                         .fillna(False).astype(bool))
         self.elegible = elegible
 
         # --- Volatilidad, para la ponderacion inversa ---
@@ -140,6 +148,7 @@ class MotorMomentum:
 
         if not hasattr(self, "entradas"):
             self.entradas = {}
+        ultimo_precio_valido = {}
 
         for i, fecha in enumerate(calendario):
             precios_hoy = self.precios.loc[fecha]
@@ -175,11 +184,20 @@ class MotorMomentum:
                         del self.entradas[t]
 
             # ---- Valoracion diaria ----
+            # Nunca se trata un hueco de datos como valor cero: se usa el
+            # ultimo precio de mercado conocido de esa posicion. Tratar
+            # un hueco como "vale 0" genera caidas falsas del 90%+ que
+            # no son riesgo real, son un artefacto del dato que falta.
             valor = self.cash
             for t, acc in self.cartera.items():
                 px = precios_hoy.get(t)
                 if pd.notna(px):
-                    valor += px * acc
+                    ultimo_precio_valido[t] = float(px)
+                    valor += float(px) * acc
+                elif t in ultimo_precio_valido:
+                    valor += ultimo_precio_valido[t] * acc
+                # si nunca hubo un precio valido para t (caso extremo),
+                # no se suma nada: mejor infravalorar una vez que inflar.
             self.curva.append({"fecha": fecha, "equity": valor})
 
             # ---- Rebalanceo ----
@@ -191,11 +209,21 @@ class MotorMomentum:
             pesos = self._pesos(seleccion, fecha)
 
             # 1) Vender lo que sale de la cartera
+            # Si el precio de hoy no existe (delisting, fusion, hueco de
+            # datos), NO se salta la venta: eso dejaba la posicion
+            # congelada para siempre, valorada en base a su ultimo precio
+            # conocido, contribuyendo 0 desde ese instante y sin liberar
+            # nunca el capital. Se liquida al ultimo precio conocido,
+            # que es la aproximacion estandar cuando no hay precio real.
             for t in list(self.cartera):
                 if t not in pesos:
                     px = precios_hoy.get(t)
                     if pd.isna(px):
-                        continue
+                        px = ultimo_precio_valido.get(t)
+                        if px is None:
+                            continue  # nunca hubo precio: no se puede valorar ni vender
+                    else:
+                        px = float(px)
                     pv = px * (1 - slip)
                     bruto = pv * self.cartera[t]
                     self.cash += bruto - bruto * com
@@ -211,7 +239,8 @@ class MotorMomentum:
 
             # 2) Ajustar a los pesos objetivo
             objetivo_total = self.cash + sum(
-                precios_hoy.get(t, 0) * a for t, a in self.cartera.items()
+                (float(precios_hoy[t]) if pd.notna(precios_hoy.get(t)) else ultimo_precio_valido.get(t, 0.0)) * a
+                for t, a in self.cartera.items()
             )
 
             for t, w in pesos.items():
@@ -287,6 +316,15 @@ class MotorMomentum:
 # ---------------------------------------------------------------------------
 
 def construir_paneles(datos):
-    cierres = pd.DataFrame({t: d["Close"] for t, d in datos.items()})
-    volumenes = pd.DataFrame({t: d["Volume"] for t, d in datos.items()})
-    return cierres.sort_index(), volumenes.sort_index()
+    cierres = pd.DataFrame({t: d["Close"] for t, d in datos.items()}).sort_index()
+    volumenes = pd.DataFrame({t: d["Volume"] for t, d in datos.items()}).sort_index()
+
+    # Relleno de huecos transitorios (fallos puntuales de descarga, no
+    # delistings reales). Sin esto, un solo dia sin dato en un valor
+    # sostenido hace que su posicion se valore a CERO ese dia, generando
+    # caidas del 90%+ que nunca ocurrieron: son un artefacto de datos,
+    # no riesgo real de la estrategia. limit=5 evita arrastrar precios
+    # de valores autenticamente deslistados durante semanas.
+    cierres = cierres.ffill(limit=5)
+    volumenes = volumenes.ffill(limit=5).fillna(0)
+    return cierres, volumenes

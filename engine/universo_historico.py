@@ -1,0 +1,225 @@
+"""
+=============================================================================
+ UNIVERSO HISTORICO  --  corrige el sesgo de supervivencia
+=============================================================================
+
+ EL PROBLEMA
+ -----------
+ Hasta ahora el laboratorio usaba la lista ACTUAL del S&P 500 para simular
+ 2015-2026. Eso es hacer trampa sin querer: las empresas de hoy son las que
+ sobrevivieron y crecieron. Las que se hundieron y salieron del indice no
+ estan en la lista, asi que el backtest nunca pudo comprarlas. Resultado:
+ cifras historicas mas bonitas que la realidad.
+
+ LA SOLUCION
+ -----------
+ El repositorio publico fja05680/sp500 mantiene la composicion del indice
+ en cada fecha desde 1996. Con el construimos una mascara fecha x ticker:
+ "este valor estaba en el S&P 500 este dia, si o no". El motor solo puede
+ comprar un valor si la mascara dice que si en esa fecha. Si un valor sale
+ del indice, se vende en el siguiente rebalanceo, como haria un fondo.
+
+ LIMITE QUE NO SE PUEDE ARREGLAR GRATIS
+ ---------------------------------------
+ Saber QUIEN estaba en el indice no basta: hacen falta sus PRECIOS. Yahoo
+ Finance solo guarda historico de empresas que siguen cotizando. Las que
+ quebraron o fueron absorbidas no tienen precio, asi que siguen invisibles.
+ Por eso este modulo mide la COBERTURA: que porcentaje de los miembros de
+ cada fecha tiene precio disponible. Cuanto mas baja, mas sesgo residual.
+ Para eliminarlo del todo hace falta un proveedor de pago (Norgate, EODHD).
+=============================================================================
+"""
+
+import io
+import os
+import time
+
+import pandas as pd
+
+URL_COMPOSICION = (
+    "https://raw.githubusercontent.com/fja05680/sp500/master/"
+    "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv"
+)
+URL_INTERVALOS = (
+    "https://raw.githubusercontent.com/fja05680/sp500/master/"
+    "sp500_ticker_start_end.csv"
+)
+
+DIR = os.path.dirname(__file__)
+CACHE_COMPOSICION = os.path.join(DIR, "cache_composicion_sp500.csv")
+CACHE_PRECIOS_HIST = os.path.join(DIR, "cache_precios_hist.parquet")
+
+
+def normalizar(ticker):
+    """fja05680 escribe BRK.B; Yahoo espera BRK-B."""
+    return str(ticker).strip().upper().replace(".", "-")
+
+
+# ---------------------------------------------------------------------------
+#  Composicion historica
+# ---------------------------------------------------------------------------
+
+def _descargar_texto(url):
+    import requests
+    r = requests.get(url, timeout=60,
+                     headers={"User-Agent": "Mozilla/5.0 (swing-signals)"})
+    r.raise_for_status()
+    return r.text
+
+
+def _desde_intervalos(texto):
+    """Respaldo: reconstruye la tabla fecha -> tickers a partir del archivo
+    de intervalos (ticker, alta, baja) del mismo repositorio."""
+    iv = pd.read_csv(io.StringIO(texto), parse_dates=["start_date", "end_date"])
+    fechas = sorted(set(iv["start_date"].dropna()) | set(iv["end_date"].dropna()))
+    filas = []
+    for f in fechas:
+        dentro = iv[(iv["start_date"] <= f)
+                    & (iv["end_date"].isna() | (iv["end_date"] > f))]
+        filas.append({"date": f, "tickers": ",".join(sorted(dentro["ticker"]))})
+    return pd.DataFrame(filas)
+
+
+def cargar_composicion():
+    """Devuelve un DataFrame con columnas date, tickers (lista separada por
+    comas). Cada fila es la composicion vigente desde esa fecha.
+
+    Orden de intento: archivo principal -> archivo de intervalos -> copia
+    local de la ultima descarga correcta."""
+    df = None
+    for nombre, url, parser in (
+        ("composicion", URL_COMPOSICION,
+         lambda t: pd.read_csv(io.StringIO(t), parse_dates=["date"])),
+        ("intervalos", URL_INTERVALOS, _desde_intervalos),
+    ):
+        try:
+            df = parser(_descargar_texto(url))
+            print(f"    Composicion historica via {nombre}: {len(df)} cambios, "
+                  f"{df['date'].min().date()} a {df['date'].max().date()}")
+            df.to_csv(CACHE_COMPOSICION, index=False)
+            break
+        except Exception as e:
+            print(f"    {nombre} fallo: {type(e).__name__} {e}")
+
+    if df is None:
+        if not os.path.exists(CACHE_COMPOSICION):
+            raise RuntimeError("No hay composicion historica disponible")
+        df = pd.read_csv(CACHE_COMPOSICION, parse_dates=["date"])
+        print(f"    Composicion historica desde copia local ({len(df)} cambios)")
+
+    return df.sort_values("date").reset_index(drop=True)
+
+
+def tickers_en_periodo(comp, desde):
+    """Todos los tickers que estuvieron en el indice en algun momento
+    a partir de 'desde' (incluida la composicion vigente en esa fecha)."""
+    previas = comp[comp["date"] <= pd.Timestamp(desde)]
+    inicio = previas.index.max() if len(previas) else 0
+    todos = set()
+    for fila in comp.loc[inicio:, "tickers"]:
+        todos |= {normalizar(t) for t in str(fila).split(",") if t.strip()}
+    return sorted(todos)
+
+
+def mascara_pertenencia(comp, calendario, columnas):
+    """Matriz booleana (fechas del calendario x tickers): True si el valor
+    pertenecia al S&P 500 ese dia. Un dia sin cambio hereda la composicion
+    del ultimo cambio anterior."""
+    filas = {}
+    for _, f in comp.iterrows():
+        miembros = {normalizar(t) for t in str(f["tickers"]).split(",") if t.strip()}
+        filas[f["date"]] = pd.Series(True, index=sorted(miembros))
+    tabla = pd.DataFrame(filas).T.fillna(False).astype(bool).sort_index()
+    tabla = tabla.reindex(columns=columnas, fill_value=False)
+    # Cada dia de mercado toma la ultima composicion conocida
+    return (tabla.reindex(tabla.index.union(calendario)).ffill()
+            .reindex(calendario).fillna(False).astype(bool))
+
+
+def mascara_actual(calendario, columnas, miembros_hoy):
+    """Lo que haciamos antes: los miembros de HOY aplicados a toda la
+    historia. Se conserva para medir cuanto inflaba los resultados."""
+    hoy = {normalizar(t) for t in miembros_hoy}
+    fila = pd.Series([c in hoy for c in columnas], index=columnas)
+    return pd.DataFrame([fila.values] * len(calendario),
+                        index=calendario, columns=columnas)
+
+
+# ---------------------------------------------------------------------------
+#  Cobertura: cuanta parte del indice real podemos ver
+# ---------------------------------------------------------------------------
+
+def cobertura(mascara, cierres, ini, fin):
+    """Para cada fecha del tramo, que porcentaje de los miembros del indice
+    tiene precio. Devuelve un resumen y los tickers invisibles."""
+    m = mascara.loc[(mascara.index >= pd.Timestamp(ini))
+                    & (mascara.index <= pd.Timestamp(fin))]
+    if len(m) == 0:
+        return {"media": 0.0, "minima": 0.0, "invisibles": []}
+    con_precio = cierres.reindex(index=m.index, columns=m.columns).notna()
+    miembros = m.sum(axis=1)
+    visibles = (m & con_precio).sum(axis=1)
+    ratio = (visibles / miembros.replace(0, pd.NA)).astype(float)
+    invisibles = sorted(c for c in m.columns
+                        if m[c].any() and not (m[c] & con_precio[c]).any())
+    return {"media": float(ratio.mean()), "minima": float(ratio.min()),
+            "invisibles": invisibles}
+
+
+# ---------------------------------------------------------------------------
+#  Carga completa para el laboratorio
+# ---------------------------------------------------------------------------
+
+def descargar_por_lotes(tickers, inicio, lote=150):
+    """Igual que descargar() pero en lotes, para que una peticion de 800
+    tickers no falle entera por saturar a Yahoo."""
+    from backtest_v1 import descargar
+    datos = {}
+    for i in range(0, len(tickers), lote):
+        trozo = tickers[i:i + lote]
+        datos.update(descargar(trozo, inicio, None))
+        print(f"    lote {i // lote + 1}: {len(datos)} con precio de "
+              f"{min(i + lote, len(tickers))} pedidos")
+        time.sleep(2)
+    return datos
+
+
+def cargar_datos_historicos(inicio="2014-01-01"):
+    """Precios de TODOS los valores que pasaron por el S&P 500 desde
+    'inicio', mas los actuales del S&P 500 y Nasdaq 100, mas el SPY.
+    Devuelve (datos, bench, composicion, miembros_actuales_sp500)."""
+    from backtest_v1 import obtener_universo, descargar
+
+    print("Composicion historica del S&P 500 (fja05680/sp500)...")
+    comp = cargar_composicion()
+    historicos = tickers_en_periodo(comp, inicio)
+    actuales = obtener_universo()
+    ultima = comp.iloc[-1]["tickers"]
+    sp500_hoy = [normalizar(t) for t in str(ultima).split(",") if t.strip()]
+
+    pedidos = sorted(set(historicos) | {normalizar(t) for t in actuales})
+    print(f"  {len(historicos)} tickers pasaron por el indice desde {inicio}; "
+          f"{len(pedidos)} en total con los actuales")
+
+    if os.path.exists(CACHE_PRECIOS_HIST):
+        print("  Leyendo precios de la cache historica...")
+        panel = pd.read_parquet(CACHE_PRECIOS_HIST)
+        ya = set(panel.index.get_level_values(0).unique())
+        faltan = [t for t in pedidos if t not in ya]
+        # Los que faltan son casi siempre empresas deslistadas: Yahoo no
+        # tiene su historico, asi que no se reintentan.
+        datos = {t: panel.loc[t] for t in ya}
+        print(f"  {len(datos)} en cache, {len(faltan)} sin precio")
+    else:
+        print("  Descargando precios por lotes (solo la primera vez)...")
+        datos = descargar_por_lotes(pedidos, inicio)
+        if "SPY" not in datos:
+            datos.update(descargar(["SPY"], inicio, None))
+        panel = pd.concat(datos, names=["ticker", "fecha"])
+        panel.to_parquet(CACHE_PRECIOS_HIST)
+        print(f"  Cache historica guardada: {len(datos)} valores con precio")
+
+    bench = datos.pop("SPY", None)
+    if bench is None:
+        bench = descargar(["SPY"], inicio, None)["SPY"]
+    return datos, bench, comp, sp500_hoy
