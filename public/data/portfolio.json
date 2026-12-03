@@ -6,47 +6,47 @@
       "MDT": {
         "fecha": "2026-11-30",
         "precio": 94.79,
-        "precio_actual": 94.09,
+        "precio_actual": 92.95,
         "acciones": 7.4214,
         "stop": 88.27,
-        "pnl_pct": -0.74,
-        "dias": 1
+        "pnl_pct": -1.94,
+        "dias": 2
       },
       "VRTX": {
         "fecha": "2026-11-30",
         "precio": 517.99,
-        "precio_actual": 533.04,
+        "precio_actual": 532.75,
         "acciones": 0.9503,
         "stop": 467.17,
-        "pnl_pct": 2.91,
-        "dias": 1
+        "pnl_pct": 2.85,
+        "dias": 2
       },
       "CAH": {
         "fecha": "2026-12-02",
         "precio": 264.89,
-        "precio_actual": 264.76,
+        "precio_actual": 268.15,
         "acciones": 2.8428,
         "stop": 247.7,
-        "pnl_pct": -0.05,
-        "dias": 0
+        "pnl_pct": 1.23,
+        "dias": 1
       },
       "AIZ": {
         "fecha": "2026-12-02",
         "precio": 316.58,
-        "precio_actual": 316.42,
+        "precio_actual": 312.27,
         "acciones": 3.2314,
         "stop": 301.41,
-        "pnl_pct": -0.05,
-        "dias": 0
+        "pnl_pct": -1.36,
+        "dias": 1
       },
       "HCA": {
         "fecha": "2026-12-02",
         "precio": 460.99,
-        "precio_actual": 460.76,
+        "precio_actual": 461.96,
         "acciones": 1.1966,
         "stop": 420.23,
-        "pnl_pct": -0.05,
-        "dias": 0
+        "pnl_pct": 0.21,
+        "dias": 1
       }
     },
     "cerradas": [
@@ -947,6 +947,10 @@
       {
         "d": "2026-12-02",
         "v": 4845.68
+      },
+      {
+        "d": "2026-12-03",
+        "v": 4834.63
       }
     ],
     "ultimo_rebalanceo": null
@@ -958,10 +962,10 @@
       "SNDK": {
         "fecha": "2026-08-20",
         "precio": 1539.71,
-        "precio_actual": 87.64,
+        "precio_actual": 101.12,
         "acciones": 0.3622,
         "stop": 0,
-        "pnl_pct": -94.31,
+        "pnl_pct": -93.43,
         "dias": 0
       }
     },
@@ -1431,6 +1435,10 @@
       {
         "d": "2026-12-02",
         "v": 3213.51
+      },
+      {
+        "d": "2026-12-03",
+        "v": 3218.39
       }
     ],
     "ultimo_rebalanceo": "2026-11-23"
