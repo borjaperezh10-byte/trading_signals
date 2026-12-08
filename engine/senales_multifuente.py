@@ -98,7 +98,8 @@ def main():
         w = pd.Series(1 / len(top), index=top)
 
     # --- cartera fantasma ---------------------------------------------------
-    estado = json.load(open(RUTA)) if os.path.exists(RUTA) else {
+    previo = json.load(open(RUTA)) if os.path.exists(RUTA) else None
+    estado = previo if previo and not previo.get("es_demo") else {
         "capital_inicial": CAPITAL, "cash": CAPITAL, "posiciones": {},
         "historico": [], "ultimo_rebalanceo": None, "operaciones": []}
     px = cierres.iloc[-1]

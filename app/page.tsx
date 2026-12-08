@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import datos from "../public/data/results.json";
+import VistaMultifuente, { retornoMultifuente } from "./multifuente";
 import type { Resultados, Cartera, Senal, ParametrosPullback } from "../lib/tipos";
 
 const r = datos as unknown as Resultados;
@@ -266,7 +267,7 @@ function BloqueCartera({ c, nota }: { c: Cartera; nota: string }) {
 /*  switch de renderVista(). Nada más cambia.                          */
 /* ------------------------------------------------------------------ */
 
-type VistaId = "resumen" | "pullback" | "momentum" | "sistema";
+type VistaId = "resumen" | "pullback" | "momentum" | "multifuente" | "sistema";
 
 function Pagina() {
   const [vista, setVista] = useState<VistaId>("resumen");
@@ -277,6 +278,7 @@ function Pagina() {
     { id: "resumen", etiqueta: "Resumen" },
     { id: "pullback", etiqueta: "Pullback", retorno: cartera.retorno_pct },
     ...(momentum ? [{ id: "momentum" as VistaId, etiqueta: "Momentum", retorno: momentum.retorno_pct }] : []),
+    { id: "multifuente", etiqueta: "Multifuente", retorno: retornoMultifuente() },
     { id: "sistema", etiqueta: "Sistema" },
   ];
 
@@ -529,6 +531,8 @@ function Pagina() {
               </div>
             </section>
           )}
+
+          {vista === "multifuente" && <VistaMultifuente />}
 
           {vista === "sistema" && (
             <section className="seccion" style={{ marginTop: 0 }}>
