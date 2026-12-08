@@ -38,7 +38,47 @@ RUTA_LAB = os.path.join(DATOS, "lab_cartera.json")
 CAPITAL = 5000.0
 COSTE = 0.0015          # comision + deslizamiento por lado
 CONFIG_DEFECTO = {"notas": "adaptativo", "n": 20, "reparto": "inv_vol", "tope": None}
-REFRESCO_DIAS = 7       # fundamentales y eventos se refrescan semanalmente
+REFRESCO_DIAS = 7
+PESO_MAX = 0.15         # regla de riesgo fija: ningun valor pesa mas del 15%
+
+FRASES = {  # (a favor, en contra) por fuente
+    "tendencia": ("lleva meses subiendo con fuerza", "su precio viene cayendo o está bajo su media de 200 sesiones"),
+    "calidad": ("negocio rentable y poco endeudado", "rentabilidad baja o mucha deuda para su tamaño"),
+    "resultados": ("superó previsiones y los analistas mejoran su recomendación", "decepcionó en resultados o los analistas la rebajan"),
+    "valoracion": ("barata frente a lo que gana y genera en caja", "cara frente a lo que gana y genera en caja"),
+    "directivos": ("sus directivos han comprado acciones recientemente", ""),
+    "estabilidad": ("se mueve poco (baja volatilidad)", "muy volátil"),
+    "sorpresa_sec": ("su beneficio por acción crece frente al mismo trimestre del año pasado", "su beneficio por acción cae frente al mismo trimestre del año pasado"),
+    "reaccion_resultados": ("el mercado premió sus últimos resultados", "el mercado castigó sus últimos resultados"),
+    "maximo_52s": ("cotiza cerca de su máximo del último año", "lejos de su máximo del último año"),
+    "precio_objetivo": ("los analistas suben su precio objetivo", "los analistas bajan su precio objetivo"),
+}
+
+
+def argumentos(fila):
+    a_favor, en_contra = [], []
+    for f, v in fila.items():
+        if v is None or f not in FRASES:
+            continue
+        sombra = " (fuente en sombra)" if f in L.SOMBRA else ""
+        if v >= 0.5 and FRASES[f][0]:
+            a_favor.append(FRASES[f][0] + sombra)
+        elif v <= -0.5 and FRASES[f][1]:
+            en_contra.append(FRASES[f][1] + sombra)
+    return a_favor, en_contra
+
+
+def limitar_pesos(w, maximo=PESO_MAX):
+    w = w / w.sum()
+    for _ in range(20):
+        exceso = w[w > maximo]
+        if not len(exceso):
+            break
+        sobra = (exceso - maximo).sum()
+        w[exceso.index] = maximo
+        resto = w[w < maximo]
+        w[resto.index] += sobra * resto / resto.sum()
+    return w       # fundamentales y eventos se refrescan semanalmente
 
 
 def refrescar_cache(ruta):
@@ -96,6 +136,7 @@ def main():
         w = w / w.sum()
     else:
         w = pd.Series(1 / len(top), index=top)
+    w = limitar_pesos(w)
 
     # --- cartera fantasma ---------------------------------------------------
     previo = json.load(open(RUTA)) if os.path.exists(RUTA) else None
@@ -138,13 +179,27 @@ def main():
     estado["operaciones"] = estado["operaciones"][-300:]
 
     detalle = []
-    for t in combinada.sort_values(ascending=False).index[:30]:
+    top30 = list(combinada.sort_values(ascending=False).index[:30])
+    proximos = {}
+    for t in top30:
+        try:
+            cal = yf.Ticker(t).calendar
+            fechas = cal.get("Earnings Date") if isinstance(cal, dict) else None
+            if fechas:
+                proximos[t] = str(pd.Timestamp(fechas[0]).date())
+        except Exception:
+            pass
+    for t in top30:
         fila = {"ticker": t, "sector": sectores.get(t, "Desconocido"),
                 "nota": round(float(combinada[t]), 3),
                 "en_cartera": t in estado["posiciones"],
                 "peso_objetivo": round(float(w.get(t, 0)), 3),
                 "fuentes": {f: (None if pd.isna(notas.at[t, f]) else round(float(notas.at[t, f]), 2))
                             for f in L.TODAS}}
+        fila["a_favor"], fila["en_contra"] = argumentos(fila["fuentes"])
+        fila["proximos_resultados"] = proximos.get(t)
+        serie = cierres[t].dropna().iloc[-250:]
+        fila["precios"] = [[str(i.date()), round(float(v), 2)] for i, v in serie.items()]
         detalle.append(fila)
     h0 = estado["historico"][0]
     estado.update({
