@@ -50,7 +50,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(DIR, "..", "public", "data", "lab_multifuente.json")
 CACHE_SEC = os.path.join(DIR, "cache_sec_fundamentales_v2.pkl")
 CACHE_INSIDERS = os.path.join(DIR, "cache_sec_insiders_v2.parquet")
-CACHE_YAHOO = os.path.join(DIR, "cache_yahoo_eventos_v2.pkl")
+CACHE_YAHOO = os.path.join(DIR, "cache_yahoo_eventos_v3.pkl")
 
 # La SEC exige identificarse en el User-Agent. Se puede fijar con el
 # secreto SEC_USER_AGENT ("Nombre correo@dominio").
@@ -67,7 +67,7 @@ PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
 #   directivos (compras de consejeros y altos cargos), estabilidad (baja
 #   volatilidad) y sorpresa_sec (BPA frente al mismo trimestre, SEC).
 SOMBRA = ["directivos", "estabilidad", "sorpresa_sec",
-          "reaccion_resultados", "maximo_52s", "precio_objetivo"]
+          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas"]
 TODAS = list(PESOS) + SOMBRA
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
@@ -416,7 +416,8 @@ def cargar_yahoo(tickers):
                 if u is not None and len(u):
                     u = u.copy()
                     u.index = pd.to_datetime(u.index).tz_localize(None)
-                    cols = [c for c in ("Action", "currentPriceTarget", "priorPriceTarget")
+                    cols = [c for c in ("Firm", "ToGrade", "FromGrade", "Action",
+                                        "currentPriceTarget", "priorPriceTarget")
                             if c in u.columns]
                     d["ratings"] = u[cols]
             except Exception:
@@ -469,6 +470,61 @@ def objetivo_en(yh, tickers, fecha):
         if len(v):
             out[t] = float((v["currentPriceTarget"] / v["priorPriceTarget"] - 1).clip(-0.5, 0.5).mean())
     return nota(pd.Series(out, dtype=float)).reindex(tickers)
+
+
+_EVENTOS_CASAS = {}
+
+
+def eventos_casas(yh, cierres, horizonte=63):
+    """Todas las subidas/bajadas de recomendacion con su casa de analisis y la
+    rentabilidad extra (frente a la media del universo) de las 63 sesiones
+    siguientes, con signo segun la direccion. Se calcula una vez por ejecucion."""
+    clave = (id(cierres), horizonte)
+    if clave in _EVENTOS_CASAS:
+        return _EVENTOS_CASAS[clave]
+    idx = cierres.index
+    mercado = (1 + cierres.pct_change().mean(axis=1).fillna(0)).cumprod()
+    filas = []
+    for t, d in yh.items():
+        r = (d or {}).get("ratings")
+        if r is None or "Firm" not in r or t not in cierres.columns:
+            continue
+        v = r[r["Action"].isin(["up", "down"])]
+        if v.empty:
+            continue
+        serie = cierres[t]
+        for f, fila in v.iterrows():
+            pos = idx.searchsorted(f.normalize())
+            if pos + horizonte >= len(idx):
+                continue
+            p0, p1 = serie.iloc[pos], serie.iloc[pos + horizonte]
+            if not (p0 > 0 and p1 > 0):
+                continue
+            extra = (p1 / p0 - 1) - (mercado.iloc[pos + horizonte] / mercado.iloc[pos] - 1)
+            sentido = 1 if fila["Action"] == "up" else -1
+            filas.append((f, idx[pos + horizonte], fila["Firm"], t, sentido, sentido * extra))
+    ev = pd.DataFrame(filas, columns=["fecha", "fin", "casa", "ticker", "sentido", "acierto"])
+    _EVENTOS_CASAS[clave] = ev
+    print(f"    Casas de analisis: {len(ev)} cambios con resultado, {ev['casa'].nunique() if len(ev) else 0} casas")
+    return ev
+
+
+def casas_en(ev, tickers, fecha, ventana_años=3, minimo=20, reciente=30):
+    """Solo cambios recientes (30 dias) de casas cuyo historial (3 anos,
+    resultados ya conocidos en `fecha`) es positivo con t > 1."""
+    if ev is None or ev.empty:
+        return pd.Series(np.nan, index=tickers)
+    pasado = ev[(ev["fin"] <= fecha) & (ev["fecha"] > fecha - pd.DateOffset(years=ventana_años))]
+    g = pasado.groupby("casa")["acierto"].agg(["mean", "std", "count"])
+    g = g[g["count"] >= minimo]
+    t = g["mean"] / (g["std"] / np.sqrt(g["count"]))
+    buenas = g.loc[t > 1, "mean"]
+    rec = ev[(ev["fecha"] <= fecha) & (ev["fecha"] > fecha - pd.Timedelta(days=reciente))
+             & ev["casa"].isin(buenas.index)]
+    if rec.empty:
+        return pd.Series(np.nan, index=tickers)
+    sc = (rec["sentido"] * rec["casa"].map(buenas)).groupby(rec["ticker"]).sum()
+    return nota(sc).reindex(tickers)
 
 
 def resultados_en(yh, tickers, fecha):
@@ -555,6 +611,7 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
     notas["reaccion_resultados"] = reaccion_en(yh, h, elegibles, fecha)
     notas["maximo_52s"] = nota(h.iloc[-1] / h.iloc[-252:].max()).reindex(elegibles)
     notas["precio_objetivo"] = objetivo_en(yh, elegibles, fecha)
+    notas["casas_buenas"] = casas_en(eventos_casas(yh, cierres), elegibles, fecha)
     return notas, cob
 
 

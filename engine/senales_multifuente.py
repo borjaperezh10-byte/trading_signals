@@ -55,6 +55,7 @@ FRASES = {  # (a favor, en contra) por fuente
     "reaccion_resultados": ("el mercado premió sus últimos resultados", "el mercado castigó sus últimos resultados"),
     "maximo_52s": ("cotiza cerca de su máximo del último año", "lejos de su máximo del último año"),
     "precio_objetivo": ("los analistas suben su precio objetivo", "los analistas bajan su precio objetivo"),
+    "casas_buenas": ("casas de análisis con buen historial la mejoran", "casas de análisis con buen historial la empeoran"),
 }
 
 

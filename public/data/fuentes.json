@@ -392,6 +392,70 @@
    "motivo": "1 € por orden y cambio de divisa incluido en el precio; sin API oficial para automatizar.",
    "origen": "Borja",
    "url": null
+  },
+  {
+   "nombre": "Casas de análisis de Wall Street, medidas una a una",
+   "tipo": "Analista",
+   "estado": "pendiente",
+   "motivo": "Los que acertaron tienden a repetir (Kellogg), pero copiarlos tarde no da ventaja. Se medirá el acierto de cada casa con el historial de Yahoo y solo se usarán las que acierten.",
+   "origen": "Borja (búsqueda)",
+   "url": null
+  },
+  {
+   "nombre": "Value Investors Club",
+   "tipo": "Analista",
+   "estado": "pendiente",
+   "motivo": "Sus ideas de compra de 2000-2008 dieron rentabilidad extra a un año. Falta revisar si sus condiciones permiten descargarlas.",
+   "origen": "Borja (búsqueda)",
+   "url": null
+  },
+  {
+   "nombre": "Grandes inversores value (Buffett, Klarman, Einhorn, Tepper) vía 13F",
+   "tipo": "Analista",
+   "estado": "pendiente",
+   "motivo": "Copiar sus 10 mayores posiciones funcionó en estudios antiguos; la evidencia reciente es mixta. Datos gratis en la SEC, con 45 días de retraso.",
+   "origen": "Borja (búsqueda)",
+   "url": null
+  },
+  {
+   "nombre": "Boletines auditados por Hulbert (Buyback Letter, Investor Advisory Service)",
+   "tipo": "Analista",
+   "estado": "descartada",
+   "motivo": "Únicos que baten al mercado en subidas y bajadas en 2007-2026, pero son de pago: solo referencia.",
+   "origen": "Borja (búsqueda)",
+   "url": null
+  },
+  {
+   "nombre": "Gestoras value españolas (Cobas, Azvalor, Magallanes, Horos, True Value)",
+   "tipo": "Analista",
+   "estado": "descartada",
+   "motivo": "Resultados muy dispares y pocas posiciones en EE. UU.; baja prioridad.",
+   "origen": "Borja (búsqueda)",
+   "url": null
+  },
+  {
+   "nombre": "TipRanks, Morningstar",
+   "tipo": "Analista",
+   "estado": "descartada",
+   "motivo": "Datos de pago o cerrados; solo para consulta manual.",
+   "origen": "Borja (búsqueda)",
+   "url": null
+  },
+  {
+   "nombre": "Divulgadores españoles (premios Rankia: José Luis Cava, Pablo Gil…)",
+   "tipo": "Analista",
+   "estado": "sombra",
+   "motivo": "Elegidos por votación, no por resultados. Solo cuentan si publican llamadas fechadas, con la misma regla de medición.",
+   "origen": "Borja (búsqueda)",
+   "url": null
+  },
+  {
+   "nombre": "Gurús de mercado y previsiones macro de gestoras (p. ej. GMO)",
+   "tipo": "Analista",
+   "estado": "descartada",
+   "motivo": "68 gurús acertaron de media un 47 %; las previsiones de GMO fallaron en 2011-2018.",
+   "origen": "Borja (búsqueda)",
+   "url": null
   }
  ]
 }

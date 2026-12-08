@@ -36,6 +36,7 @@ const NOMBRES: Record<string, string> = {
   estabilidad: "Baja volatilidad (sombra)", sorpresa_sec: "Sorpresa BPA SEC (sombra)",
   reaccion_resultados: "Reacción a resultados (sombra)", maximo_52s: "Cerca del máximo anual (sombra)",
   precio_objetivo: "Precio objetivo analistas (sombra)",
+  casas_buenas: "Casas de análisis con buen historial (sombra)",
 };
 
 function MiniGrafico({ precios }: { precios: [string, number][] }) {
