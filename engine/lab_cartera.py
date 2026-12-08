@@ -38,6 +38,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(DIR, "..", "public", "data", "lab_cartera.json")
 CACHE_SECTORES = os.path.join(DIR, "cache_sectores.json")
 OBJ_VOL = 0.15
+CAPS = {}   # fecha -> capitalizacion de cada valor (para reparto "cap")
 
 
 def cargar_sectores(tickers):
@@ -83,7 +84,11 @@ def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, s
             continue
         top = elegir(sc, n, tope, sectores)
         r63 = rets.loc[:d, top].iloc[-63:]
-        if reparto == "inv_vol":
+        if reparto == "cap":
+            cap = CAPS.get(d, pd.Series(dtype=float)).reindex(top)
+            w = cap.fillna(cap.median() if cap.notna().any() else 1.0)
+            w = w / w.sum()
+        elif reparto == "inv_vol":
             v = r63.std().replace(0, np.nan)
             w = (1 / v).fillna(0)
             w = w / w.sum() if w.sum() > 0 else pd.Series(1 / len(top), index=top)
@@ -158,6 +163,7 @@ def preparar():
         "adaptativo": {d: L.combinar(notas[d], adapt[d].to_dict()) for d in notas},
         "iguales": {d: L.combinar(notas[d], {f: 1 for f in L.PESOS}) for d in notas},
     }
+    CAPS.update({d: n["_cap"] for d, n in notas.items()})
     return dict(bench=bench, cierres=cierres, cierres_ff=cierres_ff, rets=rets,
                 sectores=sectores, todas=todas, notas=notas, ic=ic, adapt=adapt,
                 scores=scores)
@@ -180,7 +186,7 @@ def main():
         f"{k} {100 * v:.0f}%" for k, v in adapt[todas[-1]].items()))
 
     rejilla = list(itertools.product(["adaptativo", "iguales"], [10, 20, 30],
-                                     ["igual", "inv_vol"], [None, 0.3], [None]))
+                                     ["igual", "inv_vol", "cap"], [None, 0.3], [None]))
     tramos = {k: [d for d in todas if pd.Timestamp(a) <= d <= pd.Timestamp(b)]
               for k, (a, b) in L.TRAMOS.items()}
 

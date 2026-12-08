@@ -57,8 +57,11 @@ CACHE_YAHOO = os.path.join(DIR, "cache_yahoo_eventos.pkl")
 UA_SEC = os.environ.get("SEC_USER_AGENT") or "trading-signals-lab research@trading-signals.dev"
 
 PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
-    "tendencia": 25, "calidad": 20, "resultados": 25, "valoracion": 30,
+    "tendencia": 25, "calidad": 20, "resultados": 35, "valoracion": 20,
 }
+# Valoracion baja de 30 a 20: en los datos de Ken French (que SI incluyen
+# empresas deslistadas) el factor valor rinde ~0% al anyo desde 2016, asi que
+# parte de lo que vemos en nuestros datos es sesgo de supervivencia.
 # Fuentes en sombra: se calculan y se mide su IC, pero no deciden.
 # Pasaron a sombra porque su IC fue <= 0 en el tramo de disenyo (2016-2022):
 #   directivos (compras de consejeros y altos cargos), estabilidad (baja
@@ -298,7 +301,7 @@ def fundamentales_en(sec, tickers, fecha, precios):
             "gp_a": gp / a if not np.isnan(gp) else ni / a,
             "deuda": -pas / a,
             "devengo": -(ni - cfo) / a,
-            "ey": ey, "cfy": cfy,
+            "ey": ey, "cfy": cfy, "cap": cap,
         }
     return pd.DataFrame(filas).T
 
@@ -497,10 +500,12 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
         notas["valoracion"] = (pd.concat([nota(f[c]) for c in ("ey", "cfy")],
                                          axis=1).mean(axis=1)).reindex(elegibles)
         notas["_ey"] = f["ey"].reindex(elegibles)
+        notas["_cap"] = f["cap"].reindex(elegibles)
     else:
         notas["calidad"] = np.nan
         notas["valoracion"] = np.nan
         notas["_ey"] = np.nan
+        notas["_cap"] = np.nan
     notas["resultados"] = resultados_en(yh, elegibles, fecha)
     notas["directivos"] = directivos_en(ins, elegibles, fecha)
     notas["estabilidad"] = nota(-vol).reindex(elegibles)
