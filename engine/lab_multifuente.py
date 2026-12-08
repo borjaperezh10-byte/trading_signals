@@ -48,17 +48,17 @@ from universo_historico import (cargar_datos_historicos, mascara_pertenencia,
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(DIR, "..", "public", "data", "lab_multifuente.json")
-CACHE_SEC = os.path.join(DIR, "cache_sec_fundamentales.pkl")
-CACHE_INSIDERS = os.path.join(DIR, "cache_sec_insiders.parquet")
+CACHE_SEC = os.path.join(DIR, "cache_sec_fundamentales_v2.pkl")
+CACHE_INSIDERS = os.path.join(DIR, "cache_sec_insiders_v2.parquet")
 CACHE_YAHOO = os.path.join(DIR, "cache_yahoo_eventos.pkl")
 
 # La SEC exige identificarse en el User-Agent. Se puede fijar con el
 # secreto SEC_USER_AGENT ("Nombre correo@dominio").
 UA_SEC = os.environ.get("SEC_USER_AGENT") or "trading-signals-lab research@trading-signals.dev"
 
-PESOS = {  # pesos propuestos (noticias e informes en sombra -> fuera)
-    "tendencia": 25, "calidad": 20, "resultados": 20,
-    "valoracion": 10, "directivos": 10,
+PESOS = {  # pesos iniciales (literatura); los datos los ajustan despues
+    "tendencia": 20, "calidad": 10, "resultados": 15, "valoracion": 15,
+    "directivos": 5, "estabilidad": 15, "sorpresa_sec": 20,
 }
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
@@ -154,6 +154,59 @@ def _acciones(facts):
     return df.sort_values(["filed", "end"])
 
 
+def _eps_trimestral(facts):
+    """BPA diluido trimestral (duracion ~3 meses) con su fecha de presentacion."""
+    gaap = facts.get("facts", {}).get("us-gaap", {})
+    for n in ("EarningsPerShareDiluted", "EarningsPerShareBasic"):
+        u = gaap.get(n, {}).get("units", {}).get("USD/shares")
+        if not u:
+            continue
+        df = pd.DataFrame(u)
+        if "start" not in df:
+            continue
+        for c in ("start", "end", "filed"):
+            df[c] = pd.to_datetime(df[c], errors="coerce")
+        dur = (df["end"] - df["start"]).dt.days
+        df = df[(dur > 80) & (dur < 100)].dropna(subset=["end", "filed", "val"])
+        if len(df):
+            return df[["end", "filed", "val"]].sort_values(["filed", "end"])
+    return None
+
+
+def sue_en(sec, tickers, fecha):
+    """Sorpresa estandarizada: BPA del ultimo trimestre frente al mismo
+    trimestre del anyo anterior, dividido por la volatilidad historica de
+    esa diferencia. Solo con lo presentado a la SEC antes de 'fecha'."""
+    out = {}
+    for t in tickers:
+        d = sec.get(t)
+        e = d.get("eps") if d else None
+        if e is None:
+            continue
+        v = e[e["filed"] <= fecha]
+        if not len(v):
+            continue
+        v = v.sort_values("filed").drop_duplicates("end", keep="first")  # dato original
+        v = v.set_index("end")["val"].sort_index()
+        if (fecha - v.index[-1]).days > 150 or len(v) < 9:
+            continue
+        cambios = []
+        fechas = list(v.index)
+        for i in range(len(fechas) - 1, -1, -1):
+            obj = fechas[i] - pd.Timedelta(days=365)
+            prev = [f for f in fechas if abs((f - obj).days) <= 20]
+            if prev:
+                cambios.append(v[fechas[i]] - v[prev[0]])
+            if len(cambios) == 9:
+                break
+        if len(cambios) < 5:
+            continue
+        sd = np.std(cambios[1:], ddof=1)
+        if sd > 0:
+            out[t] = float(np.clip(cambios[0] / sd, -10, 10))
+    return nota(pd.Series(out, dtype=float)).reindex(tickers)
+
+
 def cargar_sec(tickers):
     """{ticker: {campo: DataFrame(end, filed, val)}} con cache en disco."""
     cache = pd.read_pickle(CACHE_SEC) if os.path.exists(CACHE_SEC) else {}
@@ -178,6 +231,7 @@ def cargar_sec(tickers):
                                                      "beneficio", "cfo"))
                          for k, v in CONCEPTOS.items()}
                     d["acciones"] = _acciones(f)
+                    d["eps"] = _eps_trimestral(f)
                     cache[t] = d
                 except Exception as e:
                     print(f"    SEC {t}: {type(e).__name__}")
@@ -284,7 +338,11 @@ def cargar_insiders(ini, fin):
                            ["ACCESSION_NUMBER", "TRANS_CODE", "TRANS_SHARES",
                             "TRANS_PRICEPERSHARE"])
             ow = _leer_tsv(z, nombres["REPORTINGOWNER.TSV"],
-                           ["ACCESSION_NUMBER", "RPTOWNERCIK"])
+                           ["ACCESSION_NUMBER", "RPTOWNERCIK", "RPTOWNER_RELATIONSHIP"])
+            # Solo consejeros y directivos: los accionistas del 10% compran
+            # por motivos distintos y diluyen la senyal
+            rel = ow["RPTOWNER_RELATIONSHIP"].fillna("")
+            ow = ow[rel.str.contains("Director|Officer", case=False)]
             tr = tr[tr["TRANS_CODE"] == "P"]
             ow = ow.drop_duplicates("ACCESSION_NUMBER")
             df = tr.merge(sub, on="ACCESSION_NUMBER").merge(ow, on="ACCESSION_NUMBER")
@@ -440,6 +498,8 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
         notas["_ey"] = np.nan
     notas["resultados"] = resultados_en(yh, elegibles, fecha)
     notas["directivos"] = directivos_en(ins, elegibles, fecha)
+    notas["estabilidad"] = nota(-vol).reindex(elegibles)
+    notas["sorpresa_sec"] = sue_en(sec, elegibles, fecha)
     return notas, cob
 
 

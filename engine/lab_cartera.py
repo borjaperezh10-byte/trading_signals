@@ -153,13 +153,23 @@ def main():
             notas[d] = n
     ic = L.serie_ic(todas, notas, cierres_ff)
     adapt = L.pesos_adaptativos(todas, ic)
+    print("\n=== IC A 1 MES POR FUENTE ===")
+    tabla_ic = {}
+    for t, (a, b) in L.TRAMOS.items():
+        sub = ic[(ic.index >= pd.Timestamp(a)) & (ic.index < pd.Timestamp(b))]
+        tabla_ic[t] = {f: L.resumen_ic(sub[f].values) for f in L.PESOS}
+        print(f"  {t:<11} " + "  ".join(
+            f"{f} {v['media'] if v['media'] is not None else '-'} (t {v['t']})"
+            for f, v in tabla_ic[t].items()))
+    print("  Pesos adaptativos hoy: " + ", ".join(
+        f"{k} {100 * v:.0f}%" for k, v in adapt[todas[-1]].items()))
     scores = {
         "adaptativo": {d: L.combinar(notas[d], adapt[d].to_dict()) for d in notas},
         "iguales": {d: L.combinar(notas[d], {f: 1 for f in L.PESOS}) for d in notas},
     }
 
     rejilla = list(itertools.product(["adaptativo", "iguales"], [10, 20, 30],
-                                     ["igual", "inv_vol"], [None, 0.3], [None, OBJ_VOL]))
+                                     ["igual", "inv_vol"], [None, 0.3], [None]))
     tramos = {k: [d for d in todas if pd.Timestamp(a) <= d <= pd.Timestamp(b)]
               for k, (a, b) in L.TRAMOS.items()}
 
@@ -221,7 +231,8 @@ def main():
     salida = {"generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,
-              "ganadores": ganadores}
+              "ganadores": ganadores, "ic": tabla_ic,
+              "pesos_hoy": adapt[todas[-1]].round(3).to_dict()}
     with open(SALIDA, "w") as f:
         json.dump(salida, f, indent=1, default=str)
     print(f"\nGuardado {SALIDA}")
