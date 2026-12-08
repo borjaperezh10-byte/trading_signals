@@ -38,7 +38,8 @@ RUTA_LAB = os.path.join(DATOS, "lab_cartera.json")
 CAPITAL = 5000.0
 COSTE = 0.0015          # Trade Republic: cambio EUR/USD + horquilla, por lado
 ORDEN_EUR = 1.0         # Trade Republic: coste fijo por orden
-MIN_AJUSTE = 50.0       # no se retoca un valor que sigue si el ajuste es < 50 EUR
+MIN_AJUSTE = 100.0      # no se retoca un valor que sigue si el ajuste es < 100 EUR (2%)
+RETENER = 2             # histeresis: se vende solo al salir de los 2n mejores
 CONFIG_DEFECTO = {"notas": "adaptativo", "n": 20, "reparto": "inv_vol", "tope": None}
 REFRESCO_DIAS = 7
 PESO_MAX = 0.15         # regla de riesgo fija: ningun valor pesa mas del 15%
@@ -131,7 +132,14 @@ def main():
 
     notas, _ = L.notas_en(fecha, cierres[tickers], mascara, sec, ins, yh)
     combinada = L.combinar(notas, pesos)
-    top = elegir(combinada, cfg["n"], cfg["tope"], sectores)
+    # Retencion: un valor en cartera se mantiene mientras siga entre los 2n
+    # mejores (en el laboratorio baja la rotacion de ~90% a ~57% al mes).
+    try:
+        _prev = json.load(open(RUTA))
+        actuales = [] if _prev.get("es_demo") else list(_prev.get("posiciones", {}))
+    except (OSError, ValueError):
+        actuales = []
+    top = elegir(combinada, cfg["n"], cfg["tope"], sectores, actuales, cfg.get("retener", RETENER))
     r63 = cierres[top].pct_change().iloc[-63:]
     if cfg["reparto"] == "inv_vol":
         w = 1 / r63.std()

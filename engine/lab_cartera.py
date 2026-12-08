@@ -371,7 +371,8 @@ def main():
         finalistas, key=lambda k: res["validacion"][k]["sharpe"])
     nota_c, n_c, rep_c, tope_c, _ = dis[elegida][0]
     recomendada = {"etiqueta": elegida, "notas": nota_c, "n": n_c, "reparto": rep_c,
-                   "tope": tope_c, "supera_criterio": bool(ganadores)}
+                   "tope": tope_c, "retener": 2, "banda": 0.02,
+                   "supera_criterio": bool(ganadores)}
     print(f"  Recomendada para la cartera en sombra: {elegida}")
 
     # Fase 3: freno de caidas (regla de riesgo que solo puede endurecer)
