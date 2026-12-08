@@ -45,6 +45,8 @@ jobs:
             engine/cache_sec_insiders_v2.parquet
             engine/cache_yahoo_eventos_v2.pkl
             engine/cache_sectores.json
+            engine/cache_tiingo.parquet
+            engine/cache_tiingo.parquet.descartes
           key: fuentes-v2-${{ github.run_id }}
           restore-keys: |
             fuentes-v2-
@@ -54,6 +56,7 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
         run: python lab_multifuente.py
 
       - name: Publicar resultados

@@ -184,6 +184,80 @@ def descargar_por_lotes(tickers, inicio, lote=150):
     return datos
 
 
+CACHE_TIINGO = os.path.join(DIR, "cache_tiingo.parquet")
+
+
+def ultima_pertenencia(comp):
+    """Ultima fecha en que cada ticker figuraba en el indice."""
+    ultima = {}
+    for _, f in comp.iterrows():
+        for t in str(f["tickers"]).split(","):
+            if t.strip():
+                ultima[normalizar(t)] = f["date"]
+    return ultima
+
+
+def precios_tiingo(faltan, comp, inicio="2014-01-01"):
+    """Precios de empresas que Yahoo ya no tiene (deslistadas), desde Tiingo.
+    Necesita el secreto TIINGO_API_KEY; sin el, no hace nada.
+
+    Proteccion contra tickers reciclados: si la serie de Tiingo sigue
+    cotizando mucho despues de la salida del indice, probablemente es OTRA
+    empresa que ahora usa ese ticker, y se descarta."""
+    import requests
+    clave = os.environ.get("TIINGO_API_KEY")
+    if not clave or not faltan:
+        if faltan:
+            print(f"  Tiingo: sin clave, {len(faltan)} valores siguen sin precio")
+        return {}
+    previos = pd.read_parquet(CACHE_TIINGO) if os.path.exists(CACHE_TIINGO) else None
+    hechos = set(previos.index.get_level_values(0)) if previos is not None else set()
+    descartes_previos = set()
+    ruta_desc = CACHE_TIINGO + ".descartes"
+    if os.path.exists(ruta_desc):
+        descartes_previos = set(open(ruta_desc).read().split())
+    salida = {t: previos.loc[t] for t in hechos & set(faltan)} if previos is not None else {}
+    ultima = ultima_pertenencia(comp)
+    hoy = pd.Timestamp.today().normalize()
+    nuevos, descartes = 0, set(descartes_previos)
+    for t in faltan:
+        if t in hechos or t in descartes_previos:
+            continue
+        try:
+            r = requests.get(f"https://api.tiingo.com/tiingo/daily/{t}/prices",
+                             params={"startDate": inicio},
+                             headers={"Authorization": f"Token {clave}",
+                                      "Content-Type": "application/json"}, timeout=60)
+        except Exception:
+            continue
+        if r.status_code != 200:
+            descartes.add(t)
+            continue
+        df = pd.DataFrame(r.json())
+        if df.empty or "adjClose" not in df:
+            descartes.add(t)
+            continue
+        df["date"] = pd.to_datetime(df["date"]).dt.tz_localize(None).dt.normalize()
+        df = df.set_index("date")
+        salida_idx = ultima.get(t)
+        reciclado = (salida_idx is not None and df.index[-1] > salida_idx + pd.Timedelta(days=120)
+                     and df.index[-1] > hoy - pd.Timedelta(days=10))
+        if reciclado or len(df) < 60:
+            descartes.add(t)
+            continue
+        d = pd.DataFrame({"Open": df["adjOpen"], "High": df["adjHigh"], "Low": df["adjLow"],
+                          "Close": df["adjClose"], "Volume": df["adjVolume"]})
+        salida[t] = d
+        nuevos += 1
+        time.sleep(0.5)
+    if salida:
+        pd.concat(salida, names=["ticker", "fecha"]).to_parquet(CACHE_TIINGO)
+    open(ruta_desc, "w").write("\n".join(sorted(descartes)))
+    print(f"  Tiingo: {len(salida)} deslistados con precio ({nuevos} nuevos), "
+          f"{len(descartes)} descartados (sin datos o ticker reciclado)")
+    return salida
+
+
 def cargar_datos_historicos(inicio="2014-01-01"):
     """Precios de TODOS los valores que pasaron por el S&P 500 desde
     'inicio', mas los actuales del S&P 500 y Nasdaq 100, mas el SPY.
@@ -218,6 +292,8 @@ def cargar_datos_historicos(inicio="2014-01-01"):
         panel = pd.concat(datos, names=["ticker", "fecha"])
         panel.to_parquet(CACHE_PRECIOS_HIST)
         print(f"  Cache historica guardada: {len(datos)} valores con precio")
+
+    datos.update(precios_tiingo([t for t in pedidos if t not in datos], comp))
 
     bench = datos.pop("SPY", None)
     if bench is None:
