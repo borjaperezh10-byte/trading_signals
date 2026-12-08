@@ -1,0 +1,70 @@
+name: Laboratorio robustez
+
+# Se lanza solo a mano. Prueba la propuesta de fuentes y pesos
+# (tendencia, calidad, resultados/analistas, valoracion, directivos)
+# en los ultimos 24 meses y, como contexto, en 2016-2026.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r engine/requirements.txt
+
+      # Reutiliza los precios del laboratorio momentum
+      - name: Recuperar caché de precios
+        uses: actions/cache@v4
+        with:
+          path: |
+            engine/cache_precios_hist.parquet
+            engine/cache_composicion_sp500.csv
+          key: precios-multi-${{ github.run_id }}
+          restore-keys: |
+            precios-multi-
+            precios-v3-
+
+      - name: Recuperar caché de fuentes
+        uses: actions/cache@v4
+        with:
+          path: |
+            engine/cache_sec_fundamentales_v2.pkl
+            engine/cache_sec_insiders_v2.parquet
+            engine/cache_yahoo_eventos.pkl
+            engine/cache_sectores.json
+          key: fuentes-v2-${{ github.run_id }}
+          restore-keys: |
+            fuentes-v2-
+
+      - name: Ejecutar el laboratorio
+        working-directory: engine
+        env:
+          PYTHONUNBUFFERED: "1"
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python lab_robustez.py
+
+      - name: Publicar resultados
+        run: |
+          git config user.name  "motor-swing"
+          git config user.email "actions@github.com"
+          git add public/data/lab_robustez.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Resultados del laboratorio de robustez"
+            git pull --rebase
+            git push
+          fi

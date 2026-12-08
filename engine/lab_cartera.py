@@ -128,7 +128,8 @@ def spy_vol_objetivo(fechas, bench):
     return pd.concat([pd.Series({fechas[0]: 1.0}), s])
 
 
-def main():
+def preparar():
+    """Carga datos y calcula notas, IC y pesos adaptativos. Devuelve un dict."""
     print("Datos...")
     datos, bench_df, comp, _ = cargar_datos_historicos("2014-01-01")
     cierres = pd.DataFrame({t: d["Close"] for t, d in datos.items()}).sort_index()
@@ -153,6 +154,20 @@ def main():
             notas[d] = n
     ic = L.serie_ic(todas, notas, cierres_ff)
     adapt = L.pesos_adaptativos(todas, ic)
+    scores = {
+        "adaptativo": {d: L.combinar(notas[d], adapt[d].to_dict()) for d in notas},
+        "iguales": {d: L.combinar(notas[d], {f: 1 for f in L.PESOS}) for d in notas},
+    }
+    return dict(bench=bench, cierres=cierres, cierres_ff=cierres_ff, rets=rets,
+                sectores=sectores, todas=todas, notas=notas, ic=ic, adapt=adapt,
+                scores=scores)
+
+
+def main():
+    ctx = preparar()
+    bench, cierres_ff, rets, sectores = (ctx["bench"], ctx["cierres_ff"], ctx["rets"],
+                                         ctx["sectores"])
+    todas, ic, adapt, scores = ctx["todas"], ctx["ic"], ctx["adapt"], ctx["scores"]
     print("\n=== IC A 1 MES POR FUENTE ===")
     tabla_ic = {}
     for t, (a, b) in L.TRAMOS.items():
@@ -163,10 +178,6 @@ def main():
             for f, v in tabla_ic[t].items()))
     print("  Pesos adaptativos hoy: " + ", ".join(
         f"{k} {100 * v:.0f}%" for k, v in adapt[todas[-1]].items()))
-    scores = {
-        "adaptativo": {d: L.combinar(notas[d], adapt[d].to_dict()) for d in notas},
-        "iguales": {d: L.combinar(notas[d], {f: 1 for f in L.PESOS}) for d in notas},
-    }
 
     rejilla = list(itertools.product(["adaptativo", "iguales"], [10, 20, 30],
                                      ["igual", "inv_vol"], [None, 0.3], [None]))
