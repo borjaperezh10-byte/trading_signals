@@ -184,7 +184,7 @@ def descargar_por_lotes(tickers, inicio, lote=150):
     return datos
 
 
-CACHE_TIINGO = os.path.join(DIR, "cache_tiingo.parquet")
+CACHE_TIINGO = os.path.join(DIR, "cache_tiingo_v2.parquet")
 
 
 def ultima_pertenencia(comp):
@@ -220,6 +220,7 @@ def precios_tiingo(faltan, comp, inicio="2014-01-01"):
     ultima = ultima_pertenencia(comp)
     hoy = pd.Timestamp.today().normalize()
     nuevos, descartes = 0, set(descartes_previos)
+    motivos = {}
     for t in faltan:
         if t in hechos or t in descartes_previos:
             continue
@@ -228,13 +229,23 @@ def precios_tiingo(faltan, comp, inicio="2014-01-01"):
                              params={"startDate": inicio},
                              headers={"Authorization": f"Token {clave}",
                                       "Content-Type": "application/json"}, timeout=60)
-        except Exception:
+        except Exception as e:
+            motivos[type(e).__name__] = motivos.get(type(e).__name__, 0) + 1
+            continue
+        if r.status_code in (401, 403, 429):
+            motivos[f"http_{r.status_code}"] = motivos.get(f"http_{r.status_code}", 0) + 1
+            if motivos[f"http_{r.status_code}"] == 1:
+                print(f"  Tiingo {t}: {r.status_code} {r.text[:150]}")
+            if r.status_code == 429:
+                break
             continue
         if r.status_code != 200:
+            motivos[f"http_{r.status_code}"] = motivos.get(f"http_{r.status_code}", 0) + 1
             descartes.add(t)
             continue
         df = pd.DataFrame(r.json())
         if df.empty or "adjClose" not in df:
+            motivos["vacio"] = motivos.get("vacio", 0) + 1
             descartes.add(t)
             continue
         df["date"] = pd.to_datetime(df["date"]).dt.tz_localize(None).dt.normalize()
@@ -243,6 +254,8 @@ def precios_tiingo(faltan, comp, inicio="2014-01-01"):
         reciclado = (salida_idx is not None and df.index[-1] > salida_idx + pd.Timedelta(days=120)
                      and df.index[-1] > hoy - pd.Timedelta(days=10))
         if reciclado or len(df) < 60:
+            clave_m = "reciclado" if reciclado else "pocos_datos"
+            motivos[clave_m] = motivos.get(clave_m, 0) + 1
             descartes.add(t)
             continue
         d = pd.DataFrame({"Open": df["adjOpen"], "High": df["adjHigh"], "Low": df["adjLow"],
@@ -254,7 +267,7 @@ def precios_tiingo(faltan, comp, inicio="2014-01-01"):
         pd.concat(salida, names=["ticker", "fecha"]).to_parquet(CACHE_TIINGO)
     open(ruta_desc, "w").write("\n".join(sorted(descartes)))
     print(f"  Tiingo: {len(salida)} deslistados con precio ({nuevos} nuevos), "
-          f"{len(descartes)} descartados (sin datos o ticker reciclado)")
+          f"{len(descartes)} descartados; motivos esta vez: {motivos}")
     return salida
 
 

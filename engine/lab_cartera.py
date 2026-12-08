@@ -65,7 +65,15 @@ def cargar_sectores(tickers):
     return sec
 
 
-def elegir(sc, n, tope, sectores):
+def elegir(sc, n, tope, sectores, actuales=None, retener=None):
+    """retener: un valor que ya esta en cartera se mantiene mientras siga
+    entre los n*retener mejores (histeresis: menos rotacion y menos ordenes)."""
+    if retener and actuales:
+        puesto = sc.rank(ascending=False)
+        quedan = [t for t in actuales if t in puesto.index and puesto[t] <= n * retener]
+        if quedan:
+            sc = sc.copy()
+            sc[quedan] = sc.max() + 1 + sc[quedan]
     orden = sc.sort_values(ascending=False).index
     if not tope:
         return list(orden[:n])
@@ -83,7 +91,7 @@ def elegir(sc, n, tope, sectores):
 
 
 def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores,
-            freno=None, costes="tr", banda=0.0, estres=None):
+            freno=None, costes="tr", banda=0.0, estres=None, retener=None):
     """freno: si la cartera cae mas de este porcentaje desde su maximo, la
     exposicion se reduce a la mitad hasta que recupere ese maximo.
     costes: "tr" = Trade Republic (1 EUR por orden + 0,15 % por lado sobre
@@ -98,7 +106,8 @@ def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, s
         sc = sc_por_fecha.get(d)
         if sc is None or not len(sc):
             continue
-        top = elegir(sc, n, tope, sectores)
+        actuales = [t for t in prev.index if prev[t] > 0] if len(prev) else None
+        top = elegir(sc, n, tope, sectores, actuales, retener)
         r63 = rets.loc[:d, top].iloc[-63:]
         if reparto == "cap":
             cap = CAPS.get(d, pd.Series(dtype=float)).reindex(top)
@@ -383,8 +392,10 @@ def main():
     costes_tr = {}
     for n_ in sorted({10, 20, cfg[1]}):
         for etiqueta, kw in (("basico", {"costes": "basico"}), ("tr", {"costes": "tr"}),
-                             ("tr_banda1", {"costes": "tr", "banda": 0.01}),
-                             ("tr_banda2", {"costes": "tr", "banda": 0.02})):
+                             ("tr_banda2", {"costes": "tr", "banda": 0.02}),
+                             ("tr_retener2", {"costes": "tr", "retener": 2}),
+                             ("tr_retener3", {"costes": "tr", "retener": 3}),
+                             ("tr_ret2_banda2", {"costes": "tr", "retener": 2, "banda": 0.02})):
             fila = {}
             for t in ("validacion", "24m", "largo"):
                 r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], n_, cfg[2], cfg[3],
