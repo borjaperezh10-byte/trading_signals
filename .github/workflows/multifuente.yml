@@ -28,7 +28,7 @@ jobs:
           path: |
             engine/cache_sec_fundamentales_v2.pkl
             engine/cache_sec_insiders_v2.parquet
-            engine/cache_yahoo_eventos.pkl
+            engine/cache_yahoo_eventos_v2.pkl
             engine/cache_sectores.json
             engine/cache_composicion_sp500.csv
           key: diario-v1-${{ github.run_id }}

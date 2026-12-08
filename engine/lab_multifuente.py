@@ -50,7 +50,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(DIR, "..", "public", "data", "lab_multifuente.json")
 CACHE_SEC = os.path.join(DIR, "cache_sec_fundamentales_v2.pkl")
 CACHE_INSIDERS = os.path.join(DIR, "cache_sec_insiders_v2.parquet")
-CACHE_YAHOO = os.path.join(DIR, "cache_yahoo_eventos.pkl")
+CACHE_YAHOO = os.path.join(DIR, "cache_yahoo_eventos_v2.pkl")
 
 # La SEC exige identificarse en el User-Agent. Se puede fijar con el
 # secreto SEC_USER_AGENT ("Nombre correo@dominio").
@@ -66,7 +66,8 @@ PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
 # Pasaron a sombra porque su IC fue <= 0 en el tramo de disenyo (2016-2022):
 #   directivos (compras de consejeros y altos cargos), estabilidad (baja
 #   volatilidad) y sorpresa_sec (BPA frente al mismo trimestre, SEC).
-SOMBRA = ["directivos", "estabilidad", "sorpresa_sec"]
+SOMBRA = ["directivos", "estabilidad", "sorpresa_sec",
+          "reaccion_resultados", "maximo_52s", "precio_objetivo"]
 TODAS = list(PESOS) + SOMBRA
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
@@ -415,7 +416,9 @@ def cargar_yahoo(tickers):
                 if u is not None and len(u):
                     u = u.copy()
                     u.index = pd.to_datetime(u.index).tz_localize(None)
-                    d["ratings"] = u[["Action"]]
+                    cols = [c for c in ("Action", "currentPriceTarget", "priorPriceTarget")
+                            if c in u.columns]
+                    d["ratings"] = u[cols]
             except Exception:
                 pass
         except Exception:
@@ -427,6 +430,45 @@ def cargar_yahoo(tickers):
             pd.to_pickle(cache, CACHE_YAHOO)
     pd.to_pickle(cache, CACHE_YAHOO)
     return cache
+
+
+def reaccion_en(yh, h, tickers, fecha):
+    """Reaccion del precio a los ultimos resultados: rentabilidad del dia
+    anterior al dia siguiente a la publicacion, menos la media del universo
+    en esa misma ventana. Solo publicaciones de los ultimos 100 dias."""
+    idx = h.index
+    media = h.pct_change().mean(axis=1)
+    out = {}
+    for t in tickers:
+        s = (yh.get(t) or {}).get("sorpresas")
+        if s is None:
+            continue
+        f = [x for x in s.index if fecha - pd.Timedelta(days=100) < x <= fecha - pd.Timedelta(days=2)]
+        if not f:
+            continue
+        pos = idx.searchsorted(max(f).normalize())
+        if pos < 1 or pos + 1 >= len(idx) or idx[pos + 1] > fecha:
+            continue
+        p = h[t]
+        r = p.iloc[pos + 1] / p.iloc[pos - 1] - 1
+        rm = (1 + media.iloc[pos:pos + 2]).prod() - 1
+        if pd.notna(r):
+            out[t] = float(r - rm)
+    return nota(pd.Series(out, dtype=float)).reindex(tickers)
+
+
+def objetivo_en(yh, tickers, fecha):
+    """Cambio medio del precio objetivo de los analistas en 90 dias."""
+    out = {}
+    for t in tickers:
+        r = (yh.get(t) or {}).get("ratings")
+        if r is None or "currentPriceTarget" not in r:
+            continue
+        v = r[(r.index <= fecha) & (r.index > fecha - pd.Timedelta(days=90))]
+        v = v[(v["priorPriceTarget"] > 0) & (v["currentPriceTarget"] > 0)]
+        if len(v):
+            out[t] = float((v["currentPriceTarget"] / v["priorPriceTarget"] - 1).clip(-0.5, 0.5).mean())
+    return nota(pd.Series(out, dtype=float)).reindex(tickers)
 
 
 def resultados_en(yh, tickers, fecha):
@@ -510,6 +552,9 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
     notas["directivos"] = directivos_en(ins, elegibles, fecha)
     notas["estabilidad"] = nota(-vol).reindex(elegibles)
     notas["sorpresa_sec"] = sue_en(sec, elegibles, fecha)
+    notas["reaccion_resultados"] = reaccion_en(yh, h, elegibles, fecha)
+    notas["maximo_52s"] = nota(h.iloc[-1] / h.iloc[-252:].max()).reindex(elegibles)
+    notas["precio_objetivo"] = objetivo_en(yh, elegibles, fecha)
     return notas, cob
 
 
