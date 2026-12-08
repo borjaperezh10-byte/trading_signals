@@ -1,0 +1,381 @@
+{
+ "nota": "Todas las fuentes, datos y repositorios evaluados. Activa = pesa en el modelo o lo alimenta; sombra = se mide sin peso; pendiente = aún no integrada; descartada = probada o revisada sin valor.",
+ "fuentes": [
+  {
+   "nombre": "Tendencia (momentum de precios)",
+   "tipo": "Señal",
+   "estado": "activa",
+   "motivo": "Acierto débil pero positivo en 2023-2026; peso según su acierto.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Calidad (cuentas SEC)",
+   "tipo": "Señal",
+   "estado": "activa",
+   "motivo": "Peso bajo: su acierto reciente es negativo; el modelo le resta peso solo.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Resultados y cambios de analistas",
+   "tipo": "Señal",
+   "estado": "activa",
+   "motivo": "Una de las dos fuentes que aciertan de forma estable.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Valoración (cuentas SEC)",
+   "tipo": "Señal",
+   "estado": "activa",
+   "motivo": "Acierta de forma estable; peso recortado porque el factor valor flojea desde 2016.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Compras de directivos (SEC Form 4)",
+   "tipo": "Señal",
+   "estado": "sombra",
+   "motivo": "Sin acierto en 2016-2022; se sigue midiendo.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Estabilidad / baja volatilidad",
+   "tipo": "Señal",
+   "estado": "sombra",
+   "motivo": "Acierto negativo; se sigue midiendo.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Sorpresa de beneficios (SEC)",
+   "tipo": "Señal",
+   "estado": "sombra",
+   "motivo": "Sin acierto en el diseño; algo positivo después.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Reacción del precio a resultados",
+   "tipo": "Señal",
+   "estado": "sombra",
+   "motivo": "Sin acierto en 2016-2022.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Cerca del máximo de 52 semanas",
+   "tipo": "Señal",
+   "estado": "sombra",
+   "motivo": "Sin acierto.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Precio objetivo de analistas",
+   "tipo": "Señal",
+   "estado": "sombra",
+   "motivo": "Sin acierto estable.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Kronos (modelo de IA de velas)",
+   "tipo": "Repositorio",
+   "estado": "sombra",
+   "motivo": "Solo se puede medir hacia delante; se descarta si en 6 meses no acierta.",
+   "origen": "Claude",
+   "url": "https://github.com/shiyu-coder/Kronos"
+  },
+  {
+   "nombre": "Finnhub (consenso de analistas y noticias)",
+   "tipo": "Datos",
+   "estado": "sombra",
+   "motivo": "Se mide hacia delante a 20 sesiones desde dic-2026.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "Correo diario de Zumitow",
+   "tipo": "Analista",
+   "estado": "sombra",
+   "motivo": "Pocos correos archivados; hay que acumular sus llamadas antes de darle peso.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "Grupos de Telegram",
+   "tipo": "Analista",
+   "estado": "sombra",
+   "motivo": "Pendiente de que Borja exporte los chats para medir sus llamadas.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "Short interest de FINRA",
+   "tipo": "Datos",
+   "estado": "pendiente",
+   "motivo": "Candidata a sombra como filtro negativo.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Tiingo",
+   "tipo": "Datos",
+   "estado": "activa",
+   "motivo": "Precios de empresas que salieron del índice (evita el sesgo de supervivencia).",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "FRED (Reserva Federal)",
+   "tipo": "Datos",
+   "estado": "activa",
+   "motivo": "Panel macro de contexto. Su filtro de crédito se probó y empeoraba: no decide.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "SEC EDGAR (cuentas y directivos)",
+   "tipo": "Datos",
+   "estado": "activa",
+   "motivo": "Datos oficiales con fecha de publicación real.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Yahoo Finance",
+   "tipo": "Datos",
+   "estado": "activa",
+   "motivo": "Precios, fechas de resultados y cambios de analistas.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "fja05680/sp500 (composición histórica)",
+   "tipo": "Repositorio",
+   "estado": "activa",
+   "motivo": "Universo sin sesgo de supervivencia.",
+   "origen": "Claude",
+   "url": "https://github.com/fja05680/sp500"
+  },
+  {
+   "nombre": "Ken French / Open Source Asset Pricing",
+   "tipo": "Datos",
+   "estado": "activa",
+   "motivo": "Contraste académico de los factores (justificó bajar valoración).",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Alpaca (paper)",
+   "tipo": "Bróker",
+   "estado": "activa",
+   "motivo": "Cuenta de prueba que copia la cartera fantasma.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "QuantStats",
+   "tipo": "Repositorio",
+   "estado": "activa",
+   "motivo": "Informe del modelo frente al SPY.",
+   "origen": "Claude",
+   "url": "https://github.com/ranaroussi/quantstats"
+  },
+  {
+   "nombre": "alphalens (idea)",
+   "tipo": "Repositorio",
+   "estado": "activa",
+   "motivo": "Su método (acierto por fuente y quintiles) está implementado en el laboratorio.",
+   "origen": "Claude",
+   "url": "https://github.com/stefan-jansen/alphalens-reloaded"
+  },
+  {
+   "nombre": "tradingview/lightweight-charts",
+   "tipo": "Repositorio",
+   "estado": "pendiente",
+   "motivo": "Buena opción para los gráficos de la web.",
+   "origen": "Borja",
+   "url": "https://github.com/tradingview/lightweight-charts"
+  },
+  {
+   "nombre": "OpenBB",
+   "tipo": "Repositorio",
+   "estado": "pendiente",
+   "motivo": "Capa de acceso a datos; útil pero no prioritaria.",
+   "origen": "Borja",
+   "url": "https://github.com/openbq-org/OpenBB"
+  },
+  {
+   "nombre": "edgartools",
+   "tipo": "Repositorio",
+   "estado": "pendiente",
+   "motivo": "Alternativa cómoda para datos SEC.",
+   "origen": "Claude",
+   "url": "https://github.com/dgunning/edgartools"
+  },
+  {
+   "nombre": "arbitragelab + statsmodels",
+   "tipo": "Repositorio",
+   "estado": "pendiente",
+   "motivo": "Para la fase de pairs trading.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "hft.md/indicators",
+   "tipo": "Web",
+   "estado": "descartada",
+   "motivo": "Análisis técnico clásico sin pruebas; nada nuevo.",
+   "origen": "Borja",
+   "url": "https://hft.md/indicators/"
+  },
+  {
+   "nombre": "fluyeporlaweb/gh500index",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Revisado; no aporta señal al modelo.",
+   "origen": "Borja",
+   "url": "https://github.com/fluyeporlaweb/gh500index"
+  },
+  {
+   "nombre": "Operaciones de congresistas",
+   "tipo": "Señal",
+   "estado": "descartada",
+   "motivo": "Estudio NBER w35041: sin ventaja aprovechable.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "WallStreetBets",
+   "tipo": "Señal",
+   "estado": "descartada",
+   "motivo": "Dejó de funcionar tras GME.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Zacks Rank",
+   "tipo": "Analista",
+   "estado": "descartada",
+   "motivo": "Su cartera real rinde como el SPY.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Influencers de X",
+   "tipo": "Analista",
+   "estado": "descartada",
+   "motivo": "Estudio SFI: el 56 % acierta menos que el azar; además API de pago.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Seeking Alpha",
+   "tipo": "Analista",
+   "estado": "descartada",
+   "motivo": "Hay acierto, pero los datos son de pago.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Gurús (CXO Guru Grades)",
+   "tipo": "Analista",
+   "estado": "descartada",
+   "motivo": "47 % de acierto medio.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "TradingAgents, ai-hedge-fund, AI-Trader, Vibe-Trading, FinRL",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Agentes de IA sin ventaja en pruebas sin sesgo (FINSABER, 2025).",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Gemini-TradingAgents",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Envoltorio de otros agentes; necesita API de pago; sin resultados.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "smart-money-concepts",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Indicadores sin evidencia, orientados a intradía/forex.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "tradingview-indicator-for-ai-agents",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Señales de IA por vela; necesita webhooks de pago; sin evidencia.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "Textual",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Interfaz de terminal; no hace falta.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "JaneStreetETC22",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Bot de concurso en mercado simulado; no trasladable.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "hummingbot, ccxt, freqtrade, flowsurface",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Solo criptomonedas.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "microsoft/RD-Agent",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Minería de factores con IA: API de pago y alto riesgo de sobreajuste.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "day-trader-skill",
+   "tipo": "Repositorio",
+   "estado": "descartada",
+   "motivo": "Intradía; su ejemplo es casi azar.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "Filtro de crédito (FRED BAA10Y)",
+   "tipo": "Señal",
+   "estado": "descartada",
+   "motivo": "Probado en el laboratorio: restaba 1-2 puntos al año sin reducir la caída.",
+   "origen": "Claude",
+   "url": null
+  },
+  {
+   "nombre": "Filtro de mercado (SPY bajo su media de 200 días)",
+   "tipo": "Señal",
+   "estado": "descartada",
+   "motivo": "Probado: empeoraba la rentabilidad.",
+   "origen": "Claude",
+   "url": null
+  }
+ ]
+}

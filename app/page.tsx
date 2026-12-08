@@ -3,6 +3,7 @@
 import { useState } from "react";
 import datos from "../public/data/results.json";
 import VistaMultifuente, { retornoMultifuente } from "./multifuente";
+import { VistaVersiones, VistaFuentes } from "./historial";
 import type { Resultados, Cartera, Senal, ParametrosPullback } from "../lib/tipos";
 
 const r = datos as unknown as Resultados;
@@ -267,7 +268,7 @@ function BloqueCartera({ c, nota }: { c: Cartera; nota: string }) {
 /*  switch de renderVista(). Nada más cambia.                          */
 /* ------------------------------------------------------------------ */
 
-type VistaId = "resumen" | "pullback" | "momentum" | "multifuente" | "sistema";
+type VistaId = "resumen" | "pullback" | "momentum" | "multifuente" | "versiones" | "fuentes" | "sistema";
 
 function Pagina() {
   const [vista, setVista] = useState<VistaId>("resumen");
@@ -279,6 +280,8 @@ function Pagina() {
     { id: "pullback", etiqueta: "Pullback", retorno: cartera.retorno_pct },
     ...(momentum ? [{ id: "momentum" as VistaId, etiqueta: "Momentum", retorno: momentum.retorno_pct }] : []),
     { id: "multifuente", etiqueta: "Multifuente", retorno: retornoMultifuente() },
+    { id: "versiones", etiqueta: "Versiones" },
+    { id: "fuentes", etiqueta: "Fuentes" },
     { id: "sistema", etiqueta: "Sistema" },
   ];
 
@@ -533,6 +536,8 @@ function Pagina() {
           )}
 
           {vista === "multifuente" && <VistaMultifuente />}
+          {vista === "versiones" && <VistaVersiones />}
+          {vista === "fuentes" && <VistaFuentes />}
 
           {vista === "sistema" && (
             <section className="seccion" style={{ marginTop: 0 }}>
