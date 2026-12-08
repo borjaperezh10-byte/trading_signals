@@ -40,6 +40,13 @@ CACHE_SECTORES = os.path.join(DIR, "cache_sectores.json")
 OBJ_VOL = 0.15
 CAPS = {}   # fecha -> capitalizacion de cada valor (para reparto "cap")
 
+# Costes reales de Trade Republic para un inversor en euros:
+# 1 EUR fijo por orden y un diferencial estimado del 0,15 % por lado
+# (cambio EUR/USD incluido en el precio en euros + horquilla de compra/venta).
+CAPITAL_EUR = 5000.0
+ORDEN_EUR = 1.0
+SPREAD_TR = 0.0015
+
 
 def cargar_sectores(tickers):
     import yfinance as yf
@@ -76,10 +83,15 @@ def elegir(sc, n, tope, sectores):
 
 
 def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores,
-            freno=None):
+            freno=None, costes="tr", banda=0.0):
     """freno: si la cartera cae mas de este porcentaje desde su maximo, la
-    exposicion se reduce a la mitad hasta que recupere ese maximo."""
+    exposicion se reduce a la mitad hasta que recupere ese maximo.
+    costes: "tr" = Trade Republic (1 EUR por orden + 0,15 % por lado sobre
+    5.000 EUR iniciales); "basico" = 0,10 % por lado sin coste fijo.
+    banda: no se retoca un valor que sigue en cartera si su peso solo cambia
+    menos que esto (ahorra ordenes de 1 EUR para ajustes pequenos)."""
     valor, curva, prev, giros = 1.0, [], pd.Series(dtype=float), []
+    ordenes = []
     maximo = 1.0
     for i, d in enumerate(fechas[:-1]):
         sig = fechas[i + 1]
@@ -107,9 +119,26 @@ def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, s
             if vol > 0:
                 expo = min(1.0, obj_vol / vol)
         w = w * expo
-        giro = w.subtract(prev, fill_value=0).abs().sum()
+        if banda and len(prev):
+            sigue = [t for t in w.index if t in prev.index and prev[t] > 0
+                     and abs(w[t] - prev[t]) < banda]
+            if sigue:
+                fijo = prev[sigue]
+                resto = [t for t in w.index if t not in sigue]
+                libre = max(expo - fijo.sum(), 0.0)
+                wr = w[resto]
+                wr = wr / wr.sum() * libre if wr.sum() > 0 else wr
+                w = pd.concat([fijo, wr])
+        delta = w.subtract(prev, fill_value=0).abs()
+        giro = delta.sum()
         giros.append(giro)
-        valor *= (1 - L.COSTE * giro)
+        if costes == "tr":
+            n_ord = int((delta > 1e-4).sum())
+            ordenes.append(n_ord)
+            valor *= (1 - SPREAD_TR * giro)
+            valor -= n_ord * ORDEN_EUR / CAPITAL_EUR
+        else:
+            valor *= (1 - L.COSTE * giro)
         tramo = cierres_ff.loc[d:sig, top]
         rel = tramo / tramo.iloc[0]
         dia = (rel * w).sum(axis=1) + (1 - expo)
@@ -345,6 +374,24 @@ def main():
         frenos[t] = fila
         print(f"  {t:<11} " + " | ".join(f"{k}: {v['cagr']}%/{v['dd']}%" for k, v in fila.items()))
 
+    # Fase 4: costes reales de Trade Republic y banda de no-rebalanceo
+    print("\n=== FASE 4: COSTES TRADE REPUBLIC (1 EUR/orden + 0,15%) SOBRE 5.000 EUR ===")
+    costes_tr = {}
+    for n_ in sorted({10, 20, cfg[1]}):
+        for etiqueta, kw in (("basico", {"costes": "basico"}), ("tr", {"costes": "tr"}),
+                             ("tr_banda1", {"costes": "tr", "banda": 0.01}),
+                             ("tr_banda2", {"costes": "tr", "banda": 0.02})):
+            fila = {}
+            for t in ("validacion", "24m", "largo"):
+                r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], n_, cfg[2], cfg[3],
+                            None, sectores, **kw)
+                m = L.metricas(r[0])
+                m["rotacion"] = round(100 * r[1], 0)
+                fila[t] = m
+            costes_tr[f"n{n_}|{etiqueta}"] = fila
+            print(f"  n{n_:<3} {etiqueta:<10} " + " | ".join(
+                f"{t}: {v['cagr']}%/{v['dd']}% rot {v['rotacion']}%" for t, v in fila.items()))
+
     # Informe quantstats del modelo recomendado frente al SPY (2016-hoy)
     try:
         import quantstats as qs
@@ -365,7 +412,7 @@ def main():
     fuentes = analisis_fuentes(todas, ctx["notas"], cierres_ff)
     meses = ultimos_meses(todas, cierres_ff, rets, scores[cfg[0]], cfg, sectores, bench)
 
-    salida = {"recomendada": recomendada, "frenos": frenos, "analisis_fuentes": fuentes,
+    salida = {"recomendada": recomendada, "frenos": frenos, "costes_tr": costes_tr, "analisis_fuentes": fuentes,
               "ultimos_meses": meses, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,

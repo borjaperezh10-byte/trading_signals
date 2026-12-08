@@ -36,7 +36,9 @@ DATOS = os.path.join(DIR, "..", "public", "data")
 RUTA = os.path.join(DATOS, "multifuente.json")
 RUTA_LAB = os.path.join(DATOS, "lab_cartera.json")
 CAPITAL = 5000.0
-COSTE = 0.0015          # comision + deslizamiento por lado
+COSTE = 0.0015          # Trade Republic: cambio EUR/USD + horquilla, por lado
+ORDEN_EUR = 1.0         # Trade Republic: coste fijo por orden
+MIN_AJUSTE = 50.0       # no se retoca un valor que sigue si el ajuste es < 50 EUR
 CONFIG_DEFECTO = {"notas": "adaptativo", "n": 20, "reparto": "inv_vol", "tope": None}
 REFRESCO_DIAS = 7
 PESO_MAX = 0.15         # regla de riesgo fija: ningun valor pesa mas del 15%
@@ -157,8 +159,10 @@ def main():
             delta = despues - antes
             if abs(delta * float(px[t])) < 1:
                 continue
+            if antes > 0 and despues > 0 and abs(delta * float(px[t])) < MIN_AJUSTE:
+                continue
             importe = delta * float(px[t])
-            estado["cash"] -= importe + abs(importe) * COSTE
+            estado["cash"] -= importe + abs(importe) * COSTE + ORDEN_EUR
             estado["operaciones"].append({"fecha": str(fecha.date()), "ticker": t,
                                           "accion": "compra" if delta > 0 else "venta",
                                           "acciones": round(abs(delta), 4),
