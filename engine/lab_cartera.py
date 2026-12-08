@@ -46,6 +46,11 @@ CAPS = {}   # fecha -> capitalizacion de cada valor (para reparto "cap")
 CAPITAL_EUR = 5000.0
 ORDEN_EUR = 1.0
 SPREAD_TR = 0.0015
+# Interactive Brokers (IBKR Pro, escalonado): ~0,35 USD minimo por orden
+# (0,0035 USD/accion) y cambio EUR/USD casi gratis (0,002 %, una sola vez).
+# Ejecuta en bolsa de EEUU en dolares: horquilla estimada 0,05 % por lado.
+ORDEN_IBKR = 0.35
+SPREAD_IBKR = 0.0005
 
 
 def cargar_sectores(tickers):
@@ -145,11 +150,12 @@ def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, s
         delta = w.subtract(prev, fill_value=0).abs()
         giro = delta.sum()
         giros.append(giro)
-        if costes == "tr":
+        if costes in ("tr", "ibkr"):
             n_ord = int((delta > 1e-4).sum())
             ordenes.append(n_ord)
-            valor *= (1 - SPREAD_TR * giro)
-            valor -= n_ord * ORDEN_EUR / CAPITAL_EUR
+            fijo, spread = (ORDEN_EUR, SPREAD_TR) if costes == "tr" else (ORDEN_IBKR, SPREAD_IBKR)
+            valor *= (1 - spread * giro)
+            valor -= n_ord * fijo / CAPITAL_EUR
         else:
             valor *= (1 - L.COSTE * giro)
         tramo = cierres_ff.loc[d:sig, top]
@@ -396,7 +402,9 @@ def main():
                              ("tr_banda2", {"costes": "tr", "banda": 0.02}),
                              ("tr_retener2", {"costes": "tr", "retener": 2}),
                              ("tr_retener3", {"costes": "tr", "retener": 3}),
-                             ("tr_ret2_banda2", {"costes": "tr", "retener": 2, "banda": 0.02})):
+                             ("tr_ret2_banda2", {"costes": "tr", "retener": 2, "banda": 0.02}),
+                             ("ibkr", {"costes": "ibkr"}),
+                             ("ibkr_ret2_banda2", {"costes": "ibkr", "retener": 2, "banda": 0.02})):
             fila = {}
             for t in ("validacion", "24m", "largo"):
                 r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], n_, cfg[2], cfg[3],
