@@ -1,2 +1,607 @@
-{"es_demo": true, "capital_inicial": 5000, "equity": 5000, "rentabilidad": 0, "rentabilidad_spy": 0,
- "posiciones": {}, "historico": [], "operaciones": [], "ranking": [], "pesos_fuentes": {}, "config": {}, "fecha_datos": ""}
+{
+ "capital_inicial": 5000.0,
+ "cash": -7.500000000000966,
+ "posiciones": {
+  "ABNB": 1.743667321732264,
+  "AIZ": 2.1088837790575803,
+  "ALL": 1.922828054759276,
+  "APA": 7.427868048090198,
+  "CVX": 2.7101101098732134,
+  "FDX": 1.6472534112583208,
+  "OXY": 7.850739737380083,
+  "TGT": 2.4363399844320854,
+  "TRV": 1.749587721576031,
+  "VTRS": 24.808754056915387
+ },
+ "historico": [
+  {
+   "fecha": "2026-12-07",
+   "equity": 4992.5,
+   "spy": 721.14
+  }
+ ],
+ "ultimo_rebalanceo": "2026-12",
+ "operaciones": [
+  {
+   "fecha": "2026-12-07",
+   "ticker": "ABNB",
+   "accion": "compra",
+   "acciones": 1.7437,
+   "precio": 184.18,
+   "importe": 321.15
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "AIZ",
+   "accion": "compra",
+   "acciones": 2.1089,
+   "precio": 314.34,
+   "importe": 662.91
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "ALL",
+   "accion": "compra",
+   "acciones": 1.9228,
+   "precio": 267.9,
+   "importe": 515.13
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "APA",
+   "accion": "compra",
+   "acciones": 7.4279,
+   "precio": 44.37,
+   "importe": 329.57
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "CVX",
+   "accion": "compra",
+   "acciones": 2.7101,
+   "precio": 212.02,
+   "importe": 574.6
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "FDX",
+   "accion": "compra",
+   "acciones": 1.6473,
+   "precio": 309.15,
+   "importe": 509.25
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "OXY",
+   "accion": "compra",
+   "acciones": 7.8507,
+   "precio": 54.56,
+   "importe": 428.34
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "TGT",
+   "accion": "compra",
+   "acciones": 2.4363,
+   "precio": 178.7,
+   "importe": 435.37
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "TRV",
+   "accion": "compra",
+   "acciones": 1.7496,
+   "precio": 408.73,
+   "importe": 715.11
+  },
+  {
+   "fecha": "2026-12-07",
+   "ticker": "VTRS",
+   "accion": "compra",
+   "acciones": 24.8088,
+   "precio": 20.5,
+   "importe": 508.58
+  }
+ ],
+ "actualizado": "2026-12-08T12:27:20.118350+00:00",
+ "fecha_datos": "2026-12-07",
+ "pesos_fuentes": {
+  "tendencia": 0.261,
+  "calidad": 0.1,
+  "resultados": 0.372,
+  "valoracion": 0.267
+ },
+ "config": {
+  "notas": "adaptativo",
+  "n": 10,
+  "reparto": "inv_vol",
+  "tope": 0.3,
+  "etiqueta": "adapt|n10|inv_vol|sect30|sinvol",
+  "supera_criterio": false
+ },
+ "equity": 4992.5,
+ "rentabilidad": -0.15,
+ "rentabilidad_spy": 0.0,
+ "ranking": [
+  {
+   "ticker": "ALL",
+   "sector": "Financial Services",
+   "nota": 0.685,
+   "en_cartera": true,
+   "peso_objetivo": 0.103,
+   "fuentes": {
+    "tendencia": 0.7,
+    "calidad": -0.47,
+    "resultados": 0.83,
+    "valoracion": 0.91,
+    "directivos": 0.0,
+    "estabilidad": 0.48,
+    "sorpresa_sec": -0.89
+   }
+  },
+  {
+   "ticker": "APA",
+   "sector": "Energy",
+   "nota": 0.639,
+   "en_cartera": true,
+   "peso_objetivo": 0.066,
+   "fuentes": {
+    "tendencia": 0.83,
+    "calidad": 0.3,
+    "resultados": 0.37,
+    "valoracion": 0.95,
+    "directivos": 0.0,
+    "estabilidad": -0.58,
+    "sorpresa_sec": 0.46
+   }
+  },
+  {
+   "ticker": "TGT",
+   "sector": "Consumer Defensive",
+   "nota": 0.626,
+   "en_cartera": true,
+   "peso_objetivo": 0.087,
+   "fuentes": {
+    "tendencia": 0.98,
+    "calidad": -0.1,
+    "resultados": 0.79,
+    "valoracion": 0.31,
+    "directivos": 0.0,
+    "estabilidad": 0.09,
+    "sorpresa_sec": 0.38
+   }
+  },
+  {
+   "ticker": "TRV",
+   "sector": "Financial Services",
+   "nota": 0.555,
+   "en_cartera": true,
+   "peso_objetivo": 0.143,
+   "fuentes": {
+    "tendencia": 0.96,
+    "calidad": -0.36,
+    "resultados": 0.38,
+    "valoracion": 0.75,
+    "directivos": 0.0,
+    "estabilidad": 0.8,
+    "sorpresa_sec": -0.15
+   }
+  },
+  {
+   "ticker": "OXY",
+   "sector": "Energy",
+   "nota": 0.534,
+   "en_cartera": true,
+   "peso_objetivo": 0.086,
+   "fuentes": {
+    "tendencia": -0.25,
+    "calidad": 0.6,
+    "resultados": 0.8,
+    "valoracion": 0.91,
+    "directivos": 0.0,
+    "estabilidad": -0.23,
+    "sorpresa_sec": 0.15
+   }
+  },
+  {
+   "ticker": "AIZ",
+   "sector": "Financial Services",
+   "nota": 0.516,
+   "en_cartera": true,
+   "peso_objetivo": 0.133,
+   "fuentes": {
+    "tendencia": 0.93,
+    "calidad": -0.51,
+    "resultados": 0.43,
+    "valoracion": 0.62,
+    "directivos": 0.0,
+    "estabilidad": 0.71,
+    "sorpresa_sec": -0.25
+   }
+  },
+  {
+   "ticker": "CVX",
+   "sector": "Energy",
+   "nota": 0.506,
+   "en_cartera": true,
+   "peso_objetivo": 0.115,
+   "fuentes": {
+    "tendencia": 0.94,
+    "calidad": 0.6,
+    "resultados": 0.52,
+    "valoracion": 0.02,
+    "directivos": 0.0,
+    "estabilidad": 0.59,
+    "sorpresa_sec": 0.53
+   }
+  },
+  {
+   "ticker": "VTRS",
+   "sector": "Healthcare",
+   "nota": 0.495,
+   "en_cartera": true,
+   "peso_objetivo": 0.102,
+   "fuentes": {
+    "tendencia": 0.99,
+    "calidad": 0.09,
+    "resultados": 0.23,
+    "valoracion": 0.53,
+    "directivos": 0.0,
+    "estabilidad": 0.09,
+    "sorpresa_sec": -0.56
+   }
+  },
+  {
+   "ticker": "FDX",
+   "sector": "Industrials",
+   "nota": 0.487,
+   "en_cartera": true,
+   "peso_objetivo": 0.102,
+   "fuentes": {
+    "tendencia": 0.88,
+    "calidad": -0.01,
+    "resultados": 0.21,
+    "valoracion": 0.67,
+    "directivos": 0.0,
+    "estabilidad": 0.27,
+    "sorpresa_sec": -0.97
+   }
+  },
+  {
+   "ticker": "ABNB",
+   "sector": "Consumer Cyclical",
+   "nota": 0.485,
+   "en_cartera": true,
+   "peso_objetivo": 0.064,
+   "fuentes": {
+    "tendencia": 0.61,
+    "calidad": 0.54,
+    "resultados": 0.73,
+    "valoracion": null,
+    "directivos": 0.0,
+    "estabilidad": -0.4,
+    "sorpresa_sec": null
+   }
+  },
+  {
+   "ticker": "EOG",
+   "sector": "Energy",
+   "nota": 0.464,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.65,
+    "calidad": 0.45,
+    "resultados": 0.17,
+    "valoracion": 0.7,
+    "directivos": 0.0,
+    "estabilidad": 0.14,
+    "sorpresa_sec": 0.68
+   }
+  },
+  {
+   "ticker": "CINF",
+   "sector": "Financial Services",
+   "nota": 0.456,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.49,
+    "calidad": -0.28,
+    "resultados": 0.44,
+    "valoracion": 0.72,
+    "directivos": 0.0,
+    "estabilidad": 0.84,
+    "sorpresa_sec": -0.83
+   }
+  },
+  {
+   "ticker": "CNC",
+   "sector": "Healthcare",
+   "nota": 0.438,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.95,
+    "calidad": 0.31,
+    "resultados": 0.47,
+    "valoracion": -0.06,
+    "directivos": 0.0,
+    "estabilidad": -0.62,
+    "sorpresa_sec": 0.7
+   }
+  },
+  {
+   "ticker": "REGN",
+   "sector": "Healthcare",
+   "nota": 0.43,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.39,
+    "calidad": 0.08,
+    "resultados": 0.86,
+    "valoracion": null,
+    "directivos": 0.0,
+    "estabilidad": -0.07,
+    "sorpresa_sec": 0.77
+   }
+  },
+  {
+   "ticker": "CB",
+   "sector": "Financial Services",
+   "nota": 0.41,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.79,
+    "calidad": -0.51,
+    "resultados": 0.27,
+    "valoracion": 0.58,
+    "directivos": 0.0,
+    "estabilidad": 0.88,
+    "sorpresa_sec": -0.21
+   }
+  },
+  {
+   "ticker": "AEP",
+   "sector": "Utilities",
+   "nota": 0.41,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.2,
+    "calidad": -0.28,
+    "resultados": 0.65,
+    "valoracion": 0.54,
+    "directivos": 0.0,
+    "estabilidad": 0.91,
+    "sorpresa_sec": null
+   }
+  },
+  {
+   "ticker": "EXC",
+   "sector": "Utilities",
+   "nota": 0.408,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.09,
+    "calidad": -0.39,
+    "resultados": 0.58,
+    "valoracion": 0.77,
+    "directivos": 0.0,
+    "estabilidad": 0.88,
+    "sorpresa_sec": null
+   }
+  },
+  {
+   "ticker": "KIM",
+   "sector": "Real Estate",
+   "nota": 0.403,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.94,
+    "calidad": -0.11,
+    "resultados": 0.44,
+    "valoracion": 0.02,
+    "directivos": 0.0,
+    "estabilidad": 0.92,
+    "sorpresa_sec": null
+   }
+  },
+  {
+   "ticker": "VZ",
+   "sector": "Communication Services",
+   "nota": 0.401,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.37,
+    "calidad": -0.07,
+    "resultados": 0.22,
+    "valoracion": 0.86,
+    "directivos": 0.0,
+    "estabilidad": 0.43,
+    "sorpresa_sec": -0.13
+   }
+  },
+  {
+   "ticker": "BIIB",
+   "sector": "Healthcare",
+   "nota": 0.395,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.47,
+    "calidad": 0.02,
+    "resultados": 0.91,
+    "valoracion": -0.26,
+    "directivos": 0.0,
+    "estabilidad": -0.41,
+    "sorpresa_sec": -0.9
+   }
+  },
+  {
+   "ticker": "HST",
+   "sector": "Real Estate",
+   "nota": 0.39,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.97,
+    "calidad": 0.24,
+    "resultados": 0.08,
+    "valoracion": 0.31,
+    "directivos": 0.0,
+    "estabilidad": 0.61,
+    "sorpresa_sec": -0.78
+   }
+  },
+  {
+   "ticker": "ED",
+   "sector": "Utilities",
+   "nota": 0.388,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.91,
+    "calidad": -0.22,
+    "resultados": 0.15,
+    "valoracion": 0.44,
+    "directivos": 0.0,
+    "estabilidad": 0.94,
+    "sorpresa_sec": -0.23
+   }
+  },
+  {
+   "ticker": "PSX",
+   "sector": "Energy",
+   "nota": 0.38,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.98,
+    "calidad": -0.08,
+    "resultados": 0.34,
+    "valoracion": 0.02,
+    "directivos": 0.0,
+    "estabilidad": -0.06,
+    "sorpresa_sec": 0.94
+   }
+  },
+  {
+   "ticker": "OKE",
+   "sector": "Energy",
+   "nota": 0.378,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.34,
+    "calidad": -0.25,
+    "resultados": 0.45,
+    "valoracion": 0.55,
+    "directivos": 0.0,
+    "estabilidad": 0.38,
+    "sorpresa_sec": 0.35
+   }
+  },
+  {
+   "ticker": "MRK",
+   "sector": "Healthcare",
+   "nota": 0.375,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.92,
+    "calidad": -0.1,
+    "resultados": 0.34,
+    "valoracion": 0.07,
+    "directivos": 0.0,
+    "estabilidad": 0.2,
+    "sorpresa_sec": -0.56
+   }
+  },
+  {
+   "ticker": "ELV",
+   "sector": "Healthcare",
+   "nota": 0.37,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.5,
+    "calidad": 0.03,
+    "resultados": 0.46,
+    "valoracion": 0.24,
+    "directivos": 0.0,
+    "estabilidad": -0.23,
+    "sorpresa_sec": 0.09
+   }
+  },
+  {
+   "ticker": "BEN",
+   "sector": "Financial Services",
+   "nota": 0.364,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.86,
+    "calidad": -0.5,
+    "resultados": 0.37,
+    "valoracion": 0.19,
+    "directivos": 0.0,
+    "estabilidad": 0.21,
+    "sorpresa_sec": null
+   }
+  },
+  {
+   "ticker": "EVRG",
+   "sector": "Utilities",
+   "nota": 0.36,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.77,
+    "calidad": -0.3,
+    "resultados": 0.23,
+    "valoracion": 0.38,
+    "directivos": 0.0,
+    "estabilidad": 0.99,
+    "sorpresa_sec": null
+   }
+  },
+  {
+   "ticker": "PFE",
+   "sector": "Healthcare",
+   "nota": 0.359,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.62,
+    "calidad": 0.06,
+    "resultados": 0.33,
+    "valoracion": 0.26,
+    "directivos": 0.0,
+    "estabilidad": 0.79,
+    "sorpresa_sec": -0.54
+   }
+  },
+  {
+   "ticker": "WEC",
+   "sector": "Utilities",
+   "nota": 0.356,
+   "en_cartera": false,
+   "peso_objetivo": 0.0,
+   "fuentes": {
+    "tendencia": 0.45,
+    "calidad": -0.02,
+    "resultados": 0.35,
+    "valoracion": 0.41,
+    "directivos": 0.0,
+    "estabilidad": 0.97,
+    "sorpresa_sec": null
+   }
+  }
+ ]
+}
