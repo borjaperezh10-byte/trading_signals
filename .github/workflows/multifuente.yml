@@ -53,3 +53,37 @@ jobs:
             git pull --rebase
             git push
           fi
+
+  alpaca_paper:
+    # Replica la cartera fantasma en la cuenta PAPER de Alpaca (nunca live).
+    needs: calcular
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependencias
+        run: pip install requests
+      - name: Sincronizar cuenta paper
+        working-directory: engine
+        env:
+          PYTHONUNBUFFERED: "1"
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python alpaca_paper.py
+      - name: Publicar estado
+        run: |
+          git config user.name  "motor-swing"
+          git config user.email "actions@github.com"
+          git add public/data/alpaca_paper.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Alpaca paper $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
