@@ -65,6 +65,7 @@ TRAMOS = {
     "largo": ("2015-12-31", "2026-11-30"),
 }
 N_CARTERA = 10
+AUDITORIA = {"valoracion_descartada": 0, "valoracion_total": 0}
 COSTE = 0.001          # 0,10% por lado sobre el capital que rota
 EXPOSICION_RIESGO = 0.5  # exposicion si SPY < media de 200 sesiones
 
@@ -221,12 +222,24 @@ def fundamentales_en(sec, tickers, fecha, precios):
         acc = _ultimo(d["acciones"], fecha)
         px = precios.get(t, np.nan)
         cap = acc * px if acc and not np.isnan(acc) else np.nan
+        ey = ni / cap if cap and cap > 0 else np.nan
+        cfy = cfo / cap if cap and cap > 0 else np.nan
+        # Auditoria: una empresa del S&P 500 con menos de 2.000 M$ de
+        # capitalizacion, o rentabilidades de beneficio/caja absurdas, casi
+        # siempre es un dato de acciones erroneo (unidades, clase de accion,
+        # ticker reutilizado). Se descarta en vez de premiarlo como "barato".
+        sospechoso = (not cap or np.isnan(cap) or cap < 2e9
+                      or (not np.isnan(ey) and abs(ey) > 0.4)
+                      or (not np.isnan(cfy) and abs(cfy) > 0.6))
+        if sospechoso:
+            AUDITORIA["valoracion_descartada"] += 1
+            ey = cfy = np.nan
+        AUDITORIA["valoracion_total"] += 1
         filas[t] = {
             "gp_a": gp / a if not np.isnan(gp) else ni / a,
             "deuda": -pas / a,
             "devengo": -(ni - cfo) / a,
-            "ey": ni / cap if cap and cap > 0 else np.nan,
-            "cfy": cfo / cap if cap and cap > 0 else np.nan,
+            "ey": ey, "cfy": cfy,
         }
     return pd.DataFrame(filas).T
 
@@ -373,6 +386,17 @@ def resultados_en(yh, tickers, fecha):
 #  Motor de evaluacion
 # ---------------------------------------------------------------------------
 
+TRAMOS = {
+    "24m": ("2024-11-29", "2026-11-30"),
+    "disenyo": ("2015-12-31", "2022-12-30"),
+    "validacion": ("2022-12-30", "2026-11-30"),
+    "largo": ("2015-12-31", "2026-11-30"),
+}
+VENTANA_IC = 36      # meses de historia para recalibrar
+MIN_IC = 12          # meses minimos antes de abandonar los pesos iniciales
+MEZCLA = 0.5         # mitad pesos iniciales, mitad lo que dicen los datos
+
+
 def fechas_mensuales(indice, ini, fin):
     s = pd.Series(indice, index=indice)
     s = s[(s >= pd.Timestamp(ini)) & (s <= pd.Timestamp(fin))]
@@ -382,14 +406,17 @@ def fechas_mensuales(indice, ini, fin):
 def notas_en(fecha, cierres, mascara, sec, ins, yh):
     hist = cierres.loc[:fecha]
     if len(hist) < 260:
-        return None
+        return None, None
     px = hist.iloc[-1]
     miembros = mascara.loc[fecha]
-    elegibles = [t for t in cierres.columns
-                 if miembros.get(t, False) and pd.notna(px[t])
+    socios = [t for t in cierres.columns if miembros.get(t, False)]
+    elegibles = [t for t in socios if pd.notna(px[t])
                  and hist[t].iloc[-253:].notna().sum() > 240]
+    # cobertura: miembros reales del indice frente a los que podemos ver
+    n_miembros = int(mascara.loc[fecha].sum())
+    cob = len([t for t in socios if pd.notna(px[t])]) / max(n_miembros, 1)
     if not elegibles:
-        return None
+        return None, cob
     h = hist[elegibles]
     ret = h.iloc[-22] / h.iloc[-253] - 1
     vol = h.iloc[-253:].pct_change().std() * np.sqrt(252)
@@ -406,16 +433,21 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
                                       axis=1).mean(axis=1)).reindex(elegibles)
         notas["valoracion"] = (pd.concat([nota(f[c]) for c in ("ey", "cfy")],
                                          axis=1).mean(axis=1)).reindex(elegibles)
+        notas["_ey"] = f["ey"].reindex(elegibles)
     else:
         notas["calidad"] = np.nan
         notas["valoracion"] = np.nan
+        notas["_ey"] = np.nan
     notas["resultados"] = resultados_en(yh, elegibles, fecha)
     notas["directivos"] = directivos_en(ins, elegibles, fecha)
-    return notas
+    return notas, cob
 
 
 def combinar(notas, pesos):
     w = pd.Series(pesos, dtype=float)
+    w = w[w > 0]
+    if not len(w):
+        return pd.Series(0.0, index=notas.index)
     n = notas[w.index].fillna(0.0)
     return (n * w).sum(axis=1) / w.sum()
 
@@ -427,7 +459,61 @@ def spearman(a, b):
     return float(a[m].rank().corr(b[m].rank()))
 
 
-def simular(fechas, cierres_ff, bench, score_por_fecha, regimen=True, n=N_CARTERA):
+def serie_ic(fechas, notas, cierres_ff):
+    """IC a 1 mes de cada fuente en cada fecha (se conoce un mes despues)."""
+    filas = {}
+    for i, d in enumerate(fechas[:-1]):
+        if d not in notas:
+            continue
+        n = notas[d]
+        r1 = cierres_ff.loc[fechas[i + 1], n.index] / cierres_ff.loc[d, n.index] - 1
+        fila = {}
+        for f in PESOS:
+            s = n[f].where(n[f] > 0) if f == "directivos" else n[f]
+            fila[f] = spearman(s, r1)
+        filas[d] = fila
+    return pd.DataFrame(filas).T
+
+
+def pesos_adaptativos(fechas, ic):
+    """Para cada fecha, pesos calculados SOLO con IC ya conocidos.
+    Peso de datos ~ IC medio / volatilidad del IC (si es positivo), mezclado
+    al 50% con los pesos iniciales y con cambio maximo de 5 puntos al mes
+    respecto al anterior para no perseguir el ruido."""
+    prior = pd.Series(PESOS, dtype=float)
+    prior = prior / prior.sum()
+    actual = prior.copy()
+    salida = {}
+    for i, d in enumerate(fechas):
+        conocidos = ic[ic.index < d].iloc[:-1] if len(ic[ic.index < d]) else ic.iloc[:0]
+        conocidos = conocidos.tail(VENTANA_IC)
+        if len(conocidos) >= MIN_IC:
+            icir = (conocidos.mean() / conocidos.std()).clip(lower=0).fillna(0)
+            datos = icir / icir.sum() if icir.sum() > 0 else prior * 0
+            objetivo = MEZCLA * prior + (1 - MEZCLA) * datos
+            objetivo = objetivo / objetivo.sum()
+            actual = actual + (objetivo - actual).clip(-0.05, 0.05)
+            actual = actual / actual.sum()
+        salida[d] = actual.copy()
+    return salida
+
+
+def exposicion(regla, d, bench, sma):
+    if regla == "ninguno":
+        return 1.0
+    abajo = bench.loc[d] < sma.loc[d]
+    if regla == "sma200":
+        return EXPOSICION_RIESGO if abajo else 1.0
+    if regla == "doble":
+        # solo se reduce si el SPY esta bajo su media Y ademas pierde en 12 meses
+        h = bench.loc[:d]
+        r12 = h.iloc[-1] / h.iloc[-253] - 1 if len(h) > 253 else 0
+        return EXPOSICION_RIESGO if (abajo and r12 < 0) else 1.0
+    raise ValueError(regla)
+
+
+def simular(fechas, cierres_ff, bench, score_por_fecha, regla="sma200", n=N_CARTERA,
+            registro=None):
     """Curva diaria de una cartera top-N equiponderada, rebalanceo mensual."""
     valor, curva, pesos_prev, rotacion = 1.0, [], pd.Series(dtype=float), []
     sma = bench.rolling(200).mean()
@@ -437,9 +523,9 @@ def simular(fechas, cierres_ff, bench, score_por_fecha, regimen=True, n=N_CARTER
         if sc is None or not len(sc):
             continue
         top = sc.sort_values(ascending=False).index[:n]
-        expo = 1.0
-        if regimen and bench.loc[d] < sma.loc[d]:
-            expo = EXPOSICION_RIESGO
+        expo = exposicion(regla, d, bench, sma)
+        if registro is not None:
+            registro[str(d.date())] = list(top)
         pesos = pd.Series(expo / len(top), index=top)
         giro = pesos.subtract(pesos_prev, fill_value=0).abs().sum()
         rotacion.append(giro)
@@ -449,7 +535,6 @@ def simular(fechas, cierres_ff, bench, score_por_fecha, regimen=True, n=N_CARTER
         dia = (rel * pesos).sum(axis=1) + (1 - expo)
         for f, v in (valor * dia).iloc[1:].items():
             curva.append((f, v))
-        # los pesos derivan con los precios hasta el siguiente rebalanceo
         deriva = pesos * rel.iloc[-1]
         pesos_prev = deriva / deriva.sum() * expo if deriva.sum() > 0 else pesos
         valor = valor * dia.iloc[-1]
@@ -471,102 +556,102 @@ def metricas(curva):
             "dd": round(100 * dd, 1), "sharpe": round(sharpe, 2)}
 
 
-def evaluar_tramo(nombre, ini, fin, cierres, cierres_ff, bench, mascara, sec, ins, yh):
-    print(f"\n=== Tramo {nombre}: {ini} a {fin} ===")
-    fechas = fechas_mensuales(cierres.index, ini, fin)
-    notas = {}
-    for i, d in enumerate(fechas):
-        n = notas_en(d, cierres, mascara, sec, ins, yh)
-        if n is not None:
-            notas[d] = n
-        if (i + 1) % 12 == 0:
-            print(f"    notas: {i + 1}/{len(fechas)} meses")
+def resumen_ic(v):
+    v = np.array([x for x in v if not np.isnan(x)])
+    if len(v) < 3:
+        return {"media": None, "t": None, "pos": None, "meses": int(len(v))}
+    return {"media": round(float(v.mean()), 4),
+            "t": round(float(v.mean() / (v.std(ddof=1) / np.sqrt(len(v)))), 2),
+            "pos": round(float((v > 0).mean()) * 100, 0), "meses": int(len(v))}
+
+
+def evaluar_tramo(nombre, ini, fin, todas, notas, cob, ic, adapt, cierres_ff, bench):
+    fechas = [d for d in todas if pd.Timestamp(ini) <= d <= pd.Timestamp(fin)]
+    print(f"\n=== Tramo {nombre}: {fechas[0].date()} a {fechas[-1].date()} ===")
+    c = [cob[d] for d in fechas if d in cob]
+    print(f"  Cobertura media del indice con precio: {100 * np.mean(c):.1f}% "
+          f"(minima {100 * np.min(c):.1f}%)")
+
+    sub = ic[(ic.index >= fechas[0]) & (ic.index < fechas[-1])]
+    tabla_ic = {f: resumen_ic(sub[f].values) for f in PESOS}
+    print(f"\n  {'fuente':<12} {'IC 1m':>8} {'t':>6} {'%>0':>5}")
+    for f, a in tabla_ic.items():
+        fmt = lambda x, d=4: "   -" if x is None else f"{x:.{d}f}"
+        print(f"  {f:<12} {fmt(a['media']):>8} {fmt(a['t'], 2):>6} {fmt(a['pos'], 0):>5}")
 
     fuentes = list(PESOS)
-    # --- IC por fuente ------------------------------------------------------
-    ic1, ic3, cob = {f: [] for f in fuentes}, {f: [] for f in fuentes}, {f: [] for f in fuentes}
-    for i, d in enumerate(fechas[:-1]):
-        if d not in notas:
-            continue
-        n = notas[d]
-        p0 = cierres_ff.loc[d, n.index]
-        r1 = cierres_ff.loc[fechas[i + 1], n.index] / p0 - 1
-        r3 = (cierres_ff.loc[fechas[min(i + 3, len(fechas) - 1)], n.index] / p0 - 1
-              if i + 3 < len(fechas) else None)
-        for f in fuentes:
-            s = n[f]
-            if f == "directivos":
-                s = s.where(s > 0)       # el IC solo tiene sentido donde hay compras
-            cob[f].append(float(n[f].notna().mean() if f != "directivos"
-                                else (n[f] > 0).mean()))
-            ic1[f].append(spearman(s, r1))
-            if r3 is not None:
-                ic3[f].append(spearman(s, r3))
-
-    def resumen(v):
-        v = np.array([x for x in v if not np.isnan(x)])
-        if len(v) < 3:
-            return {"media": None, "t": None, "pos": None, "meses": int(len(v))}
-        return {"media": round(float(v.mean()), 4),
-                "t": round(float(v.mean() / (v.std(ddof=1) / np.sqrt(len(v)))), 2),
-                "pos": round(float((v > 0).mean()) * 100, 0), "meses": int(len(v))}
-
-    tabla_ic = {f: {"ic_1m": resumen(ic1[f]), "ic_3m": resumen(ic3[f]),
-                    "cobertura": round(100 * float(np.mean(cob[f])), 1) if cob[f] else 0}
-                for f in fuentes}
-
-    print(f"\n  {'fuente':<12} {'cobert.':>8} {'IC 1m':>8} {'t':>6} {'%>0':>5}"
-          f" {'IC 3m':>8} {'t':>6}")
-    for f, v in tabla_ic.items():
-        a, b = v["ic_1m"], v["ic_3m"]
-        fmt = lambda x, d=4: "   -" if x is None else f"{x:.{d}f}"
-        print(f"  {f:<12} {v['cobertura']:>7}% {fmt(a['media']):>8} {fmt(a['t'], 2):>6}"
-              f" {fmt(a['pos'], 0):>5} {fmt(b['media']):>8} {fmt(b['t'], 2):>6}")
-
-    # --- Carteras -----------------------------------------------------------
-    variantes = {
-        "combinado (pesos propuestos)": PESOS,
-        "combinado sin filtro de regimen": PESOS,
-        "solo tendencia": {"tendencia": 1},
-        "tendencia + calidad": {"tendencia": 25, "calidad": 20},
-        "pesos iguales": {f: 1 for f in fuentes},
-    }
-    for f in fuentes:
-        if f not in ("tendencia", "directivos"):
-            variantes[f"solo {f}"] = {f: 1}
-    carteras = {}
-    for nom, w in variantes.items():
-        sc = {d: combinar(n, w) for d, n in notas.items()}
-        res = simular(fechas, cierres_ff, bench, sc,
-                      regimen="sin filtro" not in nom)
+    variantes = [
+        ("adaptativo | regimen doble", "adapt", "doble"),
+        ("adaptativo | sin regimen", "adapt", "ninguno"),
+        ("adaptativo | regimen sma200", "adapt", "sma200"),
+        ("pesos iniciales | regimen doble", PESOS, "doble"),
+        ("pesos iniciales | sin regimen", PESOS, "ninguno"),
+        ("pesos iniciales | sma200 (v1)", PESOS, "sma200"),
+        ("pesos iguales | sin regimen", {f: 1 for f in fuentes}, "ninguno"),
+        ("solo tendencia | sin regimen", {"tendencia": 1}, "ninguno"),
+        ("solo valoracion | sin regimen", {"valoracion": 1}, "ninguno"),
+        ("solo resultados | sin regimen", {"resultados": 1}, "ninguno"),
+        ("solo calidad | sin regimen", {"calidad": 1}, "ninguno"),
+    ]
+    carteras, registros = {}, {}
+    for nom, w, regla in variantes:
+        if w == "adapt":
+            sc = {d: combinar(notas[d], adapt[d].to_dict()) for d in fechas if d in notas}
+        else:
+            sc = {d: combinar(notas[d], w) for d in fechas if d in notas}
+        reg = {} if nom.startswith(("adaptativo | regimen doble", "solo valoracion")) else None
+        res = simular(fechas, cierres_ff, bench, sc, regla=regla, registro=reg)
         if res is None:
             continue
-        curva, giro = res
-        m = metricas(curva)
-        m["rotacion_mensual"] = round(100 * giro, 0)
+        m = metricas(res[0])
+        m["rotacion_mensual"] = round(100 * res[1], 0)
         carteras[nom] = m
+        if reg is not None:
+            registros[nom] = reg
     b = bench.loc[fechas[0]:fechas[-1]]
     carteras["SPY (comprar y mantener)"] = metricas(b / b.iloc[0])
-    # universo equiponderado: la media de todos los elegibles
-    sc_ew = {d: pd.Series(1.0, index=n.index) for d, n in notas.items()}
-    res = simular(fechas, cierres_ff, bench, sc_ew, regimen=False, n=10 ** 6)
+    sc_ew = {d: pd.Series(1.0, index=notas[d].index) for d in fechas if d in notas}
+    res = simular(fechas, cierres_ff, bench, sc_ew, regla="ninguno", n=10 ** 6)
     if res is not None:
         carteras["S&P 500 equiponderado"] = metricas(res[0])
 
-    print(f"\n  {'cartera':<34} {'total':>7} {'anual':>7} {'caida':>7} {'sharpe':>7}")
+    print(f"\n  {'cartera':<36} {'total':>7} {'anual':>7} {'caida':>7} {'sharpe':>7}")
     for nom, m in carteras.items():
-        print(f"  {nom:<34} {m['total']:>6}% {m['cagr']:>6}% {m['dd']:>6}% {m['sharpe']:>7}")
+        print(f"  {nom:<36} {m['total']:>6}% {m['cagr']:>6}% {m['dd']:>6}% {m['sharpe']:>7}")
 
-    # Ultima foto: que compraria hoy el modelo combinado
-    ultima = max(notas)
-    top = combinar(notas[ultima], PESOS).sort_values(ascending=False).head(N_CARTERA)
-    foto = notas[ultima].loc[top.index].round(2)
-    foto["combinada"] = top.round(3)
+    pesos_fin = adapt[fechas[-1]].round(3).to_dict()
+    print(f"\n  Pesos adaptativos al final del tramo: "
+          + ", ".join(f"{k} {100 * v:.0f}%" for k, v in pesos_fin.items()))
     return {"desde": str(fechas[0].date()), "hasta": str(fechas[-1].date()),
-            "meses": len(fechas) - 1, "ic": tabla_ic, "carteras": carteras,
-            "top_ultima_fecha": {"fecha": str(ultima.date()),
-                                 "valores": foto.reset_index(names="ticker")
-                                 .to_dict(orient="records")}}
+            "meses": len(fechas) - 1, "cobertura_media": round(100 * float(np.mean(c)), 1),
+            "ic": tabla_ic, "carteras": carteras, "pesos_adaptativos_fin": pesos_fin,
+            "carteras_mes_a_mes": registros}
+
+
+def auditoria_valor(notas, fechas, cierres_ff):
+    """Que compraba 'solo valoracion' y cuanto aportaron sus mejores apuestas.
+    Si el resultado depende de unos pocos valores, no es fiable."""
+    aport = {}
+    for i, d in enumerate(fechas[:-1]):
+        if d not in notas:
+            continue
+        top = notas[d]["valoracion"].sort_values(ascending=False).index[:N_CARTERA]
+        r = cierres_ff.loc[fechas[i + 1], top] / cierres_ff.loc[d, top] - 1
+        for t, v in r.items():
+            aport[t] = aport.get(t, 0) + np.log1p(v) / N_CARTERA
+    s = pd.Series(aport).sort_values(ascending=False)
+    total = s.sum()
+    sin_top5 = s.iloc[5:].sum()
+    print("\n=== Auditoria de la valoracion (2016-2026) ===")
+    print(f"  Datos de valoracion descartados por sospechosos: "
+          f"{AUDITORIA['valoracion_descartada']} de {AUDITORIA['valoracion_total']}")
+    print(f"  Rentabilidad log acumulada: {total:.2f}; sin los 5 mejores valores: {sin_top5:.2f}")
+    print("  Mayores contribuyentes: " + ", ".join(f"{t} {v:+.2f}" for t, v in s.head(8).items()))
+    print("  Peores: " + ", ".join(f"{t} {v:+.2f}" for t, v in s.tail(5).items()))
+    return {"descartados": AUDITORIA["valoracion_descartada"],
+            "evaluados": AUDITORIA["valoracion_total"],
+            "log_total": round(float(total), 3), "log_sin_top5": round(float(sin_top5), 3),
+            "mejores": s.head(10).round(3).to_dict(), "peores": s.tail(10).round(3).to_dict()}
 
 
 def main():
@@ -576,35 +661,51 @@ def main():
     bench = bench_df["Close"].reindex(cierres.index).ffill()
     cierres = cierres.loc[bench.dropna().index]
     bench = bench.dropna()
-    # Relleno de huecos cortos; un valor deslistado conserva su ultimo
-    # precio (la operacion se cierra ahi en lugar de desaparecer)
     cierres_ff = cierres.ffill()
     mascara = mascara_pertenencia(comp, cierres.index, list(cierres.columns))
+    # la mascara de cobertura necesita TODOS los miembros, tengan o no precio
+    mascara_total = mascara_pertenencia(
+        comp, cierres.index,
+        sorted({normalizar(t) for fila in comp["tickers"] for t in str(fila).split(",")}))
 
     ini_global = min(v[0] for v in TRAMOS.values())
     fin_global = max(v[1] for v in TRAMOS.values())
     m = mascara.loc[ini_global:fin_global]
     tickers = sorted(c for c in m.columns if m[c].any())
-    print(f"  {len(tickers)} valores pasaron por el indice en el periodo")
+    print(f"  {len(tickers)} valores con precio pasaron por el indice en el periodo")
 
     print("Fundamentales SEC...")
     sec = cargar_sec(tickers)
-    print(f"  con datos: {sum(1 for t in tickers if sec.get(t))}/{len(tickers)}")
     print("Compras de directivos SEC...")
     ins = cargar_insiders(pd.Timestamp(ini_global) - pd.Timedelta(days=120), fin_global)
-    print(f"  {len(ins)} compras registradas")
     print("Sorpresas y recomendaciones (Yahoo)...")
     yh = cargar_yahoo(tickers)
-    con_s = sum(1 for t in tickers if (yh.get(t) or {}).get("sorpresas") is not None)
-    con_r = sum(1 for t in tickers if (yh.get(t) or {}).get("ratings") is not None)
-    print(f"  sorpresas: {con_s}, recomendaciones: {con_r} de {len(tickers)}")
+
+    todas = fechas_mensuales(cierres.index, ini_global, fin_global)
+    notas, cob = {}, {}
+    for i, d in enumerate(todas):
+        n, c = notas_en(d, cierres, mascara, sec, ins, yh)
+        if c is not None:
+            mt = mascara_total.loc[d]
+            con_px = sum(1 for t in mt.index[mt.values] if t in cierres.columns
+                         and pd.notna(cierres.at[d, t]))
+            cob[d] = con_px / max(int(mt.sum()), 1)
+        if n is not None:
+            notas[d] = n
+        if (i + 1) % 24 == 0:
+            print(f"    notas: {i + 1}/{len(todas)} meses")
+    ic = serie_ic(todas, notas, cierres_ff)
+    adapt = pesos_adaptativos(todas, ic)
 
     salida = {"generado": pd.Timestamp.now(tz="UTC").isoformat(),
-              "pesos": PESOS, "n_cartera": N_CARTERA, "coste_por_lado": COSTE,
+              "pesos_iniciales": PESOS, "n_cartera": N_CARTERA, "coste_por_lado": COSTE,
+              "auditoria_valoracion": auditoria_valor(notas, todas, cierres_ff),
               "tramos": {}}
     for nombre, (ini, fin) in TRAMOS.items():
-        salida["tramos"][nombre] = evaluar_tramo(nombre, ini, fin, cierres, cierres_ff,
-                                                 bench, mascara, sec, ins, yh)
+        salida["tramos"][nombre] = evaluar_tramo(nombre, ini, fin, todas, notas, cob,
+                                                 ic, adapt, cierres_ff, bench)
+    salida["pesos_adaptativos_historia"] = {
+        str(d.date()): v.round(3).to_dict() for d, v in adapt.items() if d.month in (6, 12)}
     os.makedirs(os.path.dirname(SALIDA), exist_ok=True)
     with open(SALIDA, "w") as f:
         json.dump(salida, f, indent=1, default=str)

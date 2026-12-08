@@ -27,13 +27,14 @@ jobs:
 
       # Reutiliza los precios del laboratorio momentum
       - name: Recuperar caché de precios
-        uses: actions/cache/restore@v4
+        uses: actions/cache@v4
         with:
           path: |
             engine/cache_precios_hist.parquet
             engine/cache_composicion_sp500.csv
-          key: precios-v3-none
+          key: precios-multi-${{ github.run_id }}
           restore-keys: |
+            precios-multi-
             precios-v3-
 
       - name: Recuperar caché de fuentes
