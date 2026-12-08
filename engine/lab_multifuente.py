@@ -56,10 +56,15 @@ CACHE_YAHOO = os.path.join(DIR, "cache_yahoo_eventos.pkl")
 # secreto SEC_USER_AGENT ("Nombre correo@dominio").
 UA_SEC = os.environ.get("SEC_USER_AGENT") or "trading-signals-lab research@trading-signals.dev"
 
-PESOS = {  # pesos iniciales (literatura); los datos los ajustan despues
-    "tendencia": 20, "calidad": 10, "resultados": 15, "valoracion": 15,
-    "directivos": 5, "estabilidad": 15, "sorpresa_sec": 20,
+PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
+    "tendencia": 25, "calidad": 20, "resultados": 25, "valoracion": 30,
 }
+# Fuentes en sombra: se calculan y se mide su IC, pero no deciden.
+# Pasaron a sombra porque su IC fue <= 0 en el tramo de disenyo (2016-2022):
+#   directivos (compras de consejeros y altos cargos), estabilidad (baja
+#   volatilidad) y sorpresa_sec (BPA frente al mismo trimestre, SEC).
+SOMBRA = ["directivos", "estabilidad", "sorpresa_sec"]
+TODAS = list(PESOS) + SOMBRA
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
     "largo": ("2015-12-31", "2026-11-30"),
@@ -528,7 +533,7 @@ def serie_ic(fechas, notas, cierres_ff):
         n = notas[d]
         r1 = cierres_ff.loc[fechas[i + 1], n.index] / cierres_ff.loc[d, n.index] - 1
         fila = {}
-        for f in PESOS:
+        for f in TODAS:
             s = n[f].where(n[f] > 0) if f == "directivos" else n[f]
             fila[f] = spearman(s, r1)
         filas[d] = fila
@@ -544,6 +549,7 @@ def pesos_adaptativos(fechas, ic):
     prior = prior / prior.sum()
     actual = prior.copy()
     salida = {}
+    ic = ic[list(PESOS)]
     for i, d in enumerate(fechas):
         conocidos = ic[ic.index < d].iloc[:-1] if len(ic[ic.index < d]) else ic.iloc[:0]
         conocidos = conocidos.tail(VENTANA_IC)
@@ -633,7 +639,7 @@ def evaluar_tramo(nombre, ini, fin, todas, notas, cob, ic, adapt, cierres_ff, be
           f"(minima {100 * np.min(c):.1f}%)")
 
     sub = ic[(ic.index >= fechas[0]) & (ic.index < fechas[-1])]
-    tabla_ic = {f: resumen_ic(sub[f].values) for f in PESOS}
+    tabla_ic = {f: resumen_ic(sub[f].values) for f in TODAS}
     print(f"\n  {'fuente':<12} {'IC 1m':>8} {'t':>6} {'%>0':>5}")
     for f, a in tabla_ic.items():
         fmt = lambda x, d=4: "   -" if x is None else f"{x:.{d}f}"

@@ -143,7 +143,7 @@ def main():
                 "en_cartera": t in estado["posiciones"],
                 "peso_objetivo": round(float(w.get(t, 0)), 3),
                 "fuentes": {f: (None if pd.isna(notas.at[t, f]) else round(float(notas.at[t, f]), 2))
-                            for f in L.PESOS}}
+                            for f in L.TODAS}}
         detalle.append(fila)
     h0 = estado["historico"][0]
     estado.update({

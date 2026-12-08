@@ -157,7 +157,7 @@ def main():
     tabla_ic = {}
     for t, (a, b) in L.TRAMOS.items():
         sub = ic[(ic.index >= pd.Timestamp(a)) & (ic.index < pd.Timestamp(b))]
-        tabla_ic[t] = {f: L.resumen_ic(sub[f].values) for f in L.PESOS}
+        tabla_ic[t] = {f: L.resumen_ic(sub[f].values) for f in L.TODAS}
         print(f"  {t:<11} " + "  ".join(
             f"{f} {v['media'] if v['media'] is not None else '-'} (t {v['t']})"
             for f, v in tabla_ic[t].items()))
