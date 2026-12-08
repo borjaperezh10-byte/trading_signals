@@ -44,6 +44,7 @@ jobs:
             engine/cache_sec_fundamentales.pkl
             engine/cache_sec_insiders.parquet
             engine/cache_yahoo_eventos.pkl
+            engine/cache_sectores.json
           key: fuentes-v1-${{ github.run_id }}
           restore-keys: |
             fuentes-v1-

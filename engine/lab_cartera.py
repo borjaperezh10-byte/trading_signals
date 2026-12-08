@@ -1,0 +1,231 @@
+"""
+=============================================================================
+ LABORATORIO DE CARTERA  --  como convertir las notas en una cartera
+=============================================================================
+
+ El laboratorio multifuente mostro que elegir acciones con notas apenas
+ bate al indice, y que el problema principal son las CAIDAS. Aqui no se
+ cambian las notas: se cambia COMO se construye la cartera.
+
+   n_valores      10, 20 o 30 acciones
+   reparto        igual, o inverso a la volatilidad (menos peso a las
+                  acciones nerviosas)
+   tope sector    sin tope, o maximo un 30% de los valores por sector
+   objetivo vol   sin objetivo, o reducir exposicion cuando la volatilidad
+                  reciente de la cartera supera el 15% anual
+   notas          pesos adaptativos o pesos iguales entre fuentes
+
+ Protocolo honesto (igual que siempre):
+   1. Se elige con DISENYO (2016-2022): las 5 mejores por Calmar
+      (rentabilidad anual / caida maxima).
+   2. Se miran UNA vez en VALIDACION (2023-2026) y en los ultimos 24 meses.
+   3. Exito = batir al SPY en rentabilidad con menor caida en validacion.
+=============================================================================
+"""
+
+import itertools
+import json
+import os
+import time
+
+import numpy as np
+import pandas as pd
+
+import lab_multifuente as L
+from universo_historico import cargar_datos_historicos, mascara_pertenencia
+
+DIR = os.path.dirname(os.path.abspath(__file__))
+SALIDA = os.path.join(DIR, "..", "public", "data", "lab_cartera.json")
+CACHE_SECTORES = os.path.join(DIR, "cache_sectores.json")
+OBJ_VOL = 0.15
+
+
+def cargar_sectores(tickers):
+    import yfinance as yf
+    sec = json.load(open(CACHE_SECTORES)) if os.path.exists(CACHE_SECTORES) else {}
+    faltan = [t for t in tickers if t not in sec]
+    print(f"    sectores por descargar: {len(faltan)}")
+    for i, t in enumerate(faltan):
+        try:
+            sec[t] = yf.Ticker(t).info.get("sector") or "Desconocido"
+        except Exception:
+            sec[t] = "Desconocido"
+        time.sleep(0.3)
+        if (i + 1) % 100 == 0:
+            json.dump(sec, open(CACHE_SECTORES, "w"))
+    json.dump(sec, open(CACHE_SECTORES, "w"))
+    return sec
+
+
+def elegir(sc, n, tope, sectores):
+    orden = sc.sort_values(ascending=False).index
+    if not tope:
+        return list(orden[:n])
+    maximo = max(1, int(round(n * tope)))
+    cuenta, elegidos = {}, []
+    for t in orden:
+        s = sectores.get(t, "Desconocido")
+        if cuenta.get(s, 0) >= maximo and s != "Desconocido":
+            continue
+        elegidos.append(t)
+        cuenta[s] = cuenta.get(s, 0) + 1
+        if len(elegidos) == n:
+            break
+    return elegidos
+
+
+def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores):
+    valor, curva, prev, giros = 1.0, [], pd.Series(dtype=float), []
+    for i, d in enumerate(fechas[:-1]):
+        sig = fechas[i + 1]
+        sc = sc_por_fecha.get(d)
+        if sc is None or not len(sc):
+            continue
+        top = elegir(sc, n, tope, sectores)
+        r63 = rets.loc[:d, top].iloc[-63:]
+        if reparto == "inv_vol":
+            v = r63.std().replace(0, np.nan)
+            w = (1 / v).fillna(0)
+            w = w / w.sum() if w.sum() > 0 else pd.Series(1 / len(top), index=top)
+        else:
+            w = pd.Series(1 / len(top), index=top)
+        expo = 1.0
+        if obj_vol:
+            vol = float((r63.fillna(0) @ w).std() * np.sqrt(252))
+            if vol > 0:
+                expo = min(1.0, obj_vol / vol)
+        w = w * expo
+        giro = w.subtract(prev, fill_value=0).abs().sum()
+        giros.append(giro)
+        valor *= (1 - L.COSTE * giro)
+        tramo = cierres_ff.loc[d:sig, top]
+        rel = tramo / tramo.iloc[0]
+        dia = (rel * w).sum(axis=1) + (1 - expo)
+        for f, x in (valor * dia).iloc[1:].items():
+            curva.append((f, x))
+        deriva = w * rel.iloc[-1]
+        prev = deriva / (deriva.sum() + 1 - expo) if deriva.sum() > 0 else w
+        valor *= dia.iloc[-1]
+    if not curva:
+        return None
+    s = pd.Series(dict(curva)).sort_index()
+    return pd.concat([pd.Series({fechas[0]: 1.0}), s]), float(np.mean(giros))
+
+
+def spy_vol_objetivo(fechas, bench):
+    """Referencia: el propio SPY con el mismo objetivo de volatilidad."""
+    r = bench.pct_change()
+    valor, curva = 1.0, []
+    for i, d in enumerate(fechas[:-1]):
+        vol = float(r.loc[:d].iloc[-63:].std() * np.sqrt(252))
+        expo = min(1.0, OBJ_VOL / vol) if vol > 0 else 1.0
+        tramo = bench.loc[d:fechas[i + 1]]
+        dia = expo * tramo / tramo.iloc[0] + (1 - expo)
+        for f, x in (valor * dia).iloc[1:].items():
+            curva.append((f, x))
+        valor *= dia.iloc[-1]
+    s = pd.Series(dict(curva)).sort_index()
+    return pd.concat([pd.Series({fechas[0]: 1.0}), s])
+
+
+def main():
+    print("Datos...")
+    datos, bench_df, comp, _ = cargar_datos_historicos("2014-01-01")
+    cierres = pd.DataFrame({t: d["Close"] for t, d in datos.items()}).sort_index()
+    bench = bench_df["Close"].reindex(cierres.index).ffill().dropna()
+    cierres = cierres.loc[bench.index]
+    cierres_ff = cierres.ffill()
+    rets = cierres.pct_change()
+    mascara = mascara_pertenencia(comp, cierres.index, list(cierres.columns))
+    ini, fin = L.TRAMOS["largo"]
+    m = mascara.loc[ini:fin]
+    tickers = sorted(c for c in m.columns if m[c].any())
+    sec = L.cargar_sec(tickers)
+    ins = L.cargar_insiders(pd.Timestamp(ini) - pd.Timedelta(days=120), fin)
+    yh = L.cargar_yahoo(tickers)
+    sectores = cargar_sectores(tickers)
+
+    todas = L.fechas_mensuales(cierres.index, ini, fin)
+    notas = {}
+    for d in todas:
+        n, _ = L.notas_en(d, cierres, mascara, sec, ins, yh)
+        if n is not None:
+            notas[d] = n
+    ic = L.serie_ic(todas, notas, cierres_ff)
+    adapt = L.pesos_adaptativos(todas, ic)
+    scores = {
+        "adaptativo": {d: L.combinar(notas[d], adapt[d].to_dict()) for d in notas},
+        "iguales": {d: L.combinar(notas[d], {f: 1 for f in L.PESOS}) for d in notas},
+    }
+
+    rejilla = list(itertools.product(["adaptativo", "iguales"], [10, 20, 30],
+                                     ["igual", "inv_vol"], [None, 0.3], [None, OBJ_VOL]))
+    tramos = {k: [d for d in todas if pd.Timestamp(a) <= d <= pd.Timestamp(b)]
+              for k, (a, b) in L.TRAMOS.items()}
+
+    def correr(cfg, fechas):
+        nota, n, rep, tope, ov = cfg
+        r = simular(fechas, cierres_ff, rets, scores[nota], n, rep, tope, ov, sectores)
+        if r is None:
+            return None
+        mm = L.metricas(r[0])
+        mm["calmar"] = round(mm["cagr"] / abs(mm["dd"]), 3) if mm["dd"] else None
+        mm["rotacion"] = round(100 * r[1], 0)
+        return mm
+
+    def etq(cfg):
+        nota, n, rep, tope, ov = cfg
+        return (f"{nota[:5]}|n{n}|{rep}|{'sect30' if tope else 'sinsect'}"
+                f"|{'vol15' if ov else 'sinvol'}")
+
+    print("\n=== FASE 1: DISENYO 2016-2022 ===")
+    dis = {}
+    for cfg in rejilla:
+        dis[etq(cfg)] = (cfg, correr(cfg, tramos["disenyo"]))
+    orden = sorted(dis.items(), key=lambda kv: -(kv[1][1]["calmar"] or -9))
+    print(f"  {'config':<42} {'anual':>7} {'caida':>7} {'sharpe':>7} {'calmar':>7}")
+    for k, (_, mm) in orden:
+        print(f"  {k:<42} {mm['cagr']:>6}% {mm['dd']:>6}% {mm['sharpe']:>7} {mm['calmar']:>7}")
+
+    refs = {}
+    for t, fechas in tramos.items():
+        b = bench.loc[fechas[0]:fechas[-1]]
+        refs[t] = {"SPY": L.metricas(b / b.iloc[0]),
+                   "SPY objetivo vol 15%": L.metricas(spy_vol_objetivo(fechas, bench))}
+    print(f"\n  Referencias disenyo: " + "; ".join(
+        f"{k} {v['cagr']}% / {v['dd']}%" for k, v in refs["disenyo"].items()))
+
+    finalistas = [k for k, _ in orden[:5]]
+    print("\n=== FASE 2: FINALISTAS EN DATOS NO USADOS ===")
+    res = {}
+    for t in ("validacion", "24m", "largo"):
+        print(f"\n  -- {t} -- referencias: " + "; ".join(
+            f"{k} {v['cagr']}% / {v['dd']}%" for k, v in refs[t].items()))
+        res[t] = {}
+        for k in finalistas:
+            mm = correr(dis[k][0], tramos[t])
+            res[t][k] = mm
+            ok = mm["cagr"] > refs[t]["SPY"]["cagr"] and mm["dd"] > refs[t]["SPY"]["dd"]
+            print(f"  {k:<42} {mm['cagr']:>6}% {mm['dd']:>6}% {mm['sharpe']:>7}"
+                  f"  {'BATE AL SPY' if ok else ''}")
+
+    ganadores = [k for k in finalistas
+                 if res["validacion"][k]["cagr"] > refs["validacion"]["SPY"]["cagr"]
+                 and res["validacion"][k]["dd"] > refs["validacion"]["SPY"]["dd"]]
+    print("\n=== VEREDICTO ===")
+    if ganadores:
+        print(f"  Superan el criterio en validacion: {', '.join(ganadores)}")
+    else:
+        print("  Ninguna finalista bate al SPY con menos caida en validacion.")
+
+    salida = {"generado": pd.Timestamp.now(tz="UTC").isoformat(),
+              "disenyo": {k: v[1] for k, v in dis.items()},
+              "finalistas": finalistas, "resultados": res, "referencias": refs,
+              "ganadores": ganadores}
+    with open(SALIDA, "w") as f:
+        json.dump(salida, f, indent=1, default=str)
+    print(f"\nGuardado {SALIDA}")
+
+
+if __name__ == "__main__":
+    main()
