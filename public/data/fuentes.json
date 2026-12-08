@@ -162,10 +162,10 @@
    "url": "https://github.com/fja05680/sp500"
   },
   {
-   "nombre": "Ken French / Open Source Asset Pricing",
+   "nombre": "Ken French (factores académicos)",
    "tipo": "Datos",
    "estado": "activa",
-   "motivo": "Contraste académico de los factores (justificó bajar valoración).",
+   "motivo": "Contraste académico de los factores: justificó bajar el peso de valoración.",
    "origen": "Claude",
    "url": null
   },
@@ -456,6 +456,14 @@
    "motivo": "68 gurús acertaron de media un 47 %; las previsiones de GMO fallaron en 2011-2018.",
    "origen": "Borja (búsqueda)",
    "url": null
+  },
+  {
+   "nombre": "Open Source Asset Pricing (Chen y Zimmermann)",
+   "tipo": "Datos",
+   "estado": "activa",
+   "motivo": "Rentabilidad de ~200 anomalías publicadas sin sesgo de supervivencia, antes y después de 2016: contraste para fijar los pesos de partida.",
+   "origen": "Borja",
+   "url": "https://www.openassetpricing.com"
   }
  ]
 }
