@@ -376,6 +376,22 @@
    "motivo": "Probado: empeoraba la rentabilidad.",
    "origen": "Claude",
    "url": null
+  },
+  {
+   "nombre": "Interactive Brokers",
+   "tipo": "Bróker",
+   "estado": "activa",
+   "motivo": "Bróker elegido: ~0,35 $ por orden, cambio de divisa casi gratis y API para automatizar. Sus costes son la referencia de las pruebas.",
+   "origen": "Borja",
+   "url": null
+  },
+  {
+   "nombre": "Trade Republic",
+   "tipo": "Bróker",
+   "estado": "descartada",
+   "motivo": "1 € por orden y cambio de divisa incluido en el precio; sin API oficial para automatizar.",
+   "origen": "Borja",
+   "url": null
   }
  ]
 }

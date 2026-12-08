@@ -96,10 +96,11 @@ def elegir(sc, n, tope, sectores, actuales=None, retener=None):
 
 
 def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores,
-            freno=None, costes="tr", banda=0.0, estres=None, retener=None):
+            freno=None, costes="ibkr", banda=0.0, estres=None, retener=None):
     """freno: si la cartera cae mas de este porcentaje desde su maximo, la
     exposicion se reduce a la mitad hasta que recupere ese maximo.
-    costes: "tr" = Trade Republic (1 EUR por orden + 0,15 % por lado sobre
+    costes: "ibkr" (por defecto, broker elegido por Borja) = Interactive Brokers;
+    "tr" = Trade Republic (1 EUR por orden + 0,15 % por lado sobre
     5.000 EUR iniciales); "basico" = 0,10 % por lado sin coste fijo.
     banda: no se retoca un valor que sigue en cartera si su peso solo cambia
     menos que esto (ahorra ordenes de 1 EUR para ajustes pequenos)."""
@@ -395,7 +396,7 @@ def main():
         print(f"  {t:<11} " + " | ".join(f"{k}: {v['cagr']}%/{v['dd']}%" for k, v in fila.items()))
 
     # Fase 4: costes reales de Trade Republic y banda de no-rebalanceo
-    print("\n=== FASE 4: COSTES TRADE REPUBLIC (1 EUR/orden + 0,15%) SOBRE 5.000 EUR ===")
+    print("\n=== FASE 4: COSTES POR BROKER (IBKR por defecto; TR 1 EUR/orden + 0,15%) SOBRE 5.000 EUR ===")
     costes_tr = {}
     for n_ in sorted({10, 20, cfg[1]}):
         for etiqueta, kw in (("basico", {"costes": "basico"}), ("tr", {"costes": "tr"}),
