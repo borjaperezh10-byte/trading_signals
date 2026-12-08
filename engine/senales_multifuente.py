@@ -1,0 +1,165 @@
+"""
+=============================================================================
+ SENYALES MULTIFUENTE (cartera fantasma en sombra)
+=============================================================================
+
+ Aplica cada dia el modelo validado en los laboratorios a los valores
+ ACTUALES del S&P 500:
+   - notas por fuente (tendencia, calidad, resultados, valoracion,
+     directivos, estabilidad, sorpresa SEC)
+   - pesos adaptativos calculados por el laboratorio de cartera
+     (public/data/lab_cartera.json -> pesos_hoy)
+   - cartera: N valores, reparto inverso a la volatilidad, rebalanceo
+     mensual (primer dia de mercado de cada mes)
+
+ Mantiene su propia cartera fantasma de 5.000 EUR en
+ public/data/multifuente.json. No toca las carteras pullback y momentum.
+ Es una prueba en sombra: sirve para medir el modelo con precios que
+ todavia no existian cuando se diseno.
+=============================================================================
+"""
+
+import json
+import os
+import time
+from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
+
+import lab_multifuente as L
+from lab_cartera import cargar_sectores, elegir
+from universo_historico import cargar_composicion, normalizar
+
+DIR = os.path.dirname(os.path.abspath(__file__))
+DATOS = os.path.join(DIR, "..", "public", "data")
+RUTA = os.path.join(DATOS, "multifuente.json")
+RUTA_LAB = os.path.join(DATOS, "lab_cartera.json")
+CAPITAL = 5000.0
+COSTE = 0.0015          # comision + deslizamiento por lado
+CONFIG_DEFECTO = {"notas": "adaptativo", "n": 20, "reparto": "inv_vol", "tope": None}
+REFRESCO_DIAS = 7       # fundamentales y eventos se refrescan semanalmente
+
+
+def refrescar_cache(ruta):
+    if os.path.exists(ruta):
+        edad = (time.time() - os.path.getmtime(ruta)) / 86400
+        if edad > REFRESCO_DIAS:
+            os.remove(ruta)
+
+
+def leer_lab():
+    pesos, cfg = None, dict(CONFIG_DEFECTO)
+    if os.path.exists(RUTA_LAB):
+        lab = json.load(open(RUTA_LAB))
+        pesos = lab.get("pesos_hoy")
+        cfg.update(lab.get("recomendada") or {})
+    if not pesos:
+        p = pd.Series(L.PESOS, dtype=float)
+        pesos = (p / p.sum()).to_dict()
+    if cfg["notas"] == "iguales":
+        pesos = {f: 1 / len(L.PESOS) for f in L.PESOS}
+    return pesos, cfg
+
+
+def main():
+    import yfinance as yf
+    hoy = datetime.now(timezone.utc).date()
+    pesos, cfg = leer_lab()
+    print(f"Pesos: {pesos}\nConfig: {cfg}")
+
+    comp = cargar_composicion()
+    miembros = sorted({normalizar(t) for t in str(comp.iloc[-1]["tickers"]).split(",") if t})
+    print(f"{len(miembros)} miembros actuales del S&P 500")
+
+    crudo = yf.download(miembros + ["SPY"], period="420d", auto_adjust=True,
+                        progress=False, threads=True)
+    cierres = crudo["Close"].dropna(how="all")
+    cierres = cierres.loc[:, cierres.notna().sum() > 260]
+    fecha = cierres.index[-1]
+    tickers = [t for t in miembros if t in cierres.columns]
+    mascara = pd.DataFrame(True, index=cierres.index, columns=tickers)
+
+    for ruta in (L.CACHE_SEC, L.CACHE_YAHOO):
+        refrescar_cache(ruta)
+    sec = L.cargar_sec(tickers)
+    ins = L.cargar_insiders(pd.Timestamp(hoy) - pd.Timedelta(days=400), pd.Timestamp(hoy))
+    yh = L.cargar_yahoo(tickers)
+    sectores = cargar_sectores(tickers)
+
+    notas, _ = L.notas_en(fecha, cierres[tickers], mascara, sec, ins, yh)
+    combinada = L.combinar(notas, pesos)
+    top = elegir(combinada, cfg["n"], cfg["tope"], sectores)
+    r63 = cierres[top].pct_change().iloc[-63:]
+    if cfg["reparto"] == "inv_vol":
+        w = 1 / r63.std()
+        w = w / w.sum()
+    else:
+        w = pd.Series(1 / len(top), index=top)
+
+    # --- cartera fantasma ---------------------------------------------------
+    estado = json.load(open(RUTA)) if os.path.exists(RUTA) else {
+        "capital_inicial": CAPITAL, "cash": CAPITAL, "posiciones": {},
+        "historico": [], "ultimo_rebalanceo": None, "operaciones": []}
+    px = cierres.iloc[-1]
+    valor_pos = sum(acc * float(px.get(t, np.nan)) for t, acc in estado["posiciones"].items()
+                    if pd.notna(px.get(t, np.nan)))
+    equity = estado["cash"] + valor_pos
+    mes = fecha.strftime("%Y-%m")
+    if estado["ultimo_rebalanceo"] != mes:
+        objetivo = {t: equity * float(w[t]) / float(px[t]) for t in top}
+        todos = set(objetivo) | set(estado["posiciones"])
+        for t in sorted(todos):
+            antes = estado["posiciones"].get(t, 0.0)
+            despues = objetivo.get(t, 0.0)
+            delta = despues - antes
+            if abs(delta * float(px[t])) < 1:
+                continue
+            importe = delta * float(px[t])
+            estado["cash"] -= importe + abs(importe) * COSTE
+            estado["operaciones"].append({"fecha": str(fecha.date()), "ticker": t,
+                                          "accion": "compra" if delta > 0 else "venta",
+                                          "acciones": round(abs(delta), 4),
+                                          "precio": round(float(px[t]), 2),
+                                          "importe": round(abs(importe), 2)})
+            if despues > 0:
+                estado["posiciones"][t] = despues
+            else:
+                estado["posiciones"].pop(t, None)
+        estado["ultimo_rebalanceo"] = mes
+        valor_pos = sum(acc * float(px[t]) for t, acc in estado["posiciones"].items())
+        equity = estado["cash"] + valor_pos
+        print(f"Rebalanceo de {mes}: {len(estado['posiciones'])} posiciones")
+    spy = float(px["SPY"])
+    if not estado["historico"] or estado["historico"][-1]["fecha"] != str(fecha.date()):
+        estado["historico"].append({"fecha": str(fecha.date()), "equity": round(equity, 2),
+                                    "spy": round(spy, 2)})
+    estado["operaciones"] = estado["operaciones"][-300:]
+
+    detalle = []
+    for t in combinada.sort_values(ascending=False).index[:30]:
+        fila = {"ticker": t, "sector": sectores.get(t, "Desconocido"),
+                "nota": round(float(combinada[t]), 3),
+                "en_cartera": t in estado["posiciones"],
+                "peso_objetivo": round(float(w.get(t, 0)), 3),
+                "fuentes": {f: (None if pd.isna(notas.at[t, f]) else round(float(notas.at[t, f]), 2))
+                            for f in L.PESOS}}
+        detalle.append(fila)
+    h0 = estado["historico"][0]
+    estado.update({
+        "actualizado": datetime.now(timezone.utc).isoformat(),
+        "fecha_datos": str(fecha.date()),
+        "pesos_fuentes": {k: round(v, 3) for k, v in pesos.items()},
+        "config": cfg,
+        "equity": round(equity, 2),
+        "rentabilidad": round(100 * (equity / estado["capital_inicial"] - 1), 2),
+        "rentabilidad_spy": round(100 * (spy / h0["spy"] - 1), 2),
+        "ranking": detalle,
+    })
+    with open(RUTA, "w") as f:
+        json.dump(estado, f, indent=1, ensure_ascii=False, default=str)
+    print(f"Equity {equity:.2f} EUR | guardado {RUTA}")
+
+
+if __name__ == "__main__":
+    main()

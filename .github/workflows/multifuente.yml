@@ -1,0 +1,55 @@
+name: Señales multifuente (sombra)
+
+# Cartera fantasma del modelo multifuente. Corre despues de "Señales
+# diarias" y solo escribe public/data/multifuente.json.
+on:
+  schedule:
+    - cron: "50 21 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  calcular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Instalar dependencias
+        run: pip install -r engine/requirements.txt
+      - name: Recuperar caché de fuentes
+        uses: actions/cache@v4
+        with:
+          path: |
+            engine/cache_sec_fundamentales_v2.pkl
+            engine/cache_sec_insiders_v2.parquet
+            engine/cache_yahoo_eventos.pkl
+            engine/cache_sectores.json
+            engine/cache_composicion_sp500.csv
+          key: diario-v1-${{ github.run_id }}
+          restore-keys: |
+            diario-v1-
+            fuentes-v2-
+      - name: Ejecutar el modelo
+        working-directory: engine
+        env:
+          PYTHONUNBUFFERED: "1"
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python senales_multifuente.py
+      - name: Publicar resultados
+        run: |
+          git config user.name  "motor-swing"
+          git config user.email "actions@github.com"
+          git add public/data/multifuente.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Multifuente $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi

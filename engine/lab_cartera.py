@@ -228,7 +228,17 @@ def main():
     else:
         print("  Ninguna finalista bate al SPY con menos caida en validacion.")
 
-    salida = {"generado": pd.Timestamp.now(tz="UTC").isoformat(),
+    # Configuracion recomendada para la cartera en sombra: la primera que
+    # supera el criterio; si ninguna, la finalista con mejor Sharpe en
+    # validacion (se sigue midiendo, no se da por buena).
+    elegida = ganadores[0] if ganadores else max(
+        finalistas, key=lambda k: res["validacion"][k]["sharpe"])
+    nota_c, n_c, rep_c, tope_c, _ = dis[elegida][0]
+    recomendada = {"etiqueta": elegida, "notas": nota_c, "n": n_c, "reparto": rep_c,
+                   "tope": tope_c, "supera_criterio": bool(ganadores)}
+    print(f"  Recomendada para la cartera en sombra: {elegida}")
+
+    salida = {"recomendada": recomendada, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,
               "ganadores": ganadores, "ic": tabla_ic,
