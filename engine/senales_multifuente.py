@@ -56,6 +56,7 @@ FRASES = {  # (a favor, en contra) por fuente
     "maximo_52s": ("cotiza cerca de su máximo del último año", "lejos de su máximo del último año"),
     "precio_objetivo": ("los analistas suben su precio objetivo", "los analistas bajan su precio objetivo"),
     "casas_buenas": ("casas de análisis con buen historial la mejoran", "casas de análisis con buen historial la empeoran"),
+    "cortos": ("pocas apuestas bajistas contra ella", "muchas apuestas bajistas contra ella"),
 }
 
 

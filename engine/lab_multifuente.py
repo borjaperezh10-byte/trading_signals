@@ -67,7 +67,7 @@ PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
 #   directivos (compras de consejeros y altos cargos), estabilidad (baja
 #   volatilidad) y sorpresa_sec (BPA frente al mismo trimestre, SEC).
 SOMBRA = ["directivos", "estabilidad", "sorpresa_sec",
-          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas"]
+          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos"]
 TODAS = list(PESOS) + SOMBRA
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
@@ -472,6 +472,80 @@ def objetivo_en(yh, tickers, fecha):
     return nota(pd.Series(out, dtype=float)).reindex(tickers)
 
 
+CACHE_CORTOS = os.path.join(DIR, "cache_finra_cortos.parquet")
+_CORTOS = {}
+
+
+def cargar_cortos(tickers):
+    """Short interest quincenal de FINRA (API publica, sin clave).
+    Devuelve filas: fecha de liquidacion, ticker, dias para cubrir y % del
+    volumen. Si la API no responde, devuelve vacio (la fuente queda sin nota)."""
+    import requests
+    if "df" in _CORTOS:
+        return _CORTOS["df"]
+    previo = pd.read_parquet(CACHE_CORTOS) if os.path.exists(CACHE_CORTOS) else pd.DataFrame()
+    if len(previo) and "_descargado" in previo:
+        # se vuelve a pedir lo descargado hace mas de 10 dias (datos nuevos cada quincena)
+        viejo = previo.groupby("ticker")["_descargado"].max() < pd.Timestamp.today() - pd.Timedelta(days=10)
+        previo = previo[~previo["ticker"].isin(viejo[viejo].index)]
+    hechos = set(previo["ticker"].unique()) if len(previo) else set()
+    hoy = pd.Timestamp.today().normalize()
+    url = "https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest"
+    nuevos, fallos = [], 0
+    for i, t in enumerate(sorted(set(tickers) - hechos)):
+        try:
+            r = requests.post(url, timeout=30, headers={"Accept": "application/json"}, json={
+                "limit": 5000,
+                "fields": ["settlementDate", "symbolCode", "currentShortPositionQuantity",
+                           "averageDailyVolumeQuantity", "daysToCoverQuantity"],
+                "compareFilters": [{"compareType": "equal", "fieldName": "symbolCode",
+                                    "fieldValue": t.replace("-", ".")}]})
+        except Exception:
+            fallos += 1
+            continue
+        if r.status_code != 200:
+            fallos += 1
+            if fallos == 1:
+                print(f"    FINRA {t}: {r.status_code} {r.text[:150]}")
+            if fallos > 20 and not nuevos:
+                break
+            continue
+        filas = r.json() if r.text.strip() else []
+        for f in filas:
+            nuevos.append({"fecha": f.get("settlementDate"), "ticker": t,
+                           "dias_cubrir": f.get("daysToCoverQuantity"),
+                           "cortos": f.get("currentShortPositionQuantity"), "_descargado": hoy})
+        if not filas:
+            nuevos.append({"fecha": None, "ticker": t, "dias_cubrir": None, "cortos": None,
+                           "_descargado": hoy})
+        time.sleep(0.2)
+        if (i + 1) % 100 == 0:
+            print(f"    FINRA: {i + 1} valores")
+    df = pd.concat([previo, pd.DataFrame(nuevos)], ignore_index=True) if nuevos else previo
+    if len(df):
+        df["fecha"] = pd.to_datetime(df["fecha"], errors="coerce")
+        df["dias_cubrir"] = pd.to_numeric(df["dias_cubrir"], errors="coerce")
+        df.to_parquet(CACHE_CORTOS)
+        v = df.dropna(subset=["fecha"])
+        print(f"    FINRA cortos: {v['ticker'].nunique()} valores, desde "
+              f"{v['fecha'].min().date() if len(v) else '-'}; fallos {fallos}")
+    _CORTOS["df"] = df
+    return df
+
+
+def cortos_en(df, tickers, fecha, retraso=12):
+    """Dias para cubrir del ultimo dato publicado (se publica ~8 sesiones
+    despues de la liquidacion; se usan 12 dias naturales). Mas cortos = peor."""
+    if df is None or not len(df):
+        return pd.Series(np.nan, index=tickers)
+    v = df[(df["fecha"] <= fecha - pd.Timedelta(days=retraso))
+           & (df["fecha"] > fecha - pd.Timedelta(days=45))].dropna(subset=["dias_cubrir"])
+    if v.empty:
+        return pd.Series(np.nan, index=tickers)
+    ult = v.sort_values("fecha").groupby("ticker")["dias_cubrir"].last()
+    return nota(-ult.clip(upper=30)).reindex(tickers)
+
+
 _EVENTOS_CASAS = {}
 
 
@@ -612,6 +686,7 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
     notas["maximo_52s"] = nota(h.iloc[-1] / h.iloc[-252:].max()).reindex(elegibles)
     notas["precio_objetivo"] = objetivo_en(yh, elegibles, fecha)
     notas["casas_buenas"] = casas_en(eventos_casas(yh, cierres), elegibles, fecha)
+    notas["cortos"] = cortos_en(cargar_cortos(list(cierres.columns)), elegibles, fecha)
     return notas, cob
 
 
