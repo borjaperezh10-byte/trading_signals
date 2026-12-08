@@ -83,7 +83,7 @@ def elegir(sc, n, tope, sectores):
 
 
 def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores,
-            freno=None, costes="tr", banda=0.0):
+            freno=None, costes="tr", banda=0.0, estres=None):
     """freno: si la cartera cae mas de este porcentaje desde su maximo, la
     exposicion se reduce a la mitad hasta que recupere ese maximo.
     costes: "tr" = Trade Republic (1 EUR por orden + 0,15 % por lado sobre
@@ -114,6 +114,10 @@ def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, s
         maximo = max(maximo, valor)
         if freno and valor < maximo * (1 - freno):
             expo = 0.5
+        if estres is not None:
+            e = estres.loc[:d]
+            if len(e) and bool(e.iloc[-1]):
+                expo = 0.5
         if obj_vol:
             vol = float((r63.fillna(0) @ w).std() * np.sqrt(252))
             if vol > 0:
@@ -392,6 +396,30 @@ def main():
             print(f"  n{n_:<3} {etiqueta:<10} " + " | ".join(
                 f"{t}: {v['cagr']}%/{v['dd']}% rot {v['rotacion']}%" for t, v in fila.items()))
 
+    # Fase 5: estres de credito (FRED BAA10Y sube > 0,5 pp en 3 meses -> mitad)
+    filtro_credito = None
+    try:
+        import macro_fred
+        est = macro_fred.riesgo_credito("2014-01-01")
+    except Exception as e:
+        print(f"  FRED no disponible: {type(e).__name__} {e}")
+        est = None
+    if est is not None:
+        print("\n=== FASE 5: FILTRO DE ESTRES DE CREDITO (FRED BAA10Y) ===")
+        filtro_credito = {}
+        for t in ("disenyo", "validacion", "24m", "largo"):
+            fila = {}
+            for etq, e_ in (("sin_filtro", None), ("con_filtro", est)):
+                r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], cfg[1], cfg[2], cfg[3],
+                            None, sectores, estres=e_)
+                fila[etq] = L.metricas(r[0])
+            dias = est.loc[tramos[t][0]:tramos[t][-1]]
+            fila["pct_dias_estres"] = round(100 * float(dias.mean()), 1) if len(dias) else None
+            filtro_credito[t] = fila
+            print(f"  {t:<11} sin: {fila['sin_filtro']['cagr']}%/{fila['sin_filtro']['dd']}% | "
+                  f"con: {fila['con_filtro']['cagr']}%/{fila['con_filtro']['dd']}% | "
+                  f"dias en estres {fila['pct_dias_estres']}%")
+
     # Informe quantstats del modelo recomendado frente al SPY (2016-hoy)
     try:
         import quantstats as qs
@@ -412,7 +440,8 @@ def main():
     fuentes = analisis_fuentes(todas, ctx["notas"], cierres_ff)
     meses = ultimos_meses(todas, cierres_ff, rets, scores[cfg[0]], cfg, sectores, bench)
 
-    salida = {"recomendada": recomendada, "frenos": frenos, "costes_tr": costes_tr, "analisis_fuentes": fuentes,
+    salida = {"recomendada": recomendada, "frenos": frenos, "costes_tr": costes_tr,
+              "filtro_credito": filtro_credito, "analisis_fuentes": fuentes,
               "ultimos_meses": meses, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,
