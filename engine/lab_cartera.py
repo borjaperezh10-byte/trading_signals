@@ -176,6 +176,76 @@ def preparar():
                 scores=scores)
 
 
+def analisis_fuentes(todas, notas, cierres_ff):
+    """Al estilo alphalens: para cada fuente, IC a 1, 3 y 6 meses y
+    rentabilidad mensual media de cada quintil (Q1 = peor nota, Q5 = mejor)."""
+    tramos = {"disenyo": L.TRAMOS["disenyo"], "validacion": L.TRAMOS["validacion"],
+              "24m": L.TRAMOS["24m"]}
+    out = {}
+    for f in L.TODAS:
+        out[f] = {}
+        for t, (a, b) in tramos.items():
+            fechas = [d for d in todas if pd.Timestamp(a) <= d <= pd.Timestamp(b)]
+            ics = {1: [], 3: [], 6: []}
+            quint = []
+            for i, d in enumerate(fechas):
+                if d not in notas:
+                    continue
+                s = notas[d][f]
+                if f == "directivos":
+                    s = s.where(s > 0)
+                s = s.dropna()
+                if len(s) < 50 or s.nunique() < 5:
+                    continue
+                for h in (1, 3, 6):
+                    j = todas.index(d) + h
+                    if j < len(todas) and todas[j] <= pd.Timestamp(b) + pd.Timedelta(days=200):
+                        r = cierres_ff.loc[todas[j], s.index] / cierres_ff.loc[d, s.index] - 1
+                        ics[h].append(L.spearman(s, r))
+                j = todas.index(d) + 1
+                if j < len(todas):
+                    r = cierres_ff.loc[todas[j], s.index] / cierres_ff.loc[d, s.index] - 1
+                    q = pd.qcut(s.rank(method="first"), 5, labels=False)
+                    quint.append(r.groupby(q).mean())
+            res = {f"ic_{h}m": (round(float(np.nanmean(v)), 4) if len(v) else None)
+                   for h, v in ics.items()}
+            if quint:
+                qm = pd.concat(quint, axis=1).mean(axis=1)
+                res["quintiles_mensual_%"] = [round(100 * float(x), 2) for x in qm.values]
+                res["q5_menos_q1_anual_%"] = round(100 * 12 * float(qm.iloc[-1] - qm.iloc[0]), 1)
+            out[f][t] = res
+    print("\n=== ANALISIS POR FUENTE (IC 1m/3m/6m y Q5-Q1 anual) ===")
+    for f, v in out.items():
+        print(f"  {f:<20} " + " | ".join(
+            f"{t}: {x.get('ic_1m')}/{x.get('ic_3m')}/{x.get('ic_6m')} Q5-Q1 {x.get('q5_menos_q1_anual_%')}%"
+            for t, x in v.items()))
+    return out
+
+
+def ultimos_meses(fechas, cierres_ff, rets, sc, cfg, sectores, bench):
+    """Mes a mes de los ultimos 12 meses: que tenia el modelo y como le fue."""
+    filas = []
+    fechas = fechas[-13:]
+    for i, d in enumerate(fechas[:-1]):
+        sig = fechas[i + 1]
+        r = simular([d, sig], cierres_ff, rets, sc, cfg[1], cfg[2], cfg[3], None, sectores)
+        if r is None:
+            continue
+        top = elegir(sc[d], cfg[1], cfg[3], sectores)
+        rv = (cierres_ff.loc[sig, top] / cierres_ff.loc[d, top] - 1).sort_values()
+        filas.append({"mes": str(sig.date())[:7],
+                      "modelo_%": round(100 * float(r[0].iloc[-1] - 1), 2),
+                      "spy_%": round(100 * float(bench.loc[sig] / bench.loc[d] - 1), 2),
+                      "cartera": top,
+                      "mejor": f"{rv.index[-1]} {100 * rv.iloc[-1]:+.1f}%",
+                      "peor": f"{rv.index[0]} {100 * rv.iloc[0]:+.1f}%"})
+    print("\n=== ULTIMOS 12 MESES, MES A MES ===")
+    for f in filas:
+        print(f"  {f['mes']}  modelo {f['modelo_%']:>6}%  SPY {f['spy_%']:>6}%  "
+              f"mejor {f['mejor']:<14} peor {f['peor']:<14} {', '.join(f['cartera'])}")
+    return filas
+
+
 def main():
     ctx = preparar()
     bench, cierres_ff, rets, sectores = (ctx["bench"], ctx["cierres_ff"], ctx["rets"],
@@ -292,7 +362,11 @@ def main():
     except Exception as e:
         print(f"  quantstats no disponible: {type(e).__name__} {e}")
 
-    salida = {"recomendada": recomendada, "frenos": frenos, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
+    fuentes = analisis_fuentes(todas, ctx["notas"], cierres_ff)
+    meses = ultimos_meses(todas, cierres_ff, rets, scores[cfg[0]], cfg, sectores, bench)
+
+    salida = {"recomendada": recomendada, "frenos": frenos, "analisis_fuentes": fuentes,
+              "ultimos_meses": meses, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,
               "ganadores": ganadores, "ic": tabla_ic,
