@@ -67,7 +67,7 @@ PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
 #   directivos (compras de consejeros y altos cargos), estabilidad (baja
 #   volatilidad) y sorpresa_sec (BPA frente al mismo trimestre, SEC).
 SOMBRA = ["directivos", "estabilidad", "sorpresa_sec",
-          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos"]
+          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos", "rentabilidad_bruta"]
 TODAS = list(PESOS) + SOMBRA
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
@@ -671,6 +671,7 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
                                       axis=1).mean(axis=1)).reindex(elegibles)
         notas["valoracion"] = (pd.concat([nota(f[c]) for c in ("ey", "cfy")],
                                          axis=1).mean(axis=1)).reindex(elegibles)
+        notas["rentabilidad_bruta"] = nota(f["gp_a"]).reindex(elegibles)
         notas["_ey"] = f["ey"].reindex(elegibles)
         notas["_cap"] = f["cap"].reindex(elegibles)
     else:
@@ -678,6 +679,7 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
         notas["valoracion"] = np.nan
         notas["_ey"] = np.nan
         notas["_cap"] = np.nan
+        notas["rentabilidad_bruta"] = np.nan
     notas["resultados"] = resultados_en(yh, elegibles, fecha)
     notas["directivos"] = directivos_en(ins, elegibles, fecha)
     notas["estabilidad"] = nota(-vol).reindex(elegibles)

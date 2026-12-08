@@ -57,6 +57,7 @@ FRASES = {  # (a favor, en contra) por fuente
     "precio_objetivo": ("los analistas suben su precio objetivo", "los analistas bajan su precio objetivo"),
     "casas_buenas": ("casas de análisis con buen historial la mejoran", "casas de análisis con buen historial la empeoran"),
     "cortos": ("pocas apuestas bajistas contra ella", "muchas apuestas bajistas contra ella"),
+    "rentabilidad_bruta": ("margen bruto alto sobre sus activos", "margen bruto bajo sobre sus activos"),
 }
 
 

@@ -38,6 +38,7 @@ const NOMBRES: Record<string, string> = {
   precio_objetivo: "Precio objetivo analistas (sombra)",
   casas_buenas: "Casas de análisis con buen historial (sombra)",
   cortos: "Posiciones bajistas FINRA (sombra)",
+  rentabilidad_bruta: "Rentabilidad bruta sola (sombra)",
 };
 
 function MiniGrafico({ precios }: { precios: [string, number][] }) {
