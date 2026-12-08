@@ -23,7 +23,7 @@ jobs:
           cache: pip
 
       - name: Instalar dependencias
-        run: pip install -r engine/requirements.txt
+        run: pip install -r engine/requirements.txt quantstats
 
       # Reutiliza los precios del laboratorio momentum
       - name: Recuperar caché de precios
@@ -60,7 +60,7 @@ jobs:
         run: |
           git config user.name  "motor-swing"
           git config user.email "actions@github.com"
-          git add public/data/lab_cartera.json
+          git add public/data/lab_cartera.json public/informes
           if git diff --staged --quiet; then
             echo "Sin cambios"
           else

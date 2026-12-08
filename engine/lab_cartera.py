@@ -75,8 +75,12 @@ def elegir(sc, n, tope, sectores):
     return elegidos
 
 
-def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores):
+def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores,
+            freno=None):
+    """freno: si la cartera cae mas de este porcentaje desde su maximo, la
+    exposicion se reduce a la mitad hasta que recupere ese maximo."""
     valor, curva, prev, giros = 1.0, [], pd.Series(dtype=float), []
+    maximo = 1.0
     for i, d in enumerate(fechas[:-1]):
         sig = fechas[i + 1]
         sc = sc_por_fecha.get(d)
@@ -95,6 +99,9 @@ def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, s
         else:
             w = pd.Series(1 / len(top), index=top)
         expo = 1.0
+        maximo = max(maximo, valor)
+        if freno and valor < maximo * (1 - freno):
+            expo = 0.5
         if obj_vol:
             vol = float((r63.fillna(0) @ w).std() * np.sqrt(252))
             if vol > 0:
@@ -255,7 +262,37 @@ def main():
                    "tope": tope_c, "supera_criterio": bool(ganadores)}
     print(f"  Recomendada para la cartera en sombra: {elegida}")
 
-    salida = {"recomendada": recomendada, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
+    # Fase 3: freno de caidas (regla de riesgo que solo puede endurecer)
+    print("\n=== FASE 3: FRENO DE CAIDAS (-15% -> mitad de exposicion) ===")
+    cfg = dis[elegida][0]
+    frenos = {}
+    for t in ("disenyo", "validacion", "24m", "largo"):
+        fila = {}
+        for fr in (None, 0.15, 0.10):
+            r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], cfg[1], cfg[2], cfg[3],
+                        None, sectores, freno=fr)
+            fila[f"freno_{int(100 * fr) if fr else 0}"] = L.metricas(r[0])
+        frenos[t] = fila
+        print(f"  {t:<11} " + " | ".join(f"{k}: {v['cagr']}%/{v['dd']}%" for k, v in fila.items()))
+
+    # Informe quantstats del modelo recomendado frente al SPY (2016-hoy)
+    try:
+        import quantstats as qs
+        r = simular(tramos["largo"], cierres_ff, rets, scores[cfg[0]], cfg[1], cfg[2],
+                    cfg[3], None, sectores)
+        rm = r[0].pct_change().dropna()
+        rb = bench.reindex(r[0].index).pct_change().dropna()
+        rm.index = pd.to_datetime(rm.index)
+        rb.index = pd.to_datetime(rb.index)
+        ruta = os.path.join(DIR, "..", "public", "informes", "multifuente_backtest.html")
+        os.makedirs(os.path.dirname(ruta), exist_ok=True)
+        qs.reports.html(rm, benchmark=rb, output=ruta,
+                        title=f"Modelo multifuente ({elegida}) frente al SPY")
+        print(f"  Informe quantstats: {ruta}")
+    except Exception as e:
+        print(f"  quantstats no disponible: {type(e).__name__} {e}")
+
+    salida = {"recomendada": recomendada, "frenos": frenos, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,
               "ganadores": ganadores, "ic": tabla_ic,
