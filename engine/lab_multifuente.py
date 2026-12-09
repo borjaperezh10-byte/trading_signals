@@ -67,7 +67,7 @@ PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
 #   directivos (compras de consejeros y altos cargos), estabilidad (baja
 #   volatilidad) y sorpresa_sec (BPA frente al mismo trimestre, SEC).
 SOMBRA = ["directivos", "estabilidad", "sorpresa_sec",
-          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos", "rentabilidad_bruta", "inversores_13f"]
+          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos", "rentabilidad_bruta", "inversores_13f", "pead_volumen"]
 TODAS = list(PESOS) + SOMBRA
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
@@ -458,6 +458,41 @@ def reaccion_en(yh, h, tickers, fecha):
     return nota(pd.Series(out, dtype=float)).reindex(tickers)
 
 
+VOLUMENES = None   # DataFrame de volumen diario; lo rellena quien carga los datos
+
+
+def pead_en(yh, h, tickers, fecha, rvol_min=3.0, dias=60):
+    """Deriva tras resultados (PEAD) solo con volumen anormal: reaccion del
+    precio a los ultimos resultados (frente a la media) cuando el volumen del
+    dia del anuncio o el siguiente fue >= 3 veces su media de 50 sesiones.
+    Sin volumen anormal la nota es 0 (neutra); sin resultados recientes, vacia."""
+    if VOLUMENES is None:
+        return pd.Series(np.nan, index=tickers)
+    idx = h.index
+    media = h.pct_change().mean(axis=1)
+    out = {}
+    for t in tickers:
+        s = (yh.get(t) or {}).get("sorpresas")
+        if s is None or t not in VOLUMENES.columns:
+            continue
+        f = [x for x in s.index if fecha - pd.Timedelta(days=dias) < x <= fecha - pd.Timedelta(days=2)]
+        if not f:
+            continue
+        pos = idx.searchsorted(max(f).normalize())
+        if pos < 52 or pos + 1 >= len(idx) or idx[pos + 1] > fecha:
+            continue
+        v = VOLUMENES[t].reindex(idx)
+        base = v.iloc[pos - 51:pos - 1].mean()
+        rvol = max(v.iloc[pos], v.iloc[pos + 1]) / base if base and base > 0 else np.nan
+        if pd.isna(rvol):
+            continue
+        p = h[t]
+        r = p.iloc[pos + 1] / p.iloc[pos - 1] - 1 - ((1 + media.iloc[pos:pos + 2]).prod() - 1)
+        out[t] = float(r) if rvol >= rvol_min and pd.notna(r) else 0.0
+    sc = pd.Series(out, dtype=float)
+    return (sc.rank(pct=True) * 2 - 1).where(sc != 0, 0.0).reindex(tickers) if len(sc) else pd.Series(np.nan, index=tickers)
+
+
 def objetivo_en(yh, tickers, fecha):
     """Cambio medio del precio objetivo de los analistas en 90 dias."""
     out = {}
@@ -809,6 +844,7 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
     notas["casas_buenas"] = casas_en(eventos_casas(yh, cierres), elegibles, fecha)
     notas["cortos"] = cortos_en(cargar_cortos(list(cierres.columns)), elegibles, fecha)
     notas["inversores_13f"] = inversores_en(cargar_13f(), elegibles, fecha)
+    notas["pead_volumen"] = pead_en(yh, h, elegibles, fecha)
     return notas, cob
 
 

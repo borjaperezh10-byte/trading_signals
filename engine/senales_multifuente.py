@@ -58,6 +58,7 @@ FRASES = {  # (a favor, en contra) por fuente
     "casas_buenas": ("casas de análisis con buen historial la mejoran", "casas de análisis con buen historial la empeoran"),
     "cortos": ("pocas apuestas bajistas contra ella", "muchas apuestas bajistas contra ella"),
     "rentabilidad_bruta": ("margen bruto alto sobre sus activos", "margen bruto bajo sobre sus activos"),
+    "pead_volumen": ("subió con volumen muy alto tras sus resultados", "cayó con volumen muy alto tras sus resultados"),
     "inversores_13f": ("entre las mayores posiciones de Buffett, Klarman, Einhorn o Tepper", "fuera de las carteras de los grandes inversores value"),
 }
 
@@ -122,6 +123,8 @@ def main():
     crudo = yf.download(miembros + ["SPY"], period="420d", auto_adjust=True,
                         progress=False, threads=True)
     cierres = crudo["Close"].dropna(how="all")
+    if "Volume" in crudo:
+        L.VOLUMENES = crudo["Volume"]
     cierres = cierres.loc[:, cierres.notna().sum() > 260]
     fecha = cierres.index[-1]
     tickers = [t for t in miembros if t in cierres.columns]
@@ -231,6 +234,53 @@ def main():
     with open(RUTA, "w") as f:
         json.dump(estado, f, indent=1, ensure_ascii=False, default=str)
     print(f"Equity {equity:.2f} EUR | guardado {RUTA}")
+    registrar_senales(top30[:10], combinada, cierres, fecha)
+
+
+RUTA_REGISTRO = os.path.join(DATOS, "registro_senales.json")
+HORIZONTES = (5, 20, 60)
+
+
+def registrar_senales(top, combinada, cierres, fecha):
+    """Registro inmutable: cada dia se apuntan las 10 mejores notas con su
+    precio de cierre y el del SPY. Nunca se reescriben; solo se les anade el
+    resultado a 5, 20 y 60 sesiones frente al SPY cuando ya ha pasado."""
+    reg = json.load(open(RUTA_REGISTRO)) if os.path.exists(RUTA_REGISTRO) else {"senales": []}
+    dia = str(fecha.date())
+    if not any(x["fecha"] == dia for x in reg["senales"]):
+        spy0 = float(cierres["SPY"].loc[fecha])
+        for i, t in enumerate(top):
+            reg["senales"].append({"fecha": dia, "puesto": i + 1, "ticker": t,
+                                   "nota": round(float(combinada[t]), 3),
+                                   "precio": round(float(cierres[t].loc[fecha]), 4),
+                                   "spy": round(spy0, 4), "resultado": {}})
+    idx = cierres.index
+    for x in reg["senales"]:
+        f = pd.Timestamp(x["fecha"])
+        if f not in idx or x["ticker"] not in cierres.columns:
+            continue
+        pos = idx.get_loc(f)
+        for h in HORIZONTES:
+            k = str(h)
+            if k in x["resultado"] or pos + h >= len(idx):
+                continue
+            p1 = cierres[x["ticker"]].iloc[pos + h]
+            s1 = cierres["SPY"].iloc[pos + h]
+            if pd.notna(p1) and pd.notna(s1):
+                r, rs = p1 / x["precio"] - 1, s1 / x["spy"] - 1
+                x["resultado"][k] = {"accion": round(100 * r, 2), "spy": round(100 * rs, 2),
+                                     "extra": round(100 * (r - rs), 2)}
+    resumen = {}
+    for h in HORIZONTES:
+        ex = [x["resultado"][str(h)]["extra"] for x in reg["senales"] if str(h) in x["resultado"]]
+        resumen[str(h)] = ({"n": len(ex), "extra_medio": round(float(np.mean(ex)), 2),
+                            "baten_spy_pct": round(100 * float(np.mean([e > 0 for e in ex])), 1)}
+                           if ex else {"n": 0})
+    reg["resumen"] = resumen
+    reg["actualizado"] = datetime.now(timezone.utc).isoformat()
+    with open(RUTA_REGISTRO, "w") as f:
+        json.dump(reg, f, indent=1)
+    print(f"Registro de senales: {len(reg['senales'])} apuntes; resumen {resumen}")
 
 
 if __name__ == "__main__":

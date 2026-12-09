@@ -96,7 +96,8 @@ def elegir(sc, n, tope, sectores, actuales=None, retener=None):
 
 
 def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores,
-            freno=None, costes="ibkr", banda=0.0, estres=None, retener=None, expo_estres=0.5):
+            freno=None, costes="ibkr", banda=0.0, estres=None, retener=None, expo_estres=0.5,
+            stop_atr=None):
     """freno: si la cartera cae mas de este porcentaje desde su maximo, la
     exposicion se reduce a la mitad hasta que recupere ese maximo.
     costes: "ibkr" (por defecto, broker elegido por Borja) = Interactive Brokers;
@@ -161,11 +162,33 @@ def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, s
             valor *= (1 - L.COSTE * giro)
         tramo = cierres_ff.loc[d:sig, top]
         rel = tramo / tramo.iloc[0]
+        parados = []
+        if stop_atr:
+            # salida si cae mas de k veces su movimiento diario medio (14 sesiones)
+            atr = rets.loc[:d, top].abs().iloc[-14:].mean()
+            umbral = 1 - stop_atr * atr
+            for t in top:
+                toca = rel[t] < umbral.get(t, -1)
+                if toca.any():
+                    f0 = toca.idxmax()
+                    rel.loc[f0:, t] = rel.loc[f0, t]
+                    parados.append(t)
         dia = (rel * w).sum(axis=1) + (1 - expo)
         for f, x in (valor * dia).iloc[1:].items():
             curva.append((f, x))
         deriva = w * rel.iloc[-1]
-        prev = deriva / (deriva.sum() + 1 - expo) if deriva.sum() > 0 else w
+        efectivo = 1 - expo
+        if parados:
+            # lo vendido por stop queda en efectivo y paga su orden
+            efectivo += float(deriva[parados].sum())
+            if costes in ("tr", "ibkr"):
+                fijo, spread = (ORDEN_EUR, SPREAD_TR) if costes == "tr" else (ORDEN_IBKR, SPREAD_IBKR)
+                valor_fin = valor * dia.iloc[-1]
+                coste = len(parados) * fijo / CAPITAL_EUR + spread * float(deriva[parados].sum()) * valor_fin
+                dia = dia * (1 - coste / valor_fin) if valor_fin > 0 else dia
+            deriva = deriva.drop(parados)
+        tot = deriva.sum() + efectivo
+        prev = deriva / tot if tot > 0 else w
         valor *= dia.iloc[-1]
     if not curva:
         return None
@@ -194,6 +217,7 @@ def preparar():
     print("Datos...")
     datos, bench_df, comp, _ = cargar_datos_historicos("2014-01-01")
     cierres = pd.DataFrame({t: d["Close"] for t, d in datos.items()}).sort_index()
+    L.VOLUMENES = pd.DataFrame({t: d["Volume"] for t, d in datos.items() if "Volume" in d}).sort_index()
     bench = bench_df["Close"].reindex(cierres.index).ffill().dropna()
     cierres = cierres.loc[bench.index]
     cierres_ff = cierres.ffill()
@@ -518,11 +542,23 @@ def main():
     with open(ruta_v, "w") as f:
         json.dump(por_version, f, indent=1)
 
+    # Fase 8: stop por volatilidad (ATR aproximado) frente a la rotacion mensual
+    print("\n=== FASE 8: STOP POR VOLATILIDAD (salida si cae k x movimiento diario medio) ===")
+    stops = {}
+    for k in (None, 2, 3, 4, 6):
+        fila = {}
+        for t in ("disenyo", "validacion", "24m", "largo"):
+            r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], cfg[1], cfg[2], cfg[3], None,
+                        sectores, retener=2, banda=0.02, stop_atr=k)
+            fila[t] = L.metricas(r[0])
+        stops[f"k{k or 0}"] = fila
+        print(f"  stop k={k or 'sin':<4} " + " | ".join(f"{t}: {v['cagr']}%/{v['dd']}%" for t, v in fila.items()))
+
     fuentes = analisis_fuentes(todas, ctx["notas"], cierres_ff)
     meses = ultimos_meses(todas, cierres_ff, rets, scores[cfg[0]], cfg, sectores, bench)
 
     salida = {"recomendada": recomendada, "frenos": frenos, "costes_tr": costes_tr,
-              "filtro_credito": filtro_credito, "candidatas": candidatas, "analisis_fuentes": fuentes,
+              "filtro_credito": filtro_credito, "candidatas": candidatas, "stops_atr": stops, "analisis_fuentes": fuentes,
               "ultimos_meses": meses, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,
