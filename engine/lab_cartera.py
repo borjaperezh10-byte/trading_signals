@@ -38,6 +38,7 @@ DIR = os.path.dirname(os.path.abspath(__file__))
 SALIDA = os.path.join(DIR, "..", "public", "data", "lab_cartera.json")
 CACHE_SECTORES = os.path.join(DIR, "cache_sectores.json")
 OBJ_VOL = 0.15
+ULTIMO_DIA = {}   # ticker -> ultimo dia con precio (si dejo de cotizar)
 CAPS = {}   # fecha -> capitalizacion de cada valor (para reparto "cap")
 
 # Costes reales de Trade Republic para un inversor en euros:
@@ -97,7 +98,7 @@ def elegir(sc, n, tope, sectores, actuales=None, retener=None):
 
 def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, sectores,
             freno=None, costes="ibkr", banda=0.0, estres=None, retener=None, expo_estres=0.5,
-            stop_atr=None):
+            stop_atr=None, penal_deslistada=0.0):
     """freno: si la cartera cae mas de este porcentaje desde su maximo, la
     exposicion se reduce a la mitad hasta que recupere ese maximo.
     costes: "ibkr" (por defecto, broker elegido por Borja) = Interactive Brokers;
@@ -163,6 +164,14 @@ def simular(fechas, cierres_ff, rets, sc_por_fecha, n, reparto, tope, obj_vol, s
         tramo = cierres_ff.loc[d:sig, top]
         rel = tramo / tramo.iloc[0]
         parados = []
+        if penal_deslistada:
+            # si un valor deja de cotizar dentro del mes (salida del indice sin
+            # precio posterior), se asume que se vendio con esta perdida extra
+            for t in top:
+                fin_t = ULTIMO_DIA.get(t)
+                if fin_t is not None and d < fin_t < sig:
+                    rel.loc[fin_t:, t] = rel.loc[fin_t, t] * (1 - penal_deslistada)
+                    parados.append(t)
         if stop_atr:
             # salida si cae mas de k veces su movimiento diario medio (14 sesiones)
             atr = rets.loc[:d, top].abs().iloc[-14:].mean()
@@ -217,6 +226,8 @@ def preparar():
     print("Datos...")
     datos, bench_df, comp, _ = cargar_datos_historicos("2014-01-01")
     cierres = pd.DataFrame({t: d["Close"] for t, d in datos.items()}).sort_index()
+    _ult = cierres.apply(lambda c: c.last_valid_index())
+    ULTIMO_DIA.update({t: f for t, f in _ult.items() if f is not None and f < cierres.index[-1] - pd.Timedelta(days=10)})
     L.VOLUMENES = pd.DataFrame({t: d["Volume"] for t, d in datos.items() if "Volume" in d}).sort_index()
     bench = bench_df["Close"].reindex(cierres.index).ffill().dropna()
     cierres = cierres.loc[bench.index]
@@ -554,11 +565,79 @@ def main():
         stops[f"k{k or 0}"] = fila
         print(f"  stop k={k or 'sin':<4} " + " | ".join(f"{t}: {v['cagr']}%/{v['dd']}%" for t, v in fila.items()))
 
+    # Fase 9: auditoria de la v4.3
+    print("\n=== FASE 9: AUDITORIA v4.3 ===")
+    print(f"  Valores que dejan de cotizar en el historico: {len(ULTIMO_DIA)}")
+    auditoria = {"penal_deslistadas": {}}
+    for pen in (0.0, 0.3, 0.5, 1.0):
+        fila = {}
+        for t in ("disenyo", "validacion", "24m", "largo"):
+            r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], cfg[1], cfg[2], cfg[3], None,
+                        sectores, retener=2, banda=0.02, penal_deslistada=pen)
+            fila[t] = L.metricas(r[0])
+        auditoria["penal_deslistadas"][f"{int(pen * 100)}%"] = fila
+        print(f"  deslistada pierde {int(pen * 100):>3}% extra: " + " | ".join(
+            f"{t}: {v['cagr']}%/{v['dd']}%" for t, v in fila.items()))
+    try:
+        import pickle
+        yh_aud = pd.read_pickle(L.CACHE_YAHOO)
+        dens = L.densidad_yahoo(yh_aud)
+        auditoria["densidad_yahoo"] = dens
+        print("  Filas de Yahoo por ano (recomendaciones): " + ", ".join(f"{k}: {v}" for k, v in dens["recomendaciones"].items() if k >= 2012))
+        print("  Filas de Yahoo por ano (sorpresas): " + ", ".join(f"{k}: {v}" for k, v in dens["sorpresas"].items() if k >= 2012))
+    except Exception as e:
+        print(f"  densidad Yahoo no disponible: {e}")
+    # carcasa sin ranking: misma construccion con la nota de UNA sola fuente o al azar
+    rng = np.random.default_rng(7)
+    carcasa = []
+    for _ in range(100):
+        sc_r = {d: pd.Series(rng.random(len(n)), index=n.index) for d, n in ctx["notas"].items()}
+        fila = {}
+        for t in ("disenyo", "validacion", "24m"):
+            r = simular(tramos[t], cierres_ff, rets, sc_r, cfg[1], cfg[2], cfg[3], None, sectores,
+                        retener=2, banda=0.02)
+            fila[t] = L.metricas(r[0])
+        carcasa.append(fila)
+    resumen_c = {t: {"cagr_mediana": round(float(np.median([c[t]["cagr"] for c in carcasa])), 1),
+                     "dd_mediana": round(float(np.median([c[t]["dd"] for c in carcasa])), 1)}
+                 for t in ("disenyo", "validacion", "24m")}
+    auditoria["carcasa_al_azar"] = resumen_c
+    # cartera mas diversificada: 15 valores, retencion hasta el puesto 30, max 25 % por sector
+    fila15 = {}
+    for t in ("disenyo", "validacion", "24m", "largo"):
+        r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], 15, cfg[2], 0.25, None, sectores,
+                    retener=2, banda=0.02)
+        fila15[t] = L.metricas(r[0])
+    auditoria["n15_sect25"] = fila15
+    print("  n15 | retener 30 | sect25: " + " | ".join(f"{t}: {v['cagr']}%/{v['dd']}%" for t, v in fila15.items()))
+    # rentabilidad en euros (lo que ve un inversor espanol)
+    try:
+        import yfinance as yf
+        fx = yf.download("EURUSD=X", start="2015-01-01", auto_adjust=True, progress=False)["Close"]
+        fx = (fx.iloc[:, 0] if hasattr(fx, "columns") else fx).dropna()
+        eur = {}
+        for t in ("validacion", "24m", "largo"):
+            r = simular(tramos[t], cierres_ff, rets, scores[cfg[0]], cfg[1], cfg[2], cfg[3], None,
+                        sectores, retener=2, banda=0.02)
+            c = r[0]
+            f_ = fx.reindex(c.index).ffill().bfill()
+            sp = bench.reindex(c.index).ffill()
+            eur[t] = {"modelo_usd": L.metricas(c), "modelo_eur": L.metricas(c / f_),
+                      "spy_usd": L.metricas(sp), "spy_eur": L.metricas(sp / f_)}
+            print(f"  EUR {t:<11} modelo {eur[t]['modelo_eur']['cagr']}%/{eur[t]['modelo_eur']['dd']}% "
+                  f"(USD {eur[t]['modelo_usd']['cagr']}%) | SPY {eur[t]['spy_eur']['cagr']}%/{eur[t]['spy_eur']['dd']}% "
+                  f"(USD {eur[t]['spy_usd']['cagr']}%)")
+        auditoria["en_euros"] = eur
+    except Exception as e:
+        print(f"  EUR no disponible: {type(e).__name__} {e}")
+    print("  Carcasa al azar (misma construccion, notas aleatorias), mediana de 100: " + " | ".join(
+        f"{t}: {v['cagr_mediana']}%/{v['dd_mediana']}%" for t, v in resumen_c.items()))
+
     fuentes = analisis_fuentes(todas, ctx["notas"], cierres_ff)
     meses = ultimos_meses(todas, cierres_ff, rets, scores[cfg[0]], cfg, sectores, bench)
 
     salida = {"recomendada": recomendada, "frenos": frenos, "costes_tr": costes_tr,
-              "filtro_credito": filtro_credito, "candidatas": candidatas, "stops_atr": stops, "analisis_fuentes": fuentes,
+              "filtro_credito": filtro_credito, "candidatas": candidatas, "stops_atr": stops, "auditoria": auditoria, "analisis_fuentes": fuentes,
               "ultimos_meses": meses, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,

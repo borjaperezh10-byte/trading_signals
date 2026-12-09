@@ -67,7 +67,7 @@ PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
 #   directivos (compras de consejeros y altos cargos), estabilidad (baja
 #   volatilidad) y sorpresa_sec (BPA frente al mismo trimestre, SEC).
 SOMBRA = ["directivos", "estabilidad", "sorpresa_sec",
-          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos", "rentabilidad_bruta", "inversores_13f", "pead_volumen"]
+          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos", "rentabilidad_bruta", "inversores_13f", "pead_volumen", "solo_sorpresa_yahoo", "solo_recomendaciones_yahoo"]
 TODAS = list(PESOS) + SOMBRA
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
@@ -755,6 +755,40 @@ def casas_en(ev, tickers, fecha, ventana_años=3, minimo=20, reciente=30):
     return nota(sc).reindex(tickers)
 
 
+def resultados_partes(yh, tickers, fecha):
+    """Las dos mitades de 'resultados' por separado, para auditarlas."""
+    sor, rat = {}, {}
+    for t in tickers:
+        d = yh.get(t) or {}
+        s = d.get("sorpresas")
+        if s is not None:
+            v = s[(s.index <= fecha) & (s.index > fecha - pd.Timedelta(days=100))]
+            if len(v):
+                sor[t] = float(np.clip(v.iloc[-1], -50, 50))
+        r = d.get("ratings")
+        if r is not None:
+            v = r[(r.index <= fecha) & (r.index > fecha - pd.Timedelta(days=90))]
+            if len(v):
+                rat[t] = int((v["Action"] == "up").sum() - (v["Action"] == "down").sum())
+    return (nota(pd.Series(sor, dtype=float)).reindex(tickers),
+            nota(pd.Series(rat, dtype=float)).reindex(tickers))
+
+
+def densidad_yahoo(yh):
+    """Filas por ano de cambios de recomendacion y de sorpresas en Yahoo: si
+    los anos antiguos tienen muchas menos filas, la senal esta sesgada."""
+    rat, sor = {}, {}
+    for d in yh.values():
+        d = d or {}
+        if d.get("ratings") is not None:
+            for y, n in d["ratings"].index.year.value_counts().items():
+                rat[int(y)] = rat.get(int(y), 0) + int(n)
+        if d.get("sorpresas") is not None:
+            for y, n in d["sorpresas"].index.year.value_counts().items():
+                sor[int(y)] = sor.get(int(y), 0) + int(n)
+    return {"recomendaciones": dict(sorted(rat.items())), "sorpresas": dict(sorted(sor.items()))}
+
+
 def resultados_en(yh, tickers, fecha):
     sor, rat = {}, {}
     for t in tickers:
@@ -845,6 +879,9 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
     notas["cortos"] = cortos_en(cargar_cortos(list(cierres.columns)), elegibles, fecha)
     notas["inversores_13f"] = inversores_en(cargar_13f(), elegibles, fecha)
     notas["pead_volumen"] = pead_en(yh, h, elegibles, fecha)
+    _sor, _rat = resultados_partes(yh, elegibles, fecha)
+    notas["solo_sorpresa_yahoo"] = _sor
+    notas["solo_recomendaciones_yahoo"] = _rat
     return notas, cob
 
 
