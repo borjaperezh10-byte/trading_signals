@@ -1,5 +1,5 @@
 {
- "nota": "Cada versión es un cambio grande del modelo con su prueba. Rentabilidad anual y caída máxima. 'Validación' = 2023-2026, datos que el modelo no vio al diseñarse. Hasta la v4 los costes eran genéricos (0,10 % por operación); desde la v5 son los reales de Trade Republic.",
+ "nota": "Cada versión es un cambio grande del modelo con su prueba. Rentabilidad anual y caída máxima. 'Validación' = 2023-2026, datos que el modelo no vio al diseñarse. Hasta la v4 los costes eran genéricos (0,10 % por operación); desde la v5 son los reales de Trade Republic. Regla: si una versión empeora a la anterior, se analiza si compensa o se vuelve atrás; queda escrito en su veredicto.",
  "referencia": {
   "nombre": "SPY (S&P 500)",
   "validacion": {
@@ -42,7 +42,7 @@
     "dd": -16.8
    },
    "largo": null,
-   "veredicto": "Menos caída que el SPY, pero gana menos."
+   "veredicto": "Menos caída que el SPY, pero gana menos. Frente a la v1.0: mejora mucho en todas las ventanas (quitar el filtro de mercado fue un acierto). Se aplicó."
   },
   {
    "version": "2.0",
@@ -59,7 +59,7 @@
     "dd": null
    },
    "largo": null,
-   "veredicto": "Casi: gana algo más que el SPY en 2023-2026, pero cae un poco más y flojea en los últimos 24 meses."
+   "veredicto": "Casi: gana algo más que el SPY en 2023-2026, pero cae un poco más y flojea en los últimos 24 meses. Frente a la v1.1: no se puede recalcular igual. Introdujo los pesos adaptativos."
   },
   {
    "version": "2.1",
@@ -73,7 +73,7 @@
    },
    "24m": null,
    "largo": null,
-   "veredicto": "Más prudente pero gana menos que el SPY."
+   "veredicto": "Más prudente pero gana menos que el SPY. Frente a la v1.1: EMPEORA en 2, 5 y 10 años (los pesos adaptativos restan). Lección aplicada después: la v4.0 volvió a notas iguales."
   },
   {
    "version": "3.0",
@@ -93,7 +93,7 @@
     "cagr": 14.4,
     "dd": -32.4
    },
-   "veredicto": "Bate al SPY en los últimos 24 meses con menos caída; en 2023-2026 cae menos pero gana algo menos."
+   "veredicto": "Bate al SPY en los últimos 24 meses con menos caída; en 2023-2026 cae menos pero gana algo menos. Frente a la v2.1: mejora en 2, 5 y 10 años con menos caída. Se aplicó, pero seguía por debajo de la v1.1 en rentabilidad."
   },
   {
    "version": "4.0",
@@ -113,7 +113,7 @@
     "cagr": 13.7,
     "dd": -39.8
    },
-   "veredicto": "No supera: rota el 90 % de la cartera cada mes y los costes se comen la ventaja."
+   "veredicto": "No supera: rota el 90 % de la cartera cada mes y los costes se comen la ventaja. Frente a la v3.0: compararlas engaña porque la 4.0 ya paga los costes reales; con ellos gana en 2 años pero cae más. Sirvió para ver que había que rotar menos."
   },
   {
    "version": "4.1",
@@ -133,7 +133,7 @@
     "cagr": 16.5,
     "dd": -37.9
    },
-   "veredicto": "Gana más que el SPY en todos los periodos, pero cae algo más (1,6 puntos en 2023-2026). Aún no cumple el criterio del todo."
+   "veredicto": "Gana más que el SPY en todos los periodos, pero cae algo más (1,6 puntos en 2023-2026). Aún no cumple el criterio del todo. Frente a la v4.0: mejora en todas las ventanas y con menos caída. Se aplicó."
   },
   {
    "version": "4.2",
@@ -153,7 +153,7 @@
     "cagr": 17.9,
     "dd": -37.8
    },
-   "veredicto": "Gana más que el SPY en todos los periodos; la caída sigue algo peor (1,3 puntos en 2023-2026, 4 en 2016-2026). Aún no cumple el criterio del todo."
+   "veredicto": "Gana más que el SPY en todos los periodos; la caída sigue algo peor (1,3 puntos en 2023-2026, 4 en 2016-2026). Aún no cumple el criterio del todo. Frente a la v4.1: mejora en todas las ventanas (costes de Interactive Brokers). Se aplicó."
   },
   {
    "version": "4.3",
@@ -173,7 +173,7 @@
     "cagr": 15.5,
     "dd": -34.8
    },
-   "veredicto": "Cumple el criterio en 2023-2026 y en los últimos 24 meses: gana algo más que el SPY con bastante menos caída. En 2016-2026 gana más pero cae un punto más. Falta confirmarlo con la cartera fantasma."
+   "veredicto": "Cumple el criterio en 2023-2026 y en los últimos 24 meses: gana algo más que el SPY con bastante menos caída. En 2016-2026 gana más pero cae un punto más. Falta confirmarlo con la cartera fantasma. Frente a la v4.2: gana menos en 2, 5 y 10 años, pero gana más en el último año y cae mucho menos (−11,6 % frente a −18,5 % en 2 años). Es la única que bate al SPY con menos caída en 1, 2 y 5 años, que es tu criterio, así que se mantiene la 4.3. Si la cartera fantasma no lo confirma, la alternativa es volver a la 4.2."
   }
  ]
 }

@@ -46,45 +46,67 @@ function celda(m: M, ref: M) {
 }
 
 export function VistaVersiones() {
+  const [abierta, setAbierta] = useState<string | null>(null);
   const r = V.referencia;
   const lista = [...V.versiones].reverse();
+  const hayW = !!W.fin;
   return (
     <section className="seccion" style={{ marginTop: 0 }}>
       <div className="seccion-cabecera">
         <span className="epigrafe">Historial</span>
         <h2 className="seccion-titulo">Versiones del modelo</h2>
-        <p className="nota">{V.nota} Criterio para darlo por bueno: ganar más que el SPY
-          con menos caída en 2023-2026.</p>
-        {W.fin && (
-          <p className="nota">Columnas de la derecha: cada versión recalculada con los datos actuales
-            (incluidas las empresas deslistadas) en los últimos 1, 2, 5 y 10 años hasta {W.fin},
-            frente al SPY. Rentabilidad anual / caída máxima. Los últimos 1 y 2 años son datos que
-            ninguna versión usó para elegir su configuración; los de 5 y 10 años incluyen el periodo
-            de diseño (2016-2022), así que ahí los modelos parten con ventaja.
-            La v2.0 no se puede recalcular igual (usaba otros pesos de partida).</p>
-        )}
+        <p className="nota">Cada versión recalculada con los datos actuales (incluidas las empresas
+          deslistadas) en los últimos 1, 2, 5 y 10 años{hayW ? ` hasta ${W.fin}` : ""}, frente al SPY:
+          rentabilidad anual / caída máxima, y debajo la diferencia con el SPY. Pulsa una versión
+          para ver qué cambia y su veredicto.</p>
+        <p className="nota">Los últimos 1 y 2 años son datos que ninguna versión usó para elegir su
+          configuración. Los de 5 y 10 años incluyen el periodo de diseño (2016-2022), así que ahí
+          los modelos parten con ventaja. Criterio para darlo por bueno: ganar más que el SPY con
+          menos caída.</p>
       </div>
       <div className="desplazable">
         <table className="tabla">
-          <thead><tr><th>Versión</th><th>Qué cambió</th><th>2023-2026</th>
-            <th>Últimos 24 meses</th><th>2016-2026</th><th>Veredicto</th>
-            {W.fin && VENTANAS.map((k) => <th key={k} style={{ borderLeft: k === "1a" ? "2px solid var(--borde, #334)" : undefined }}>{ETIQ[k]}</th>)}</tr></thead>
+          <thead><tr><th>Versión</th><th>Título</th>
+            {VENTANAS.map((k) => <th key={k}>{ETIQ[k]}</th>)}</tr></thead>
           <tbody>
             <tr><td><strong>SPY</strong></td><td className="nota">Referencia a batir</td>
-              {celda(r.validacion, null)}{celda(r["24m"], null)}{celda(r.largo, null)}<td />
-              {W.fin && VENTANAS.map((k) => <td key={k}>{W.spy[k]?.cagr}%<span className="nota"> / {W.spy[k]?.dd}%</span></td>)}</tr>
-            {lista.map((v) => (
-              <tr key={v.version}>
-                <td><strong>v{v.version}</strong><div className="nota">{v.fecha}</div></td>
-                <td><strong>{v.nombre}</strong><div className="nota">{v.cambios}</div>
-                  <div className="nota">Costes: {v.costes}</div></td>
-                {celda(v.validacion, r.validacion)}{celda(v["24m"], r["24m"])}{celda(v.largo, r.largo)}
-                <td className="nota">{v.veredicto}</td>
-                {W.fin && VENTANAS.map((k) => (
-                  <Fragment key={k}>{celda(W.versiones[v.version]?.[k] ?? null, W.spy[k] ?? null)}</Fragment>
-                ))}
-              </tr>
-            ))}
+              {VENTANAS.map((k) => (
+                <td key={k}>{hayW && W.spy[k] ? <>{W.spy[k]!.cagr}%<span className="nota"> / {W.spy[k]!.dd}%</span></> : "—"}</td>
+              ))}</tr>
+            {lista.map((v) => {
+              const abiertaEsta = abierta === v.version;
+              return (
+                <Fragment key={v.version}>
+                  <tr style={{ cursor: "pointer" }} onClick={() => setAbierta(abiertaEsta ? null : v.version)}
+                    title="Pulsa para ver el detalle">
+                    <td><strong>v{v.version}</strong><div className="nota">{v.fecha}</div></td>
+                    <td><strong>{v.nombre}</strong>
+                      <div className="nota" style={{ fontSize: 12 }}>{abiertaEsta ? "▲ ocultar detalle" : "▼ ver detalle"}</div></td>
+                    {VENTANAS.map((k) => (
+                      <Fragment key={k}>{celda(W.versiones[v.version]?.[k] ?? null, W.spy[k] ?? null)}</Fragment>
+                    ))}
+                  </tr>
+                  {abiertaEsta && (
+                    <tr>
+                      <td colSpan={2 + VENTANAS.length}>
+                        <p className="nota"><strong>Qué cambia:</strong> {v.cambios}</p>
+                        <p className="nota" style={{ marginTop: 6 }}><strong>Costes:</strong> {v.costes}</p>
+                        <p className="nota" style={{ marginTop: 6 }}><strong>Veredicto:</strong> {v.veredicto}</p>
+                        <p className="nota" style={{ marginTop: 6 }}><strong>Resultado cuando se probó</strong>
+                          {" "}(con los datos de ese momento):
+                          {" "}2023-2026 {v.validacion?.cagr ?? "—"}% / {v.validacion?.dd ?? "—"}% (SPY {r.validacion?.cagr}% / {r.validacion?.dd}%) ·
+                          {" "}últimos 24 meses {v["24m"]?.cagr ?? "—"}% / {v["24m"]?.dd ?? "—"}% (SPY {r["24m"]?.cagr}% / {r["24m"]?.dd}%) ·
+                          {" "}2016-2026 {v.largo?.cagr ?? "—"}% / {v.largo?.dd ?? "—"}% (SPY {r.largo?.cagr}% / {r.largo?.dd}%)</p>
+                        {!W.versiones[v.version] && hayW && (
+                          <p className="nota" style={{ marginTop: 6 }}>Esta versión no se puede recalcular igual
+                            con el código actual (usaba otros pesos de partida).</p>
+                        )}
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>
