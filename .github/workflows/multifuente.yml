@@ -111,7 +111,7 @@ jobs:
           git config user.name  "motor-swing"
           git config user.email "actions@github.com"
           git add public/data/alpaca_paper.json
-          git add public/data/control_semanal.json 2>/dev/null || true
+          git add public/data/control_semanal.json public/data/plan_junio_2027.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios"
           else

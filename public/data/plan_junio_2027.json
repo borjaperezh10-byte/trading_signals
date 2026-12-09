@@ -1,0 +1,129 @@
+{
+ "titulo": "Plan de paso a dinero real (junio de 2027)",
+ "fecha_decision": "2027-06-07",
+ "congelada_desde": "2026-12-09",
+ "capital_eur": 5000,
+ "broker": "Interactive Brokers",
+ "resumen": "Nada de dinero real antes del rebalanceo de junio de 2027. La v4.3 queda congelada seis meses y se juzga solo con lo que haga en vivo, en la cartera fantasma y en su espejo de Alpaca paper.",
+ "requisitos": [
+  {
+   "id": "rebalanceos",
+   "titulo": "Seis rebalanceos mensuales en vivo",
+   "detalle": "Enero, febrero, marzo, abril, mayo y junio de 2027, en la cartera fantasma y en Alpaca paper. No se adelanta la entrada de dinero real bajo ninguna circunstancia."
+  },
+  {
+   "id": "congelacion",
+   "titulo": "Modelo congelado",
+   "detalle": "Sin tocar los pesos de las 4 fuentes activas (25 % cada una), los filtros, la retención (se conservan las del top 20) ni la banda del 2 %. Si se toca el modelo, la cuenta de seis meses vuelve a cero."
+  },
+  {
+   "id": "integridad",
+   "titulo": "Registro sellado íntegro",
+   "detalle": "Todos los lotes semanales y las fotos mensuales del ranking con su huella SHA-256 intacta, y ningún bloqueo del cortafuegos sin resolver."
+  },
+  {
+   "id": "fidelidad",
+   "titulo": "Fidelidad fantasma frente a Alpaca",
+   "detalle": "La diferencia de pesos entre la cartera fantasma y Alpaca paper no supera el 0,5 % (límite de la matriz aprobada). Se comprueba cada semana."
+  }
+ ],
+ "metricas": [
+  {
+   "id": "rentabilidad",
+   "metrica": "Rentabilidad frente al SPY",
+   "go": "Batir al SPY, neto de comisiones de IBKR, en el tramo en vivo (dic-2026 a jun-2027)",
+   "referencia": "v4.3 en 2023-26: +20,3 %/año frente a +19,5 % del SPY",
+   "no_go": "Seguir en simulación. Volver a la v4.2 no es una salida automática: gana más pero cae más, y no cumple el criterio."
+  },
+  {
+   "id": "caida",
+   "metrica": "Caída máxima",
+   "go": "Menor que la del SPY en el mismo periodo",
+   "referencia": "v4.3 en 2023-26: −12,0 % frente a −18,8 % del SPY",
+   "no_go": "Revisar la concentración por sector (laboratorio del tope del 20 %)"
+  },
+  {
+   "id": "discriminacion",
+   "metrica": "Las señales separan bien",
+   "go": "El top 10 sellado bate al SPY y a los 10 peores a 20 sesiones",
+   "referencia": "Frente a 300 carteras al azar con las mismas reglas: percentil 97 en rentabilidad y 98 en caída (2023-26)",
+   "no_go": "Ni un euro real; revisar el peso de las fuentes en junio de 2027"
+  },
+  {
+   "id": "calidad",
+   "metrica": "Factor calidad (SEC)",
+   "go": "El IC en vivo se estabiliza o mejora en los informes trimestrales de enero y abril de 2027",
+   "referencia": "IC reciente negativo: −0,023 a 1 mes",
+   "no_go": "Con 12 meses de IC negativo, pasar a sombra (0 %) en junio de 2027"
+  }
+ ],
+ "fricciones": [
+  {
+   "titulo": "Rotación y comisiones",
+   "detalle": "La rotación mensual del modelo fue del 57-66 % en los backtests (65,5 % en 2023-26). Hay que comprobar que en vivo sigue ahí y que la comisión mínima de IBKR (0,35 $ por orden, en compras de unos 500 €) no se come la ventaja."
+  },
+  {
+   "titulo": "Impuestos frente a un fondo indexado",
+   "detalle": "Vista fiscal del Laboratorio: IRPF del ahorro con lotes FIFO en euros frente a un fondo indexado UCITS de acumulación. Hoy: +3,6 pt/año a 2 años, +3,2 a 5 años, +0,1 en 2023-26 (con 7 pt menos de caída) y −0,1 a 10 años. La ventaja está sobre todo en caer menos."
+  }
+ ],
+ "escenarios": [
+  {
+   "id": "A",
+   "titulo": "Luz verde",
+   "condicion": "La v4.3 bate al SPY con menor caída en vivo, y el top 10 bate al SPY y a los 10 peores a 20 sesiones.",
+   "accion": "Entrada gradual de los 5.000 € en IBKR. Reglas congeladas; solo pueden entrar fuentes en sombra con 6 meses seguidos de IC positivo en vivo, con un 5 % de peso como máximo."
+  },
+  {
+   "id": "B",
+   "titulo": "Protege pero no gana",
+   "condicion": "Cae menos que el SPY pero queda algo por detrás en rentabilidad, por ejemplo en un mercado muy alcista.",
+   "accion": "Usarla como cartera satélite junto a un fondo indexado. Pasarse a la v4.2 obligaría a otra congelación de seis meses."
+  },
+  {
+   "id": "C",
+   "titulo": "No pasa",
+   "condicion": "Cae más que el SPY, o el top 10 pierde frente a los 10 peores en los lotes sellados, o hay fallos graves sin resolver.",
+   "accion": "Nada de dinero real. Nuevo ciclo de investigación (tope por sector del 20 %, pairs trading)."
+  }
+ ],
+ "notas": [
+  "Seis meses en vivo son pocos para sacar conclusiones estadísticas firmes: la decisión pesa también todo lo anterior (auditoría, carteras al azar, DSR).",
+  "La matriz Go/No-Go completa está en el README del repositorio (fase 5: dinero real)."
+ ],
+ "estado": {
+  "rebalanceos": {
+   "valor": 0,
+   "objetivo": 6,
+   "ok": false,
+   "texto": "0 de 6 rebalanceos en vivo (ninguno todavía)"
+  },
+  "congelacion": {
+   "ok": true,
+   "texto": "Pesos y reglas sin tocar"
+  },
+  "integridad": {
+   "ok": true,
+   "texto": "Lotes sellados: 1, 0 con la huella rota; último cortafuegos: OK"
+  },
+  "fidelidad": {
+   "valor": null,
+   "ok": null,
+   "texto": "Pendiente del primer control semanal"
+  },
+  "rentabilidad": {
+   "ok": null,
+   "sesiones": 3,
+   "texto": "Modelo -0,3 % frente a SPY +0,7 % desde 2026-12-07 (provisional: menos de 20 sesiones)"
+  },
+  "caida": {
+   "ok": null,
+   "texto": "Caída máxima: modelo -0,4 %, SPY +0,0 % (provisional: menos de 20 sesiones)"
+  },
+  "discriminacion": {
+   "ok": null,
+   "texto": "Top 10 frente al SPY a 20 sesiones: sin datos todavía; frente a los 10 peores: sin datos todavía"
+  }
+ },
+ "estado_actualizado": "2026-12-09T21:43:50.931182+00:00"
+}

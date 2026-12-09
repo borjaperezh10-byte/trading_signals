@@ -72,5 +72,61 @@ def main():
         print(f"  - {p}")
 
 
+def plan_junio():
+    """Estado de cada criterio del plan de paso a dinero real (7-jun-2027)."""
+    import pandas as pd
+    ruta = os.path.join(DATOS, "plan_junio_2027.json")
+    plan = json.load(open(ruta))
+    mf = json.load(open(os.path.join(DATOS, "multifuente.json")))
+    reg = json.load(open(os.path.join(DATOS, "registro_senales.json")))
+    ctrl = json.load(open(SALIDA)) if os.path.exists(SALIDA) else {}
+    salud = json.load(open(os.path.join(DATOS, "salud_pipeline.json"))) if os.path.exists(os.path.join(DATOS, "salud_pipeline.json")) else {}
+    h = pd.DataFrame(mf.get("historico", []))
+    est = {}
+    meses = sorted({o["fecha"][:7] for o in mf.get("operaciones", []) if o["fecha"] >= "2027-01-01"})
+    est["rebalanceos"] = {"valor": len(meses), "objetivo": 6, "ok": len(meses) >= 6,
+                          "texto": f"{len(meses)} de 6 rebalanceos en vivo ({', '.join(meses) or 'ninguno todavía'})"}
+    cfg = mf.get("config", {})
+    intacta = (cfg.get("notas"), cfg.get("n"), cfg.get("reparto"), cfg.get("tope"), cfg.get("retener"), cfg.get("banda")) == \
+              ("iguales", 10, "inv_vol", 0.3, 2, 0.02)
+    est["congelacion"] = {"ok": intacta, "texto": "Pesos y reglas sin tocar" if intacta else f"La configuración cambió: {cfg}"}
+    rotos = (reg.get("resumen_lotes") or {}).get("integridad_rota", 0)
+    est["integridad"] = {"ok": rotos == 0 and salud.get("ok", True),
+                         "texto": f"Lotes sellados: {len((reg.get('lotes') or []))}, {rotos} con la huella rota; "
+                                  f"último cortafuegos: {'OK' if salud.get('ok', True) else 'BLOQUEADO'}"}
+    dif = (ctrl.get("ultimo") or {}).get("diferencia_pesos_%")
+    est["fidelidad"] = {"valor": dif, "ok": None if dif is None else dif <= 0.5,
+                        "texto": "Pendiente del primer control semanal" if dif is None else
+                                 f"Diferencia de pesos fantasma/Alpaca: {str(dif).replace('.', ',')} % (límite 0,5 %)"}
+    if len(h):
+        m = 100 * (h["equity"].iloc[-1] / h["equity"].iloc[0] - 1)
+        sp = 100 * (h["spy"].iloc[-1] / h["spy"].iloc[0] - 1)
+        dd = 100 * float((h["equity"] / h["equity"].cummax() - 1).min())
+        dds = 100 * float((h["spy"] / h["spy"].cummax() - 1).min())
+        pocos = len(h) < 20
+        c = lambda x: f"{x:+.1f}".replace(".", ",")
+        nota = " (provisional: menos de 20 sesiones)" if pocos else ""
+        est["rentabilidad"] = {"ok": None if pocos else bool(m > sp), "sesiones": len(h),
+                               "texto": f"Modelo {c(m)} % frente a SPY {c(sp)} % desde {h['fecha'].iloc[0]}{nota}"}
+        est["caida"] = {"ok": None if pocos else bool(dd > dds),
+                        "texto": f"Caída máxima: modelo {c(dd)} %, SPY {c(dds)} %{nota}"}
+    rl = reg.get("resumen_lotes") or {}
+    a20 = (rl.get("alfa_top10") or {}).get("20")
+    sp20 = (rl.get("spread_top_menos_bottom") or {}).get("20")
+    est["discriminacion"] = {"ok": None if a20 is None or sp20 is None else bool(a20 > 0 and sp20 > 0),
+                             "texto": f"Top 10 frente al SPY a 20 sesiones: {a20 if a20 is not None else 'sin datos todavía'}; "
+                                      f"frente a los 10 peores: {sp20 if sp20 is not None else 'sin datos todavía'}"}
+    plan["estado"] = est
+    plan["estado_actualizado"] = datetime.now(timezone.utc).isoformat()
+    texto = json.dumps(plan, indent=1, ensure_ascii=False,
+                       default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    with open(ruta, "w") as f:
+        f.write(texto)
+
+
 if __name__ == "__main__":
     main()
+    try:
+        plan_junio()
+    except Exception as e:
+        print(f"Plan de junio: no se pudo actualizar el estado ({type(e).__name__}: {e})")
