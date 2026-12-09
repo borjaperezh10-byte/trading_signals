@@ -16,7 +16,7 @@ type Resultado = {
   veredicto?: string; motivo?: string; percentil_modelo?: number | null;
   precio_actual?: number | null; precio_objetivo?: number | null; objetivo_rango?: [number, number] | null;
   momento?: { hora_es: string | null; dia_es: string; reaccion: string; evitar_desde: string; compra_desde: string };
-  linea_compra?: string | null; linea_evitar?: string | null;
+  linea_compra?: string | null; linea_evitar?: string | null; aviso?: string | null;
   fiabilidad?: number; fiabilidad_detalle?: { pieza: string; peso: number; valor: number; texto: string }[];
 };
 type Ipo = {
@@ -88,9 +88,10 @@ function Fiabilidad({ x }: { x: Resultado }) {
 }
 
 function Lineas({ x }: { x: Resultado }) {
-  if (!x.linea_compra && !x.linea_evitar) return null;
+  if (!x.linea_compra && !x.linea_evitar && !x.aviso) return null;
   return (
     <div style={{ fontSize: 11.5, marginTop: 4, lineHeight: 1.4 }}>
+      {x.aviso && <div className="destacado">⚠ {x.aviso}</div>}
       {x.linea_compra && <div className={x.linea_compra.startsWith("Comprar") ? "positivo" : "destacado"}>{x.linea_compra}</div>}
       {x.linea_evitar && <div className="nota">{x.linea_evitar}</div>}
     </div>
@@ -199,7 +200,8 @@ export default function VistaCalendario() {
               comprar semanas antes es normal. Lo que se evita es entrar en los 5 días hábiles previos y el
               día en que el precio reacciona; por eso cada valor muestra «Evitar comprar: del … al …».
               Las horas están en hora de España (la «~» indica hora habitual, no confirmada).<br />
-              <b>Comprar</b>: entre los favoritos del modelo y fiabilidad de 6 o más. <b>Vigilar</b>: buena
+              <b>Comprar</b>: entre los favoritos del modelo, fiabilidad de 6 o más y precio por debajo del
+              objetivo medio de los analistas. <b>Vigilar</b>: buena
               nota, pero sin llegar a favorito o con fiabilidad baja. <b>Esperar a resultados</b>: presenta en
               menos de 5 días hábiles (apostar al resultado es casi lanzar una moneda). <b>Evitar</b>: nota
               baja o malos resultados. <b>No destaca</b>: nada a favor ni en contra.</p>
