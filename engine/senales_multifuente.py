@@ -251,7 +251,96 @@ def main():
     with open(RUTA, "w") as f:
         json.dump(estado, f, indent=1, ensure_ascii=False, default=str)
     print(f"Equity {equity:.2f} EUR | guardado {RUTA}")
+    guardar_ranking_completo(combinada, notas, sectores, estado, w, cfg, proximos, fecha)
     registrar_senales(top30[:10], combinada, cierres, fecha)
+    foto_mensual(combinada, cierres, fecha)
+
+
+DIR_FOTOS = os.path.join(DATOS, "fotos_ranking")
+
+
+def _proximos_calendario(hoy):
+    """Proximas fechas de resultados de los calendarios ya descargados
+    (Finnhub y calendario.json), para no pedir 500 tickers a Yahoo."""
+    fechas = {}
+    for nombre, clave in (("finnhub_sombra.json", "proximos_resultados"), ("calendario.json", "resultados")):
+        ruta = os.path.join(DATOS, nombre)
+        if not os.path.exists(ruta):
+            continue
+        try:
+            for e in json.load(open(ruta)).get(clave, []):
+                t, f = e.get("ticker"), e.get("fecha")
+                if t and f and f >= str(hoy.date()) and (t not in fechas or f < fechas[t]):
+                    fechas[t] = f
+        except Exception:
+            pass
+    return fechas
+
+
+def guardar_ranking_completo(combinada, notas, sectores, estado, w, cfg, proximos, fecha):
+    """Ranking entero (~500 valores) sin precios, para la pestana Ranking."""
+    cal = _proximos_calendario(fecha)
+    orden = combinada.dropna().sort_values(ascending=False)
+    filas = []
+    for puesto, (t, v) in enumerate(orden.items(), 1):
+        filas.append({
+            "ticker": t, "sector": sectores.get(t, "Desconocido"), "nota": round(float(v), 3),
+            "puesto": puesto,
+            **{f: (None if f not in notas.columns or pd.isna(notas.at[t, f]) else round(float(notas.at[t, f]), 2))
+               for f in ("tendencia", "calidad", "resultados", "valoracion")},
+            "en_cartera": t in estado["posiciones"],
+            "peso_objetivo": round(float(w.get(t, 0)), 3),
+            "proximos_resultados": proximos.get(t) or cal.get(t),
+        })
+    with open(os.path.join(DATOS, "ranking_completo.json"), "w") as f:
+        json.dump({"fecha_datos": str(fecha.date()), "n_cartera": int(cfg["n"]),
+                   "retener": int(cfg.get("retener", RETENER)), "filas": filas}, f, ensure_ascii=False)
+    print(f"Ranking completo guardado: {len(filas)} valores")
+
+
+def foto_mensual(combinada, cierres, fecha):
+    """Una vez al mes guarda el ranking COMPLETO (~500 valores) con su precio,
+    y una huella SHA-256 del contenido para poder demostrar que no se toco
+    despues. Luego mide por deciles (D10 = mejores notas) la rentabilidad a
+    20 y 60 sesiones frente al SPY."""
+    import hashlib
+    os.makedirs(DIR_FOTOS, exist_ok=True)
+    mes = fecha.strftime("%Y-%m")
+    ruta = os.path.join(DIR_FOTOS, f"{mes}.json")
+    if not os.path.exists(ruta):
+        filas = {t: {"nota": round(float(v), 4), "precio": round(float(cierres[t].loc[fecha]), 4)}
+                 for t, v in combinada.dropna().items() if t in cierres.columns and pd.notna(cierres[t].loc[fecha])}
+        cuerpo = {"fecha": str(fecha.date()), "spy": round(float(cierres["SPY"].loc[fecha]), 4), "ranking": filas}
+        texto = json.dumps(cuerpo, sort_keys=True)
+        cuerpo["sha256"] = hashlib.sha256(texto.encode()).hexdigest()
+        with open(ruta, "w") as f:
+            json.dump(cuerpo, f)
+        print(f"Foto mensual del ranking guardada: {mes} ({len(filas)} valores, sha256 {cuerpo['sha256'][:12]})")
+    # evaluacion por deciles de todas las fotos
+    resumen = {}
+    idx = cierres.index
+    for nombre in sorted(os.listdir(DIR_FOTOS)):
+        foto = json.load(open(os.path.join(DIR_FOTOS, nombre)))
+        f0 = pd.Timestamp(foto["fecha"])
+        if f0 not in idx:
+            continue
+        pos = idx.get_loc(f0)
+        r = pd.DataFrame(foto["ranking"]).T
+        r["decil"] = pd.qcut(r["nota"].rank(method="first"), 10, labels=range(1, 11)).astype(int)
+        fila = {}
+        for h in (20, 60):
+            if pos + h >= len(idx):
+                continue
+            p1 = cierres.iloc[pos + h].reindex(r.index)
+            s1 = float(cierres["SPY"].iloc[pos + h]) / foto["spy"] - 1
+            extra = (p1 / r["precio"].astype(float) - 1 - s1) * 100
+            fila[str(h)] = {str(k): round(float(v), 2) for k, v in extra.groupby(r["decil"]).mean().items()}
+        if fila:
+            resumen[nombre[:-5]] = fila
+    reg = json.load(open(RUTA_REGISTRO)) if os.path.exists(RUTA_REGISTRO) else {"senales": []}
+    reg["deciles"] = resumen
+    with open(RUTA_REGISTRO, "w") as f:
+        json.dump(reg, f, indent=1)
 
 
 RUTA_REGISTRO = os.path.join(DATOS, "registro_senales.json")
