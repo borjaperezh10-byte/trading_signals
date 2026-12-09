@@ -54,6 +54,12 @@ def main():
     previo = json.load(open(SALIDA)) if os.path.exists(SALIDA) else {}
     gestionados = set(previo.get("gestionados", []))
     objetivo = json.load(open(OBJETIVO))
+    ruta_salud = os.path.join(os.path.dirname(OBJETIVO), "salud_pipeline.json")
+    salud = json.load(open(ruta_salud)) if os.path.exists(ruta_salud) else {}
+    if not salud.get("ok") or salud.get("datos_hasta") != objetivo.get("fecha_datos"):
+        print(f"Cortafuegos no superado o desfasado ({salud.get('datos_hasta')} vs "
+              f"{objetivo.get('fecha_datos')}): no se envia ninguna orden")
+        return
     if objetivo.get("es_demo"):
         print("Cartera fantasma vacia: nada que replicar")
         return

@@ -13,6 +13,13 @@ Escribe public/data/calendario.json con:
   - aviso_cartera: valores de las carteras fantasma o del ranking que
     presentan resultados en los proximos 5 dias habiles (el sistema evita
     entrar en esa ventana).
+  - veredicto por valor y por IPO ("¿merece la pena entrar?"), con el motivo
+    en lenguaje sencillo. Se basa en: la nota del modelo multifuente
+    (percentil en el universo, ranking_completo.json), el historial de sorpresas
+    de beneficio (Finnhub /stock/earnings, ultimos 4 trimestres), el
+    movimiento tipico del precio el dia de resultados (yfinance) y, para
+    IPOs, la evidencia academica (rinden menos que el mercado a 1-3 anos).
+    No es una recomendacion: el modelo sigue en sombra.
 
 Fuentes gratuitas: Finnhub (FINNHUB_API_KEY) para resultados e IPOs; FRED
 (FRED_API_KEY, opcional) para fechas de IPC/empleo/PIB/PCE; fechas de la Fed
@@ -32,7 +39,8 @@ DATOS = os.path.join(DIR, "..", "public", "data")
 SALIDA = os.path.join(DATOS, "calendario.json")
 BASE = "https://finnhub.io/api/v1"
 DIAS_ATRAS, DIAS_ADELANTE = 7, 60
-IPO_ATRAS, IPO_ADELANTE = 60, 90
+IPO_ATRAS, IPO_ADELANTE = 60, 180
+REGISTRO_ATRAS = 120   # registradas en la SEC sin fecha: las de los ultimos 4 meses
 VENTANA_HABIL = 5
 
 # Dia en que la Fed anuncia su decision de tipos (segundo dia de cada reunion).
@@ -142,7 +150,7 @@ def precio_salida(texto):
 
 def ipos():
     hoy = date.today()
-    cal = finnhub("/calendar/ipo", **{"from": (hoy - timedelta(days=IPO_ATRAS)).isoformat(),
+    cal = finnhub("/calendar/ipo", **{"from": (hoy - timedelta(days=REGISTRO_ATRAS)).isoformat(),
                                       "to": (hoy + timedelta(days=IPO_ADELANTE)).isoformat()})
     lista = []
     for e in (cal or {}).get("ipoCalendar", []):
@@ -150,7 +158,15 @@ def ipos():
         if estado == "withdrawn":
             continue
         valor = e.get("totalSharesValue")
-        lista.append({
+        if estado == "priced" and (e.get("date") or "") < (hoy - timedelta(days=IPO_ATRAS)).isoformat():
+            continue
+        if estado == "priced":
+            certeza = "Ya cotiza" if (e.get("date") or "") <= hoy.isoformat() else "Precio fijado"
+        elif estado == "expected":
+            certeza = "Con fecha y precio" if (e.get("date") or "") >= hoy.isoformat() else "Pendiente"
+        else:
+            certeza = "Registrada en la SEC"
+        lista.append({"certeza": certeza,
             "fecha": e.get("date"), "ticker": e.get("symbol") or None, "nombre": e.get("name"),
             "bolsa": e.get("exchange"), "estado": estado,
             "precio_rango": e.get("price"), "precio_salida": precio_salida(e.get("price")),
@@ -177,6 +193,14 @@ def ipos():
     return sorted(lista, key=lambda x: (x["fecha"] or "", -(x["importe_m"] or 0)))
 
 
+def ipos_esperadas():
+    try:
+        return json.load(open(os.path.join(DIR, "ipos_esperadas.json")))
+    except Exception as e:
+        print(f"  ipos_esperadas.json no leido ({type(e).__name__})")
+        return {"empresas": []}
+
+
 def macro():
     hoy = date.today().isoformat()
     citas = [{"fecha": f, "evento": "Decisión de tipos de la Fed", "hora": "14:00 en Nueva York (20:00 en España)"}
@@ -198,6 +222,194 @@ def macro():
                 print(f"  FRED release {rid} fallo ({type(e).__name__})")
     limite = (date.today() + timedelta(days=IPO_ADELANTE)).isoformat()
     return sorted([c for c in citas if c["fecha"] <= limite], key=lambda c: c["fecha"])
+
+
+# ----------------------------------------------------------------------------
+#  Analisis: ¿merece la pena entrar?
+# ----------------------------------------------------------------------------
+
+FRASES = {  # mismas frases que senales_multifuente.py, solo las cuatro fuentes principales
+    "tendencia": ("lleva meses subiendo con fuerza", "su precio viene cayendo o está bajo su media de 200 sesiones"),
+    "calidad": ("negocio rentable y poco endeudado", "rentabilidad baja o mucha deuda para su tamaño"),
+    "resultados": ("superó previsiones y los analistas mejoran su recomendación", "decepcionó en resultados o los analistas la rebajan"),
+    "valoracion": ("barata frente a lo que gana y genera en caja", "cara frente a lo que gana y genera en caja"),
+}
+
+
+def vista_modelo():
+    """ticker -> {p: percentil 0-100 en la nota del modelo, top: esta entre las
+    30 mejores, favor/contra: argumentos}. Usa ranking_completo.json (todo el
+    universo, lo genera senales_multifuente.py) y el top 30 de multifuente.json."""
+    out = {}
+    try:
+        rc = json.load(open(os.path.join(DATOS, "ranking_completo.json")))
+        filas = rc.get("filas") or []
+        n = len(filas)
+        for f in filas:
+            favor = [FRASES[k][0] for k in FRASES if (f.get(k) is not None and f[k] >= 0.5)]
+            contra = [FRASES[k][1] for k in FRASES if (f.get(k) is not None and f[k] <= -0.5)]
+            out[f["ticker"]] = {"p": int(round(100 * (1 - (f["puesto"] - 1) / max(n, 1)))),
+                                "top": False, "favor": favor[:2], "contra": contra[:2]}
+    except Exception as e:
+        print(f"  ranking_completo.json no leido ({type(e).__name__})")
+    try:
+        m = json.load(open(os.path.join(DATOS, "multifuente.json")))
+    except Exception:
+        return out
+    for fila in m.get("ranking") or []:
+        t = fila["ticker"]
+        base = out.get(t, {"p": 95})
+        out[t] = {"p": base["p"], "top": True,
+                  "favor": [x for x in fila.get("a_favor", []) if "sombra" not in x][:2] or fila.get("a_favor", [])[:2],
+                  "contra": [x for x in fila.get("en_contra", []) if "sombra" not in x][:2] or fila.get("en_contra", [])[:2]}
+    return out
+
+
+def historial_bpa(tickers):
+    """Ultimos 4 trimestres: cuantas veces supero la estimacion de beneficio."""
+    out = {}
+    for t in sorted(tickers):
+        datos = finnhub("/stock/earnings", symbol=t.replace("-", "."))
+        if not isinstance(datos, list):
+            continue
+        sorpresas = [d.get("surprisePercent") for d in datos[:4] if d.get("surprisePercent") is not None]
+        if sorpresas:
+            out[t] = {"superadas": sum(1 for x in sorpresas if x > 0), "de": len(sorpresas),
+                      "sorpresa_media": round(float(np.mean(sorpresas)), 1)}
+    return out
+
+
+def reaccion_tipica(tickers):
+    """Movimiento medio del precio (en valor absoluto) en las ultimas
+    presentaciones de resultados: la sesion de resultados si publica antes de
+    la apertura, la siguiente si publica tras el cierre."""
+    out = {}
+    if not tickers:
+        return out
+    try:
+        import yfinance as yf
+        precios = yf.download(sorted(tickers), period="3y", auto_adjust=True, progress=False,
+                              threads=True)["Close"]
+        if isinstance(precios, pd.Series):
+            precios = precios.to_frame(sorted(tickers)[0])
+    except Exception as e:
+        print(f"  Precios para reaccion no disponibles ({type(e).__name__})")
+        return out
+    for t in sorted(tickers):
+        try:
+            fechas = yf.Ticker(t).get_earnings_dates(limit=12)
+            s = precios[t].dropna()
+            if fechas is None or s.empty:
+                continue
+            ret = s.pct_change()
+            movs = []
+            for ts in fechas.index:
+                ts = pd.Timestamp(ts)
+                if ts.tz is not None:
+                    ts = ts.tz_convert("America/New_York")
+                d = pd.Timestamp(ts.date())
+                if d > s.index[-1]:
+                    continue
+                pos = s.index.searchsorted(d)
+                if ts.hour >= 12:      # tras el cierre: reacciona la sesion siguiente
+                    pos += 1
+                if 0 < pos < len(s):
+                    movs.append(float(ret.iloc[pos]))
+                if len(movs) >= 8:
+                    break
+            if len(movs) >= 3:
+                out[t] = {"mov_medio": round(100 * float(np.mean(np.abs(movs))), 1),
+                          "n": len(movs), "ultimo": round(100 * movs[0], 1)}
+        except Exception:
+            continue
+    return out
+
+
+def frase_historial(h, r):
+    trozos = []
+    if h:
+        trozos.append(f"superó lo esperado en {h['superadas']} de sus últimos {h['de']} trimestres")
+    if r:
+        trozos.append(f"el día de resultados su precio suele moverse un ±{r['mov_medio']}%")
+    return "; ".join(trozos)
+
+
+def veredicto(x, modelo, hist, reac, hoy):
+    t = x["ticker"]
+    m = modelo.get(t)
+    h, r = hist.get(t), reac.get(t)
+    extra = frase_historial(h, r)
+    extra = (" " + extra[0].upper() + extra[1:] + ".") if extra else ""
+    if m is None:
+        return "Sin opinión", "El modelo todavía no tiene una nota para este valor." + extra
+    favorita = m["top"] or x["en_cartera"]
+    favor = ", ".join(m["favor"]) if m["favor"] else None
+    contra = ", ".join(m["contra"]) if m["contra"] else None
+    p = m["p"]
+    if x["fecha"] < hoy.isoformat():
+        sorpresa = None
+        if x["bpa_real"] is not None and x["bpa_estimado"]:
+            sorpresa = x["bpa_real"] - x["bpa_estimado"]
+        if sorpresa is None:
+            return "Sin opinión", "Aún no hay dato real publicado." + extra
+        if sorpresa > 0 and (favorita or p >= 70):
+            return ("Favorable tras resultados",
+                    f"Batió lo esperado y el modelo lo ve bien (mejor que el {p}% del universo)"
+                    + (f": {favor}" if favor else "") + ". Tras una buena sorpresa, el precio tiende a seguir"
+                    " subiendo unas semanas, aunque el efecto es pequeño." + extra)
+        if sorpresa < 0 and p < 50:
+            return ("Evitar", "No llegó a lo esperado y el modelo lo puntúa bajo"
+                    + (f" ({contra})" if contra else "") + "." + extra)
+        if sorpresa < 0 and favorita:
+            return ("Esperar", "El modelo lo tiene entre sus favoritos, pero estos resultados quedaron por"
+                    " debajo de lo esperado: mejor ver cómo los digiere el mercado." + extra)
+        return "Sin ventaja", f"Resultados sin una señal clara y nota media del modelo (percentil {p})." + extra
+    dias = int(np.busday_count(np.datetime64(hoy.isoformat()), np.datetime64(x["fecha"])))
+    if dias <= VENTANA_HABIL:
+        if favorita:
+            return ("Esperar a los resultados",
+                    f"Es de los favoritos del modelo" + (f" ({favor})" if favor else "")
+                    + f", pero presenta en {dias} días hábiles. Acertar cómo reaccionará es casi lanzar una"
+                    " moneda: mejor decidir con los resultados ya publicados." + extra)
+        if p < 30:
+            return "Evitar", "Nota baja del modelo" + (f" ({contra})" if contra else "") + " y resultados inminentes." + extra
+        return "Esperar", f"Presenta en {dias} días hábiles y el modelo no ve ventaja clara (percentil {p})." + extra
+    if favorita:
+        return ("Favorable", "Entre los favoritos del modelo" + (f": {favor}" if favor else "")
+                + (f". En contra: {contra}" if contra else "") + f". Ojo: presenta el {date.fromisoformat(x['fecha']).strftime('%d/%m/%Y')}." + extra)
+    if p >= 70:
+        return ("Vigilar", f"Mejor que el {p}% del universo según el modelo, aunque no entre sus favoritos"
+                + (f" ({favor})" if favor else "") + "." + extra)
+    if p < 30:
+        return "Evitar", f"El modelo lo puntúa entre los más flojos (percentil {p})" + (f": {contra}" if contra else "") + "." + extra
+    return "Sin ventaja", f"Nota media del modelo (percentil {p}): ni a favor ni en contra." + extra
+
+
+def veredicto_ipo(x, hoy):
+    nombre = x.get("nombre") or ""
+    if any(k in nombre.lower() for k in ("acquisition", "spac")):
+        return ("Evitar", "Es una SPAC: una sociedad vacía que sale a 10 $ para comprar otra empresa más"
+                " adelante. De media, las SPAC han rendido muy por debajo del mercado tras su fusión.")
+    if x["estado"] == "priced" and x.get("fecha"):
+        salida = date.fromisoformat(x["fecha"])
+        bloqueo = salida + timedelta(days=180)
+        texto = ("De media, las empresas recién salidas a bolsa rinden menos que el mercado en los 1-3 años"
+                 " siguientes (estudios de Jay Ritter, Universidad de Florida). El modelo necesita un año de"
+                 " historial para valorarla.")
+        if bloqueo > hoy:
+            texto += (f" Hacia el {bloqueo.strftime('%d/%m/%Y')} (fecha aproximada, suele ser a los 180 días) termina el"
+                      " periodo de bloqueo y empleados e inversores iniciales podrán vender, lo que a menudo"
+                      " presiona el precio.")
+        cambio = x.get("desde_salida_pct")
+        if cambio is not None and cambio > 30:
+            texto += f" Ya cotiza un {cambio}% por encima de su precio de salida: buena parte de la euforia está pagada."
+        return "Esperar", texto
+    if x.get("certeza") == "Registrada en la SEC":
+        return ("Esperar", "Solo ha presentado los papeles a la SEC: aún no hay fecha ni precio, y muchas"
+                " nunca llegan a salir. Comprar el primer día suele salir caro y después estas empresas"
+                " tienden a rendir menos que el mercado.")
+    return ("Esperar", "Comprar el primer día suele salir caro: el salto inicial se lo llevan quienes"
+            " compraron en la oferta, y después estas empresas tienden a rendir menos que el mercado.")
 
 
 def avisos(lista_resultados):
@@ -222,12 +434,30 @@ def main():
     print(f"Universo {len(universo)} · en cartera {sorted(en_cartera)} · ranking {len(en_ranking)}")
     res = resultados(universo, nombres, en_cartera, en_ranking)
     ip = ipos()
+
+    hoy = date.today()
+    modelo = vista_modelo()
+    tickers = {x["ticker"] for x in res}
+    hist = historial_bpa(tickers)
+    cerca = {x["ticker"] for x in res
+             if x["en_cartera"] or x["en_ranking"] or modelo.get(x["ticker"], {}).get("p", 0) >= 70
+             or x["fecha"] <= (hoy + timedelta(days=14)).isoformat()}
+    reac = reaccion_tipica(sorted(cerca)[:200])
+    print(f"Modelo {len(modelo)} valores · historial BPA {len(hist)} · reaccion {len(reac)}")
+    for x in res:
+        x["percentil_modelo"] = modelo.get(x["ticker"], {}).get("p")
+        x["historial"] = hist.get(x["ticker"])
+        x["reaccion"] = reac.get(x["ticker"])
+        x["veredicto"], x["motivo"] = veredicto(x, modelo, hist, reac, hoy)
+    for x in ip:
+        x["veredicto"], x["motivo"] = veredicto_ipo(x, hoy)
     mc = macro()
     salida = {
         "actualizado": datetime.now(timezone.utc).isoformat(),
         "ventana_habil": VENTANA_HABIL,
         "resultados": res,
         "ipos": ip,
+        "ipos_esperadas": ipos_esperadas(),
         "macro": mc,
         "aviso_cartera": avisos(res),
     }

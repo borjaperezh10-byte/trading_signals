@@ -402,6 +402,42 @@ def main():
             f"{tr}: {v['cagr']}%/{v['dd']}% IC {v['ic']}" for tr, v in t4[nombre].items()))
     out["test4"] = t4
 
+    # ---------------- Test 5: que valores en cartera dejaron de cotizar ----------------
+    print("\n=== TEST 5: VALORES EN CARTERA QUE DEJAN DE COTIZAR A MITAD DE MES ===")
+    paradas = []
+    fechas_l = tramos["largo"]
+    for i, d in enumerate(fechas_l[:-1]):
+        sig = fechas_l[i + 1]
+        for t in tiene.get(d, []):
+            fin_t = C.ULTIMO_DIA.get(t)
+            if fin_t is not None and d < fin_t < sig:
+                p0, p1 = cierres_ff.loc[d, t], cierres_ff.loc[fin_t, t]
+                paradas.append({"ticker": t, "mes": str(d.date()), "ultimo_precio": str(fin_t.date()),
+                                "ret_mes_hasta_parar_%": round(100 * float(p1 / p0 - 1), 1),
+                                "salida_sp500": str(ultima[t].date()) if t in ultima else None})
+    for x in paradas:
+        print(f"  {x}")
+    out["test5_paradas_en_cartera"] = paradas
+
+    # ---------------- Test 6: picos de un dia que se deshacen (errores de datos) ----------------
+    print("\n=== TEST 6: PICOS DE PRECIO DE UN DIA (errores de Yahoo) ===")
+    r = cierres.pct_change()
+    picos = (r.abs() > 0.4) & ((1 + r) * (1 + r.shift(-1)) - 1).abs().lt(0.15)
+    lista = [(t, f) for t in picos.columns for f in picos.index[picos[t].fillna(False)]]
+    lista_out = []
+    limpio = cierres.copy()
+    for t, f in lista:
+        en = any(t in tiene.get(d, []) and d <= f for d in todas if d > f - pd.Timedelta(days=35))
+        lista_out.append({"ticker": t, "fecha": str(f.date()), "salto_%": round(100 * float(r.at[f, t]), 1),
+                          "en_cartera": bool(en)})
+        limpio.at[f, t] = np.nan
+    print(f"  Picos de un dia que se deshacen al siguiente: {len(lista_out)}; en cartera: "
+          f"{[x for x in lista_out if x['en_cartera']]}")
+    ctx_l = dict(ctx, cierres_ff=limpio.ffill(), rets=limpio.ffill().pct_change())
+    t6 = {tr: correr(tramos[tr], base, ctx_l) for tr in ("disenyo", "validacion", "24m", "largo")}
+    print("  v4.3 con precios limpios: " + " | ".join(f"{k}: {m['cagr']}%/{m['dd']}%" for k, m in t6.items()))
+    out["test6_picos"] = {"lista": lista_out, "v43_precios_limpios": t6}
+
     # ---------------- Matriz de decision ----------------
     A, B, Cc = t4["A_v43_actual"], t4["B_solo_sorpresa_yahoo"], t4["C_solo_recomendaciones_yahoo"]
     peor = t2["con_recuperadas_pen35"]["validacion"]

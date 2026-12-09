@@ -48,21 +48,27 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python senales_multifuente.py
       - name: Radar Polymarket (sombra)
+        if: always()
         working-directory: engine
         continue-on-error: true
         run: python polymarket_radar.py
       - name: Contexto macro (FRED)
+        if: always()
         working-directory: engine
         continue-on-error: true
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python macro_fred.py
       - name: Publicar resultados
+        if: always()
         run: |
           git config user.name  "motor-swing"
           git config user.email "actions@github.com"
+          git add public/data/salud_pipeline.json 2>/dev/null || true
           git add public/data/multifuente.json
           git add public/data/macro.json 2>/dev/null || true
           git add public/data/registro_senales.json public/data/polymarket.json public/data/fotos_ranking public/data/ranking_completo.json 2>/dev/null || true
