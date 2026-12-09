@@ -24,7 +24,10 @@ const ETIQ: Record<string, string> = {
   "1a": "Último año", "2a": "Últimos 2 años", "5a": "Últimos 5 años", "10a": "Últimos 10 años",
 };
 
-type Fuente = { nombre: string; tipo: string; estado: string; motivo: string; origen: string; url: string | null };
+type Fuente = {
+  nombre: string; tipo: string; estado: string; motivo: string; origen: string;
+  url: string | null; peso?: string; aporta?: string;
+};
 const F = fu as unknown as { nota: string; fuentes: Fuente[] };
 
 function celda(m: M, ref: M) {
@@ -93,7 +96,9 @@ const ESTADOS = ["todas", "activa", "sombra", "pendiente", "descartada"];
 
 export function VistaFuentes() {
   const [filtro, setFiltro] = useState("todas");
+  const [abierta, setAbierta] = useState<string | null>(null);
   const lista = F.fuentes.filter((f) => filtro === "todas" || f.estado === filtro);
+  const color = (e: string) => (e === "activa" ? "positivo" : e === "descartada" ? "negativo" : "");
   return (
     <section className="seccion" style={{ marginTop: 0 }}>
       <div className="seccion-cabecera">
@@ -111,18 +116,37 @@ export function VistaFuentes() {
       </div>
       <div className="desplazable">
         <table className="tabla">
-          <thead><tr><th>Fuente</th><th>Tipo</th><th>Estado</th><th>Motivo</th><th>Propuesta por</th></tr></thead>
+          <thead><tr><th>Fuente</th><th>Enlace</th><th>Tipo</th><th>Estado</th><th>Peso</th></tr></thead>
           <tbody>
-            {lista.map((f) => (
-              <tr key={f.nombre}>
-                <td>{f.url ? <a href={f.url} target="_blank" rel="noreferrer">{f.nombre}</a> : f.nombre}</td>
-                <td>{f.tipo}</td>
-                <td><span className={f.estado === "activa" ? "positivo" : f.estado === "descartada" ? "negativo" : ""}>
-                  {f.estado}</span></td>
-                <td className="nota">{f.motivo}</td>
-                <td>{f.origen}</td>
-              </tr>
-            ))}
+            {lista.map((f) => {
+              const ayuda = `QUÉ APORTA: ${f.aporta ?? "—"}\n\nMOTIVO: ${f.motivo}`;
+              const abiertaEsta = abierta === f.nombre;
+              return (
+                <Fragment key={f.nombre}>
+                  <tr title={ayuda} style={{ cursor: "pointer" }}
+                    onClick={() => setAbierta(abiertaEsta ? null : f.nombre)}>
+                    <td><strong>{f.nombre}</strong>
+                      <div className="nota" style={{ fontSize: 12 }}>Propuesta por {f.origen}</div></td>
+                    <td>{f.url
+                      ? <a href={f.url} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>
+                          {new URL(f.url).hostname.replace("www.", "")}</a>
+                      : <span className="nota">—</span>}</td>
+                    <td>{f.tipo}</td>
+                    <td><span className={color(f.estado)}>{f.estado}</span></td>
+                    <td>{f.peso ?? "—"}</td>
+                  </tr>
+                  {abiertaEsta && (
+                    <tr>
+                      <td colSpan={5}>
+                        <p className="nota"><strong>Qué aporta:</strong> {f.aporta ?? "—"}</p>
+                        <p className="nota" style={{ marginTop: 6 }}>
+                          <strong>Por qué está {f.estado === "activa" ? "activa" : `en estado «${f.estado}»`}:</strong> {f.motivo}</p>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>
