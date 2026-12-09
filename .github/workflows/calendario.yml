@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: "30 5 * * *"
   workflow_dispatch:
-  push:
-    branches: [calendario]   # TEMPORAL: para probarlo en la rama; se quita antes de fusionar
-    paths: [engine/calendario.py, .github/workflows/calendario.yml]
 
 permissions:
   contents: write
