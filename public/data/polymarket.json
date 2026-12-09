@@ -1,1 +1,232 @@
-{"historico": {}, "hoy": [], "saltos": []}
+{
+ "historico": {
+  "2026-12-09": [
+   {
+    "id": "3215006",
+    "prob": 0.003
+   },
+   {
+    "id": "3215007",
+    "prob": 0.011
+   },
+   {
+    "id": "3215005",
+    "prob": 0.001
+   },
+   {
+    "id": "3215009",
+    "prob": 0.007
+   },
+   {
+    "id": "3215008",
+    "prob": 0.981
+   },
+   {
+    "id": "4620900",
+    "prob": 0.987
+   },
+   {
+    "id": "616903",
+    "prob": 0.005
+   },
+   {
+    "id": "7680817",
+    "prob": 0.295
+   },
+   {
+    "id": "3215010",
+    "prob": 0.011
+   },
+   {
+    "id": "2241741",
+    "prob": 0.024
+   },
+   {
+    "id": "1439555",
+    "prob": 0.004
+   },
+   {
+    "id": "4393420",
+    "prob": 0.001
+   },
+   {
+    "id": "7677226",
+    "prob": 0.001
+   },
+   {
+    "id": "1132795",
+    "prob": 0.6
+   },
+   {
+    "id": "5727013",
+    "prob": 0.125
+   },
+   {
+    "id": "5154349",
+    "prob": 0.007
+   },
+   {
+    "id": "7677256",
+    "prob": 0.978
+   }
+  ]
+ },
+ "hoy": [
+  {
+   "id": "3215006",
+   "pregunta": "Will the Fed decrease interest rates by 25 bps after the December 2026 meeting?",
+   "prob": 0.003,
+   "volumen_24h": 9684921,
+   "cierre": "2026-12-09T23:59:00Z",
+   "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808634",
+   "cambio": null
+  },
+  {
+   "id": "3215007",
+   "pregunta": "Will there be no change in Fed interest rates after the December 2026 meeting?",
+   "prob": 0.011,
+   "volumen_24h": 8718574,
+   "cierre": "2026-12-09T23:59:00Z",
+   "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-december-2026-meeting-20260729232808635",
+   "cambio": null
+  },
+  {
+   "id": "3215005",
+   "pregunta": "Will the Fed decrease interest rates by 50+ bps after the December 2026 meeting?",
+   "prob": 0.001,
+   "volumen_24h": 7702870,
+   "cierre": "2026-12-09T23:59:00Z",
+   "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-december-2026-meeting-20260729232808633",
+   "cambio": null
+  },
+  {
+   "id": "3215009",
+   "pregunta": "Will the Fed increase interest rates by 50+ bps after the December 2026 meeting?",
+   "prob": 0.007,
+   "volumen_24h": 7236663,
+   "cierre": "2026-12-09T23:59:00Z",
+   "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-december-2026-meeting-20260729232808637",
+   "cambio": null
+  },
+  {
+   "id": "3215008",
+   "pregunta": "Will the Fed increase interest rates by 25 bps after the December 2026 meeting?",
+   "prob": 0.981,
+   "volumen_24h": 6019878,
+   "cierre": "2026-12-09T23:59:00Z",
+   "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-december-2026-meeting-20260729232808636",
+   "cambio": null
+  },
+  {
+   "id": "4620900",
+   "pregunta": "Another Fed rate hike in 2026?",
+   "prob": 0.987,
+   "volumen_24h": 427016,
+   "cierre": "2026-12-10T04:59:00Z",
+   "slug": "another-fed-rate-hike-in-2026",
+   "cambio": null
+  },
+  {
+   "id": "616903",
+   "pregunta": "Will 1 Fed rate cut happen in 2026?",
+   "prob": 0.005,
+   "volumen_24h": 108321,
+   "cierre": "2027-01-01T04:59:00Z",
+   "slug": "will-1-fed-rate-cut-happen-in-2026",
+   "cambio": null
+  },
+  {
+   "id": "7680817",
+   "pregunta": "Rio de Janeiro: Federico Aguilar vs Santiago Rodriguez Taverna",
+   "prob": 0.295,
+   "volumen_24h": 87023,
+   "cierre": "2026-12-16T13:00:00Z",
+   "slug": "atp-agui-taverna-2026-12-09",
+   "cambio": null
+  },
+  {
+   "id": "3215010",
+   "pregunta": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
+   "prob": 0.011,
+   "volumen_24h": 65880,
+   "cierre": "2027-01-28T04:59:00Z",
+   "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503",
+   "cambio": null
+  },
+  {
+   "id": "2241741",
+   "pregunta": "Will inflation reach more than 4.5% in 2026?",
+   "prob": 0.024,
+   "volumen_24h": 11049,
+   "cierre": "2027-01-01T04:59:00Z",
+   "slug": "will-inflation-reach-more-than-4pt5-in-2026",
+   "cambio": null
+  },
+  {
+   "id": "1439555",
+   "pregunta": "Fed rate cut by December 2026 meeting?",
+   "prob": 0.004,
+   "volumen_24h": 11022,
+   "cierre": "2027-01-29T04:59:00Z",
+   "slug": "fed-rate-cut-by-december-2026-meeting",
+   "cambio": null
+  },
+  {
+   "id": "4393420",
+   "pregunta": "Will the Bank of Canada make no change to the target for the overnight rate at the December interest rate announcement?",
+   "prob": 0.001,
+   "volumen_24h": 10895,
+   "cierre": "2026-12-09T00:00:00Z",
+   "slug": "will-the-bank-of-canada-make-no-change-to-the-target-for-the-overnight-rate-at-the-december-interest-rate-announcement-20260908230600014",
+   "cambio": null
+  },
+  {
+   "id": "7677226",
+   "pregunta": "S&P 500 (SPX) Opens Up or Down on December 9?",
+   "prob": 0.001,
+   "volumen_24h": 9887,
+   "cierre": "2026-12-09T21:00:00Z",
+   "slug": "spx-opens-up-or-down-on-december-9-2026",
+   "cambio": null
+  },
+  {
+   "id": "1132795",
+   "pregunta": "Will China's annual inflation in 2026 be between 0.6% and 1.0%?",
+   "prob": 0.6,
+   "volumen_24h": 9168,
+   "cierre": "2027-01-10T00:00:00Z",
+   "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt6-and-1pt0",
+   "cambio": null
+  },
+  {
+   "id": "5727013",
+   "pregunta": "No change in Bank of England’s interest rates after December 2026 meeting?",
+   "prob": 0.125,
+   "volumen_24h": 4273,
+   "cierre": "2026-12-17T23:59:00Z",
+   "slug": "no-change-in-bank-of-england-interest-rates-after-december-2026-meeting",
+   "cambio": null
+  },
+  {
+   "id": "5154349",
+   "pregunta": "Will the Fed Pause-Pause-Hike in the next three decisions (Oct-Dec-Jan)?",
+   "prob": 0.007,
+   "volumen_24h": 4231,
+   "cierre": "2027-01-27T23:59:00Z",
+   "slug": "will-the-fed-pausepausehike-in-the-next-three-decisions-octdecjan",
+   "cambio": null
+  },
+  {
+   "id": "7677256",
+   "pregunta": "S&P 500 (SPY) closes above $700 on December 9?",
+   "prob": 0.978,
+   "volumen_24h": 4044,
+   "cierre": "2026-12-09T21:00:00Z",
+   "slug": "spy-closes-above-700-on-december-9-2026",
+   "cambio": null
+  }
+ ],
+ "saltos": [],
+ "actualizado": "2026-12-09T15:21:34.088927+00:00",
+ "nota": "Solo contexto, en sombra. Un salto de 15 puntos o más en un día se marca como novedad."
+}

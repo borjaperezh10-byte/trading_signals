@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09T06:43:05.571307+00:00",
+ "actualizado": "2026-12-09T15:21:35.772418+00:00",
  "series": {
   "BAA10Y": {
    "nombre": "Diferencial de crédito Baa - bono 10 años (pp)",
@@ -21,9 +21,9 @@
   },
   "VIXCLS": {
    "nombre": "VIX (volatilidad esperada del S&P 500)",
-   "valor": 23.26,
-   "fecha": "2026-12-07",
-   "hace_3m": 17.84
+   "valor": 21.83,
+   "fecha": "2026-12-08",
+   "hace_3m": 15.84
   }
  },
  "estres_credito": false,
