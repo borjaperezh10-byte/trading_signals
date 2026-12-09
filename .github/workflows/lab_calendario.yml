@@ -4,9 +4,6 @@ name: Laboratorio calendario
 # Esperar / Evitar) y la fiabilidad 1-10 habrian acertado en 2016-2026.
 on:
   workflow_dispatch:
-  push:
-    branches: [calendario-objetivo]   # TEMPORAL: prueba en la rama; se quita antes de fusionar
-    paths: [engine/lab_calendario.py]
 
 permissions:
   contents: write

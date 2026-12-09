@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import cal from "../public/data/calendario.json";
+import labCal from "../public/data/lab_calendario.json";
 
 /* Pestaña Calendario. Lee calendario.json (engine/calendario.py, cada mañana):
    resultados empresariales, salidas a bolsa y citas macro. Solo informativo. */
@@ -34,6 +35,12 @@ const C = cal as unknown as {
   ipos_esperadas?: { revisado: string; empresas: Esperada[] };
   acierto_vivo?: { desde: string | null; fotos: number;
     horizontes: Record<string, { por_etiqueta: Record<string, Medida>; por_fiabilidad: Record<string, Medida> }> };
+};
+
+type Bloque = { por_etiqueta: Record<string, Medida>; por_fiabilidad: Record<string, Medida> };
+const LC = labCal as unknown as {
+  n_eventos: number; tramos: Record<string, Record<string, Bloque>>;
+  calibracion_fiabilidad: Record<string, { spearman_fiab_vs_resultado: number }>;
 };
 
 const hoy = new Date().toISOString().slice(0, 10);
@@ -272,6 +279,57 @@ export default function VistaCalendario() {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="seccion">
+        <div className="seccion-cabecera">
+          <span className="epigrafe">Prueba histórica 2016-2026</span>
+          <h2 className="seccion-titulo">¿Habrían acertado estos veredictos?</h2>
+          <p className="nota">
+            Se ha reconstruido, sin mirar el futuro, la etiqueta que habría salido tras {LC.n_eventos.toLocaleString("es-ES")}{" "}
+            presentaciones de resultados del S&amp;P 500, comprando al cierre del día que marca «a partir del…».
+            Cada celda: % de veces que batió al SPY y diferencia media frente al SPY a 20 y 60 sesiones (unas 4 y 12 semanas).
+          </p>
+        </div>
+        {(() => {
+          const rho = Math.max(...Object.values(LC.calibracion_fiabilidad).map((c) => Math.abs(c.spearman_fiab_vs_resultado)));
+          const tramos = Object.keys(LC.tramos);
+          const grupos = (k: "por_etiqueta" | "por_fiabilidad") => Array.from(new Set(tramos.flatMap((t) =>
+            Object.keys(LC.tramos[t]["20"]?.[k] ?? {})))).filter((g) => tramos.every((t) => (LC.tramos[t]["20"]?.[k]?.[g]?.n ?? 0) >= 30));
+          const celda = (m?: Medida) => m ? (
+            <td>{m.bate_spy_pct}%<div className={m.media_vs_spy_pct >= 0 ? "positivo" : "negativo"} style={{ fontSize: 12 }}>
+              {m.media_vs_spy_pct >= 0 ? "+" : ""}{m.media_vs_spy_pct}%</div></td>) : <td className="nota">—</td>;
+          return (
+            <>
+              <div className="aviso" style={{ marginBottom: 14 }}>
+                <strong>Conclusión honesta:</strong> ninguna etiqueta bate al SPY de forma clara: todas rondan el 50 %,
+                como lanzar una moneda. {rho < 0.05 ? "La fiabilidad de 1 a 10 tampoco separa bien: un 8 apenas acierta más que un 4. " : ""}
+                Úsalas como orden de preferencia (en 2023-2026, a 60 sesiones, «Comprar» quedó por delante de «Evitar»), no como
+                garantía. Se recalibrarán con el registro en vivo.
+              </div>
+              <div className="desplazable">
+                <table className="tabla">
+                  <thead>
+                    <tr><th>Grupo</th>{tramos.map((t) => <th key={t} colSpan={2}>{t}</th>)}</tr>
+                    <tr><th></th>{tramos.map((t) => <Fragment key={t}><th>20 ses.</th><th>60 ses.</th></Fragment>)}</tr>
+                  </thead>
+                  <tbody>
+                    {grupos("por_etiqueta").map((g) => (
+                      <tr key={g}><td><strong>{g}</strong></td>
+                        {tramos.map((t) => <Fragment key={t}>{celda(LC.tramos[t]["20"]?.por_etiqueta[g])}{celda(LC.tramos[t]["60"]?.por_etiqueta[g])}</Fragment>)}</tr>
+                    ))}
+                    {grupos("por_fiabilidad").map((g) => (
+                      <tr key={g}><td>Fiabilidad {g}</td>
+                        {tramos.map((t) => <Fragment key={t}>{celda(LC.tramos[t]["20"]?.por_fiabilidad[g])}{celda(LC.tramos[t]["60"]?.por_fiabilidad[g])}</Fragment>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="nota" style={{ marginTop: 8 }}>Los objetivos de analistas no tienen histórico fiable y aquí cuentan como neutros.
+                Solo empresas con datos de resultados en Yahoo; las que dejaron de cotizar pueden faltar.</p>
+            </>
+          );
+        })()}
       </section>
 
       <section className="seccion">
