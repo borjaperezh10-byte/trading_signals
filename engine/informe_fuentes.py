@@ -28,6 +28,9 @@ import pandas as pd
 DIR = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(DIR, "..", "public", "data")
 SALIDA = os.path.join(DATOS, "informe_fuentes.json")
+# Auditoria externa (2026-12-09): la calidad tuvo IC negativo en 2023-26
+# (-0,023 a 1 mes, -0,034 a 3 meses). Se vigila aparte.
+SEGUIMIENTO_ESPECIAL = {"calidad": "IC negativo en 2023-26 en el backtest (−0,023 a 1 mes). Si sigue negativo en vivo 6 meses, se propone pasarla a sombra en junio de 2027."}
 ACTIVAS = {"tendencia", "calidad", "resultados", "valoracion"}
 NOMBRES = {"tendencia": "Tendencia", "calidad": "Calidad", "resultados": "Resultados y analistas",
            "valoracion": "Valoración", "directivos": "Compras de directivos (insiders)",
@@ -134,6 +137,11 @@ def resumen(nombre, df, hoy):
         v = "Candidata para junio de 2027: 6 meses con IC positivo (entraría con un 5 %)."
     else:
         v = f"Sigue en prueba: {meses} de 6 meses necesarios" if meses < 6 else "Sigue en prueba: IC aún poco claro."
+    if nombre in SEGUIMIENTO_ESPECIAL:
+        r["seguimiento_especial"] = SEGUIMIENTO_ESPECIAL[nombre]
+        if meses >= 6 and (r["ic20_acumulado"] or 0) < 0:
+            v = ("Seguimiento especial: IC negativo en vivo durante 6 meses o más. Propuesta: pasarla a sombra "
+                 "(peso 0) en el rebalanceo de junio de 2027 y repartir su 25 % entre las otras tres.")
     r["veredicto"] = v
     return r
 
