@@ -8,6 +8,7 @@ import {
   filasCompletas, type Fila,
 } from "./senales";
 import { superaCriterio, TEXTO_CRITERIO_OK, TEXTO_CRITERIO_NO } from "./multifuente";
+import MovimientosModelo from "./movimientos";
 import { IconoInfo, IconoTendencia, IconoRayo, IconoCalendario } from "./iconos";
 
 /* Pestaña "Hoy": todo lo que importa del modelo en una pantalla.
@@ -243,6 +244,8 @@ export default function VistaHoy({ regimen, onIr }: { regimen: Regimen; onIr: (v
               (<T id="retencion">regla de retención</T>).
             </p>
           </section>
+
+          <MovimientosModelo />
 
           <p className="nota">{superaCriterio() ? TEXTO_CRITERIO_OK : TEXTO_CRITERIO_NO}</p>
         </div>

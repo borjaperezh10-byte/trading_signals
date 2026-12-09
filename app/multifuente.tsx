@@ -6,6 +6,7 @@ import reg from "../public/data/registro_senales.json";
 import poly from "../public/data/polymarket.json";
 import rob from "../public/data/lab_robustez.json";
 import fug from "../public/data/lab_auditoria_fugas.json";
+import pead from "../public/data/lab_pead_rvol.json";
 import { datosMF as d, NOMBRES } from "./senales";
 
 /* Vista del modelo multifuente en sombra. Lee dos archivos:
@@ -148,6 +149,8 @@ export default function VistaValidacion() {
       )}
 
       <AuditoriaFugas />
+      <LabPead />
+      <VistaFiscal />
       <RegistroSenales />
 
       <section className="seccion">
@@ -209,6 +212,101 @@ function LotesSellados() {
         </table>
       </div>
     </div>
+  );
+}
+
+type Fiscal = { desde: string; anos: number; modelo_neto_eur: number; fondo_neto_eur: number;
+  modelo_cagr_neto: number; fondo_cagr_neto: number; ventaja_anual_pp: number; ventaja_eur: number };
+const FIS = (l as unknown as { fiscal_espana?: Record<string, Fiscal | unknown> }).fiscal_espana;
+
+function VistaFiscal() {
+  if (!FIS) return null;
+  const tramos: [string, string][] = [["2a", "Últimos 2 años"], ["2023-26", "Validación 2023-2026"], ["5a", "Últimos 5 años"], ["10a", "Últimos 10 años"]];
+  const eu = (n: number) => n.toLocaleString("es-ES", { maximumFractionDigits: 0 });
+  return (
+    <section className="seccion">
+      <div className="seccion-cabecera">
+        <span className="epigrafe">En euros y tras impuestos</span>
+        <h2 className="seccion-titulo">¿Compensa frente a un fondo indexado?</h2>
+        <p className="nota">Con 5.000 € de partida, cambio euro/dólar real, comisiones de
+          {" "}<T id="ibkr">Interactive Brokers</T> e IRPF del ahorro pagado cada año por las
+          ventas del modelo. El fondo indexado al <T id="sp500">S&amp;P 500</T> no paga impuestos
+          hasta que vendes (se le aplican al final). La métrica clave es la ventaja anual.</p>
+      </div>
+      <div className="desplazable">
+        <table className="tabla">
+          <thead><tr><th>Periodo</th><th>Modelo, neto</th><th>Fondo indexado, neto</th>
+            <th><T id="cagr">Anual</T> modelo</th><th>Anual fondo</th><th>Ventaja anual</th></tr></thead>
+          <tbody>
+            {tramos.map(([k, et]) => {
+              const x = FIS[k] as Fiscal | undefined;
+              if (!x || x.modelo_neto_eur == null) return null;
+              return (
+                <tr key={k}>
+                  <td>{et}<div className="nota" style={{ fontSize: 12 }}>desde {x.desde}</div></td>
+                  <td>{eu(x.modelo_neto_eur)} €</td>
+                  <td>{eu(x.fondo_neto_eur)} €</td>
+                  <td>{x.modelo_cagr_neto.toLocaleString("es-ES")} %</td>
+                  <td>{x.fondo_cagr_neto.toLocaleString("es-ES")} %</td>
+                  <td className={x.ventaja_anual_pp >= 0 ? "positivo" : "negativo"}>
+                    {x.ventaja_anual_pp >= 0 ? "+" : ""}{x.ventaja_anual_pp.toLocaleString("es-ES")} puntos
+                    <span className="nota"> ({x.ventaja_eur >= 0 ? "+" : ""}{eu(x.ventaja_eur)} €)</span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+type MetP = { cagr?: number; dd?: number; ic_1m?: number };
+const PD = pead as unknown as { diseno?: Record<string, MetP>; validacion?: Record<string, MetP>;
+  ganadora?: string; adoptar?: boolean; veredicto?: string };
+const NOMBRES_PEAD: Record<string, string> = {
+  v43_actual: "v4.3 tal cual", sin_rvol: "Deriva tras resultados, sin volumen",
+  estricta_rvol3: "Solo con volumen 3 veces el normal", puerta_decaimiento: "Con volumen y desgaste en el tiempo",
+};
+
+function LabPead() {
+  if (!PD.diseno) return null;
+  return (
+    <section className="seccion">
+      <div className="seccion-cabecera">
+        <span className="epigrafe">Prueba de una fuente nueva</span>
+        <h2 className="seccion-titulo"><T id="pead">Deriva tras resultados</T> con <T id="rvol">volumen</T></h2>
+        <p className="nota">¿Mejora el modelo si premia a las empresas que sorprenden en resultados con
+          mucho volumen? Se elige la mejor variante con 2016-2022 y se examina en 2023-2026.</p>
+      </div>
+      {PD.veredicto && (
+        <div className={`aviso ${PD.adoptar ? "" : "aviso--rojo"}`} style={{ marginBottom: 14 }}>
+          <strong>{PD.adoptar ? "Se adopta." : "No se adopta."}</strong>{" "}
+          {PD.adoptar
+            ? `La variante «${NOMBRES_PEAD[PD.ganadora ?? ""] ?? PD.ganadora}» mejora el modelo también en validación.`
+            : `La mejor variante en diseño («${NOMBRES_PEAD[PD.ganadora ?? ""] ?? PD.ganadora}») empeora en los años de validación, así que se mantiene la v4.3.`}
+        </div>
+      )}
+      <div className="desplazable">
+        <table className="tabla">
+          <thead><tr><th>Variante</th><th><T id="diseno">Diseño 2016-22</T></th><th><T id="ic">IC</T> a 1 mes</th><th><T id="validacion">Validación 2023-26</T></th></tr></thead>
+          <tbody>
+            {Object.entries(PD.diseno).map(([k, v]) => {
+              const val = PD.validacion?.[k];
+              return (
+                <tr key={k}>
+                  <td>{NOMBRES_PEAD[k] ?? k}{PD.ganadora === k && <span className="etiqueta" style={{ marginLeft: 6 }}>elegida</span>}</td>
+                  <td>{v.cagr}%<span className="nota"> / {v.dd}%</span></td>
+                  <td>{v.ic_1m ?? "—"}</td>
+                  <td>{val ? <>{val.cagr}%<span className="nota"> / {val.dd}%</span></> : <span className="nota">—</span>}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 

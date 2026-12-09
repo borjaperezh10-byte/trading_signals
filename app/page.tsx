@@ -3,14 +3,14 @@
 import { Termino as T } from "./glosario";
 import { useEffect, useState } from "react";
 import datos from "../public/data/results.json";
-import { retornoMultifuente, RadarPolymarket } from "./multifuente";
+import { retornoMultifuente } from "./multifuente";
+import RadarMacro from "./polymarket";
 import VistaCalendario from "./calendario";
 import VistaCartera from "./cartera";
 import VistaHoy from "./hoy";
 import VistaRanking from "./ranking";
 import VistaLaboratorio from "./laboratorio";
 import BannerSalud from "./salud";
-import poly from "../public/data/polymarket.json";
 import {
   IconoInicio, IconoCartera, IconoSenales, IconoCalendario, IconoHistorial,
 } from "./iconos";
@@ -59,7 +59,6 @@ function useBolsaAbierta(): boolean | null {
 
 type VistaId = "hoy" | "ranking" | "cartera" | "calendario" | "laboratorio";
 
-const hayPolymarket = ((poly as unknown as { hoy?: unknown[] }).hoy ?? []).length > 0;
 
 function Pagina() {
   const [vista, setVista] = useState<VistaId>("hoy");
@@ -153,15 +152,7 @@ function Pagina() {
           {vista === "calendario" && (
             <>
               <VistaCalendario />
-              {hayPolymarket ? <RadarPolymarket /> : (
-                <section className="seccion">
-                  <span className="caja-titulo">Radar Polymarket</span>
-                  <p className="nota" style={{ marginTop: 8 }}>
-                    Aquí aparecerán las probabilidades de los mercados de predicción sobre la Fed,
-                    tipos, aranceles o recesión, y sus saltos diarios, tras la próxima ejecución.
-                  </p>
-                </section>
-              )}
+              <RadarMacro />
             </>
           )}
           {vista === "laboratorio" && <VistaLaboratorio />}
