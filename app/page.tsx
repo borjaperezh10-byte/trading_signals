@@ -10,9 +10,10 @@ import VistaCartera from "./cartera";
 import VistaHoy from "./hoy";
 import VistaRanking from "./ranking";
 import VistaLaboratorio from "./laboratorio";
+import VistaPlan from "./plan";
 import BannerSalud from "./salud";
 import {
-  IconoInicio, IconoCartera, IconoSenales, IconoCalendario, IconoHistorial,
+  IconoInicio, IconoCartera, IconoSenales, IconoCalendario, IconoHistorial, IconoRayo,
 } from "./iconos";
 import type { Resultados } from "../lib/tipos";
 
@@ -57,7 +58,7 @@ function useBolsaAbierta(): boolean | null {
 /*  el bloque de contenido. Nada más cambia.                           */
 /* ------------------------------------------------------------------ */
 
-type VistaId = "hoy" | "ranking" | "cartera" | "calendario" | "laboratorio";
+type VistaId = "hoy" | "ranking" | "cartera" | "calendario" | "plan" | "laboratorio";
 
 
 function Pagina() {
@@ -71,6 +72,7 @@ function Pagina() {
     { id: "ranking", etiqueta: "Ranking S&P 500", icono: <IconoSenales /> },
     { id: "cartera", etiqueta: "Mi cartera", icono: <IconoCartera /> },
     { id: "calendario", etiqueta: "Calendario y macro", icono: <IconoCalendario /> },
+    { id: "plan", etiqueta: "Plan junio 2027", icono: <IconoRayo /> },
     { id: "laboratorio", etiqueta: "Laboratorio", icono: <IconoHistorial /> },
   ];
 
@@ -155,6 +157,7 @@ function Pagina() {
               <RadarMacro />
             </>
           )}
+          {vista === "plan" && <VistaPlan />}
           {vista === "laboratorio" && <VistaLaboratorio />}
 
         </div>
