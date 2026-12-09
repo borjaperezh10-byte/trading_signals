@@ -23,6 +23,7 @@ const RB = rob as unknown as {
   config?: { etiqueta?: string };
   azar?: Record<string, { modelo_cagr: number; modelo_dd: number; azar_mediana: number;
     azar_p10: number; azar_p90: number; percentil_modelo: number }>;
+  dsr?: { ensayos_declarados?: number } & Record<string, { "dsr_%"?: number; aprueba_95?: boolean } | number | undefined>;
 };
 
 export function superaCriterio(): boolean {
@@ -48,7 +49,7 @@ export default function VistaValidacion() {
   const spy24 = l.referencias?.["24m"]?.SPY;
   const ic = l.ic?.largo ?? {};
   const azar = RB.azar ?? {};
-  const TRAMOS: [string, string][] = [["disenyo", "Diseño 2016-2022"], ["validacion", "Validación 2023-2026"], ["24m", "Últimos 24 meses"]];
+  const TRAMOS: [string, string][] = [["disenyo", "Diseño 2016-2022"], ["validacion", "Validación 2023-2026"], ["24m", "Últimos 24 meses"], ["largo", "Todo 2016-2026"]];
 
   return (
     <>
@@ -133,6 +134,16 @@ export default function VistaValidacion() {
               </tbody>
             </table>
           </div>
+          {RB.dsr && (
+            <p className="nota" style={{ marginTop: 12 }}>
+              <strong>Sharpe deflactado</strong> (corrige la suerte de haber probado unas
+              {" "}{RB.dsr.ensayos_declarados ?? "—"} configuraciones):{" "}
+              {[["validacion", "validación"], ["largo", "2016-2026"]].map(([k, et]) => {
+                const x = RB.dsr?.[k] as { "dsr_%"?: number; aprueba_95?: boolean } | undefined;
+                return x?.["dsr_%"] != null ? `${et} ${x["dsr_%"]} %${x.aprueba_95 ? " (aprueba)" : " (no llega al 95 %)"}` : null;
+              }).filter(Boolean).join(" · ")}. Por encima del 95 % se considera que la ventaja no es casualidad.
+            </p>
+          )}
         </section>
       )}
 
