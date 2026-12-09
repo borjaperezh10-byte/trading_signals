@@ -18,7 +18,7 @@ const V = ver as unknown as {
   nota: string; referencia: Record<string, M> & { nombre: string }; versiones: Version[];
 };
 const W = vv as unknown as {
-  fin: string | null; spy: Record<string, M>; versiones: Record<string, Record<string, M>>;
+  fin: string | null; datos_hasta?: string | null; "cobertura_%"?: number | null; generado?: string | null; spy: Record<string, M>; versiones: Record<string, Record<string, M>>;
 };
 const VENTANAS = ["1a", "2a", "5a", "10a"];
 const ETIQ: Record<string, string> = {
@@ -57,9 +57,22 @@ export function VistaVersiones() {
         <span className="epigrafe">Historial</span>
         <h2 className="seccion-titulo">Versiones del modelo</h2>
         <p className="nota">Cada versión recalculada con los datos actuales (incluidas las empresas
-          deslistadas) en los últimos 1, 2, 5 y 10 años{hayW ? ` hasta ${W.fin}` : ""}, frente al SPY:
+          deslistadas) en los últimos 1, 2, 5 y 10 años, frente al SPY:
           <T id="cagr">rentabilidad anual</T> / <T id="caida">caída máxima</T>, y debajo la diferencia con el <T id="spy">SPY</T>. Pulsa una versión
           para ver qué cambia y su veredicto.</p>
+        {hayW && (
+          <p style={{ marginTop: 8 }}>
+            <span className="pastilla pastilla--azul pastilla--sin-punto">
+              Datos hasta: {W.datos_hasta ?? W.fin}
+            </span>
+            {W["cobertura_%"] != null && (
+              <span className="nota" style={{ marginLeft: 10 }}>
+                Cobertura de precios: {W["cobertura_%"]!.toLocaleString("es-ES")} % de los valores.
+              </span>
+            )}
+            <span className="nota" style={{ marginLeft: 10 }}>Se recalcula el día 1 de cada mes.</span>
+          </p>
+        )}
         <p className="nota">Los últimos 1 y 2 años son datos que ninguna versión usó para elegir su
           configuración. Los de 5 y 10 años incluyen el periodo de diseño (2016-2022), así que ahí
           los modelos parten con ventaja (<T id="sobreajuste">riesgo de sobreajuste</T>). Criterio para darlo por bueno: ganar más que el SPY con
