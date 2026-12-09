@@ -72,7 +72,7 @@
   },
   "largo": {
    "freno_0": {
-    "total": 405.5,
+    "total": 405.4,
     "cagr": 16.0,
     "dd": -33.5,
     "sharpe": 0.88
@@ -87,7 +87,7 @@
     "total": 238.4,
     "cagr": 11.8,
     "dd": -26.0,
-    "sharpe": 0.81
+    "sharpe": 0.8
    }
   }
  },
@@ -108,7 +108,7 @@
     "rotacion": 91.0
    },
    "largo": {
-    "total": 408.8,
+    "total": 408.7,
     "cagr": 16.1,
     "dd": -33.4,
     "sharpe": 0.88,
@@ -131,7 +131,7 @@
     "rotacion": 91.0
    },
    "largo": {
-    "total": 286.2,
+    "total": 286.1,
     "cagr": 13.2,
     "dd": -35.0,
     "sharpe": 0.75,
@@ -246,7 +246,7 @@
     "rotacion": 91.0
    },
    "largo": {
-    "total": 405.5,
+    "total": 405.4,
     "cagr": 16.0,
     "dd": -33.5,
     "sharpe": 0.88,
@@ -509,7 +509,7 @@
   },
   "largo": {
    "sin_filtro": {
-    "total": 405.5,
+    "total": 405.4,
     "cagr": 16.0,
     "dd": -33.5,
     "sharpe": 0.88
@@ -970,7 +970,7 @@
   },
   "k2": {
    "disenyo": {
-    "total": 80.4,
+    "total": 80.5,
     "cagr": 8.8,
     "dd": -17.9,
     "sharpe": 0.73
@@ -988,7 +988,7 @@
     "sharpe": 0.65
    },
    "largo": {
-    "total": 126.8,
+    "total": 126.9,
     "cagr": 7.8,
     "dd": -17.9,
     "sharpe": 0.68
@@ -996,7 +996,7 @@
   },
   "k3": {
    "disenyo": {
-    "total": 87.5,
+    "total": 87.6,
     "cagr": 9.4,
     "dd": -21.4,
     "sharpe": 0.71
@@ -1014,7 +1014,7 @@
     "sharpe": 0.76
    },
    "largo": {
-    "total": 145.3,
+    "total": 145.4,
     "cagr": 8.6,
     "dd": -21.4,
     "sharpe": 0.68
@@ -1022,7 +1022,7 @@
   },
   "k4": {
    "disenyo": {
-    "total": 116.8,
+    "total": 116.9,
     "cagr": 11.7,
     "dd": -23.3,
     "sharpe": 0.81
@@ -1040,7 +1040,7 @@
     "sharpe": 1.0
    },
    "largo": {
-    "total": 222.3,
+    "total": 222.4,
     "cagr": 11.3,
     "dd": -23.3,
     "sharpe": 0.82
@@ -1048,7 +1048,7 @@
   },
   "k6": {
    "disenyo": {
-    "total": 110.4,
+    "total": 110.5,
     "cagr": 11.2,
     "dd": -27.8,
     "sharpe": 0.73
@@ -1066,7 +1066,7 @@
     "sharpe": 1.15
    },
    "largo": {
-    "total": 280.5,
+    "total": 280.7,
     "cagr": 13.0,
     "dd": -27.8,
     "sharpe": 0.86
@@ -1224,16 +1224,16 @@
   },
   "carcasa_al_azar": {
    "disenyo": {
-    "cagr_mediana": 8.6,
-    "dd_mediana": -38.6
+    "cagr_mediana": 8.8,
+    "dd_mediana": -39.6
    },
    "validacion": {
-    "cagr_mediana": 7.9,
-    "dd_mediana": -19.7
+    "cagr_mediana": 9.4,
+    "dd_mediana": -18.9
    },
    "24m": {
-    "cagr_mediana": 3.0,
-    "dd_mediana": -18.3
+    "cagr_mediana": 4.8,
+    "dd_mediana": -17.1
    }
   },
   "n15_sect25": {
@@ -1343,6 +1343,123 @@
    }
   }
  },
+ "fiscal_espana": {
+  "fuente_cambio": "FRED DEXUSEU",
+  "supuestos": {
+   "tramos": [
+    [
+     6000.0,
+     0.19
+    ],
+    [
+     50000.0,
+     0.21
+    ],
+    [
+     200000.0,
+     0.23
+    ],
+    [
+     300000.0,
+     0.27
+    ],
+    [
+     "resto",
+     0.3
+    ]
+   ],
+   "rpd_modelo": 0.015,
+   "ter_fondo": 0.001,
+   "fuga_dividendos_fondo": 0.0021,
+   "orden_usd": 0.35,
+   "spread": 0.0005
+  },
+  "2a": {
+   "desde": "2024-12-31",
+   "anos": 1.9,
+   "modelo_neto_eur": 6219.0,
+   "fondo_neto_eur": 5839.0,
+   "modelo_bruto_eur": 6524.0,
+   "fondo_bruto_eur": 6036.0,
+   "modelo_cagr_neto": 12.08,
+   "fondo_cagr_neto": 8.45,
+   "ventaja_anual_pp": 3.63,
+   "ventaja_eur": 380.0,
+   "impuestos_modelo_por_ano": {
+    "2024": 3.0,
+    "2025": 3.04,
+    "2026": 298.46
+   }
+  },
+  "2023-26": {
+   "desde": "2022-12-30",
+   "anos": 3.9,
+   "modelo_neto_eur": 8903.0,
+   "fondo_neto_eur": 8863.0,
+   "modelo_bruto_eur": 9383.0,
+   "fondo_bruto_eur": 9770.0,
+   "modelo_cagr_neto": 15.87,
+   "fondo_cagr_neto": 15.73,
+   "ventaja_anual_pp": 0.14,
+   "ventaja_eur": 40.0,
+   "impuestos_modelo_por_ano": {
+    "2022": 3.0,
+    "2023": 40.87,
+    "2024": 356.62,
+    "2025": 91.49,
+    "2026": 472.09
+   }
+  },
+  "5a": {
+   "desde": "2021-11-30",
+   "anos": 5.0,
+   "modelo_neto_eur": 9304.0,
+   "fondo_neto_eur": 8074.0,
+   "modelo_bruto_eur": 9805.0,
+   "fondo_bruto_eur": 8795.0,
+   "modelo_cagr_neto": 13.23,
+   "fondo_cagr_neto": 10.06,
+   "ventaja_anual_pp": 3.17,
+   "ventaja_eur": 1230.0,
+   "impuestos_modelo_por_ano": {
+    "2021": 11.19,
+    "2022": 35.22,
+    "2023": 62.34,
+    "2024": 373.36,
+    "2025": 95.87,
+    "2026": 493.61
+   }
+  },
+  "10a": {
+   "desde": "2016-11-30",
+   "anos": 10.0,
+   "modelo_neto_eur": 15560.0,
+   "fondo_neto_eur": 15684.0,
+   "modelo_bruto_eur": 16402.0,
+   "fondo_bruto_eur": 18373.0,
+   "modelo_cagr_neto": 12.02,
+   "fondo_cagr_neto": 12.11,
+   "ventaja_anual_pp": -0.09,
+   "ventaja_eur": -124.0,
+   "impuestos_modelo_por_ano": {
+    "2016": 17.04,
+    "2017": 28.67,
+    "2018": 72.71,
+    "2019": 185.02,
+    "2020": 156.15,
+    "2021": 274.09,
+    "2022": 164.53,
+    "2023": 105.92,
+    "2024": 628.59,
+    "2025": 164.2,
+    "2026": 829.87
+   }
+  },
+  "control_replica": {
+   "simular_cagr_usd": 20.3,
+   "replica_bruta_cagr_eur": 18.2
+  }
+ },
  "analisis_fuentes": {
   "tendencia": {
    "disenyo": {
@@ -1351,12 +1468,12 @@
     "ic_6m": -0.0259,
     "quintiles_mensual_%": [
      1.33,
-     1.2,
+     1.19,
+     1.15,
      1.14,
-     1.13,
      0.85
     ],
-    "q5_menos_q1_anual_%": -5.7
+    "q5_menos_q1_anual_%": -5.8
    },
    "validacion": {
     "ic_1m": 0.0131,
@@ -1364,9 +1481,9 @@
     "ic_6m": 0.0753,
     "quintiles_mensual_%": [
      0.83,
-     1.21,
-     1.29,
-     1.03,
+     1.2,
+     1.27,
+     1.06,
      1.34
     ],
     "q5_menos_q1_anual_%": 6.1
@@ -1377,9 +1494,9 @@
     "ic_6m": 0.0309,
     "quintiles_mensual_%": [
      0.56,
-     0.93,
-     0.93,
-     0.62,
+     0.94,
+     0.9,
+     0.64,
      1.01
     ],
     "q5_menos_q1_anual_%": 5.4
@@ -1434,7 +1551,7 @@
     "quintiles_mensual_%": [
      1.11,
      1.14,
-     1.2,
+     1.21,
      1.1,
      1.16
     ],
@@ -1446,7 +1563,7 @@
     "ic_6m": 0.0132,
     "quintiles_mensual_%": [
      1.04,
-     1.17,
+     1.18,
      1.13,
      1.19,
      1.18
@@ -1598,7 +1715,7 @@
     "quintiles_mensual_%": [
      1.22,
      1.17,
-     1.16,
+     1.15,
      1.14,
      1.07
     ],
@@ -1611,7 +1728,7 @@
     "quintiles_mensual_%": [
      1.05,
      1.5,
-     1.13,
+     1.12,
      1.23,
      1.28
     ],
@@ -1681,10 +1798,10 @@
      1.46,
      1.17,
      1.03,
-     1.03,
-     0.96
+     1.04,
+     0.95
     ],
-    "q5_menos_q1_anual_%": -6.0
+    "q5_menos_q1_anual_%": -6.1
    },
    "validacion": {
     "ic_1m": -0.0006,
@@ -1697,7 +1814,7 @@
      1.34,
      0.85
     ],
-    "q5_menos_q1_anual_%": -4.4
+    "q5_menos_q1_anual_%": -4.5
    },
    "24m": {
     "ic_1m": -0.0085,
@@ -1760,39 +1877,39 @@
     "ic_3m": -0.0396,
     "ic_6m": 0.0308,
     "quintiles_mensual_%": [
-     8.78,
-     8.8,
-     4.67,
-     8.02,
-     11.29
+     8.18,
+     10.55,
+     3.57,
+     7.77,
+     11.51
     ],
-    "q5_menos_q1_anual_%": 30.1
+    "q5_menos_q1_anual_%": 40.0
    },
    "validacion": {
     "ic_1m": 0.0323,
     "ic_3m": -0.0946,
     "ic_6m": -0.0314,
     "quintiles_mensual_%": [
-     0.59,
-     2.52,
-     1.51,
-     4.4,
-     1.61
+     1.12,
+     1.81,
+     1.87,
+     4.07,
+     1.67
     ],
-    "q5_menos_q1_anual_%": 12.2
+    "q5_menos_q1_anual_%": 6.5
    },
    "24m": {
     "ic_1m": 0.1048,
     "ic_3m": -0.0751,
     "ic_6m": 0.0178,
     "quintiles_mensual_%": [
-     -1.47,
-     1.92,
-     0.73,
-     3.94,
-     1.43
+     -0.89,
+     1.47,
+     0.52,
+     3.99,
+     1.37
     ],
-    "q5_menos_q1_anual_%": 34.9
+    "q5_menos_q1_anual_%": 27.1
    }
   },
   "cortos": {
@@ -1801,26 +1918,26 @@
     "ic_3m": 0.0086,
     "ic_6m": 0.0203,
     "quintiles_mensual_%": [
-     0.78,
-     1.08,
-     0.97,
+     0.77,
+     1.09,
      0.98,
+     0.97,
      1.07
     ],
-    "q5_menos_q1_anual_%": 3.4
+    "q5_menos_q1_anual_%": 3.7
    },
    "validacion": {
     "ic_1m": 0.0226,
     "ic_3m": 0.0319,
     "ic_6m": 0.0509,
     "quintiles_mensual_%": [
-     1.05,
-     0.91,
-     1.04,
-     1.21,
-     1.53
+     1.06,
+     0.92,
+     1.02,
+     1.22,
+     1.52
     ],
-    "q5_menos_q1_anual_%": 5.7
+    "q5_menos_q1_anual_%": 5.5
    },
    "24m": {
     "ic_1m": 0.0305,
@@ -1828,12 +1945,12 @@
     "ic_6m": 0.0551,
     "quintiles_mensual_%": [
      0.66,
-     0.55,
-     0.86,
-     0.81,
-     1.15
+     0.57,
+     0.84,
+     0.83,
+     1.12
     ],
-    "q5_menos_q1_anual_%": 5.9
+    "q5_menos_q1_anual_%": 5.5
    }
   },
   "rentabilidad_bruta": {
@@ -1883,39 +2000,39 @@
     "ic_3m": -0.009,
     "ic_6m": -0.0068,
     "quintiles_mensual_%": [
+     1.21,
+     1.1,
+     1.19,
      1.17,
-     1.13,
-     1.24,
-     1.13,
-     0.96
+     0.97
     ],
-    "q5_menos_q1_anual_%": -2.5
+    "q5_menos_q1_anual_%": -2.9
    },
    "validacion": {
     "ic_1m": 0.0157,
     "ic_3m": 0.024,
     "ic_6m": 0.0331,
     "quintiles_mensual_%": [
-     1.18,
-     1.08,
-     1.13,
-     1.16,
-     1.15
+     1.28,
+     0.91,
+     0.99,
+     1.34,
+     1.19
     ],
-    "q5_menos_q1_anual_%": -0.3
+    "q5_menos_q1_anual_%": -1.0
    },
    "24m": {
     "ic_1m": 0.0063,
     "ic_3m": -0.0001,
     "ic_6m": 0.0139,
     "quintiles_mensual_%": [
-     0.88,
-     0.67,
-     0.95,
-     0.84,
-     0.71
+     0.9,
+     0.61,
+     0.5,
+     1.23,
+     0.82
     ],
-    "q5_menos_q1_anual_%": -2.0
+    "q5_menos_q1_anual_%": -1.1
    }
   },
   "pead_volumen": {
@@ -1924,39 +2041,39 @@
     "ic_3m": -0.0206,
     "ic_6m": -0.0137,
     "quintiles_mensual_%": [
-     1.28,
-     1.18,
-     1.11,
-     1.25,
+     1.21,
+     1.32,
+     1.19,
+     1.09,
      1.01
     ],
-    "q5_menos_q1_anual_%": -3.2
+    "q5_menos_q1_anual_%": -2.3
    },
    "validacion": {
     "ic_1m": 0.0215,
     "ic_3m": 0.0124,
     "ic_6m": 0.0168,
     "quintiles_mensual_%": [
-     1.07,
-     0.96,
-     1.19,
-     1.13,
-     1.2
+     0.91,
+     1.15,
+     0.99,
+     1.43,
+     1.08
     ],
-    "q5_menos_q1_anual_%": 1.6
+    "q5_menos_q1_anual_%": 2.0
    },
    "24m": {
     "ic_1m": 0.0205,
     "ic_3m": 0.0217,
     "ic_6m": 0.0345,
     "quintiles_mensual_%": [
-     0.81,
-     0.49,
-     0.82,
-     0.8,
-     0.74
+     0.55,
+     0.74,
+     0.55,
+     1.18,
+     0.64
     ],
-    "q5_menos_q1_anual_%": -0.9
+    "q5_menos_q1_anual_%": 1.2
    }
   },
   "solo_sorpresa_yahoo": {
@@ -1967,7 +2084,7 @@
     "quintiles_mensual_%": [
      1.1,
      1.1,
-     1.15,
+     1.14,
      1.2,
      1.15
     ],
@@ -1997,7 +2114,7 @@
      1.06,
      1.12
     ],
-    "q5_menos_q1_anual_%": 9.1
+    "q5_menos_q1_anual_%": 9.2
    }
   },
   "solo_recomendaciones_yahoo": {
@@ -2006,37 +2123,37 @@
     "ic_3m": 0.0052,
     "ic_6m": 0.0159,
     "quintiles_mensual_%": [
-     1.11,
-     1.2,
-     1.17,
-     1.03,
-     1.2
+     1.12,
+     1.09,
+     1.22,
+     1.12,
+     1.17
     ],
-    "q5_menos_q1_anual_%": 1.0
+    "q5_menos_q1_anual_%": 0.5
    },
    "validacion": {
     "ic_1m": -0.0088,
     "ic_3m": -0.0036,
     "ic_6m": 0.0068,
     "quintiles_mensual_%": [
-     1.34,
-     1.08,
-     1.09,
-     1.21,
-     1.02
+     1.32,
+     1.01,
+     1.03,
+     1.3,
+     1.1
     ],
-    "q5_menos_q1_anual_%": -3.9
+    "q5_menos_q1_anual_%": -2.6
    },
    "24m": {
     "ic_1m": -0.0097,
     "ic_3m": -0.0091,
     "ic_6m": 0.0002,
     "quintiles_mensual_%": [
-     1.06,
-     0.84,
-     0.72,
-     0.68,
-     0.74
+     1.04,
+     0.58,
+     0.62,
+     1.08,
+     0.72
     ],
     "q5_menos_q1_anual_%": -3.9
    }
@@ -2272,7 +2389,7 @@
    "peor": "DDOG -27.4%"
   }
  ],
- "generado": "2026-12-09T15:31:31.249057+00:00",
+ "generado": "2026-12-09T15:58:29.824839+00:00",
  "disenyo": {
   "adapt|n10|igual|sinsect|sinvol": {
    "total": 136.1,
@@ -2665,7 +2782,7 @@
     "rotacion": 86.0
    },
    "igual|n10|igual|sect30|sinvol": {
-    "total": 473.6,
+    "total": 473.5,
     "cagr": 17.4,
     "dd": -34.3,
     "sharpe": 0.87,
@@ -2673,7 +2790,7 @@
     "rotacion": 87.0
    },
    "igual|n10|inv_vol|sect30|sinvol": {
-    "total": 405.5,
+    "total": 405.4,
     "cagr": 16.0,
     "dd": -33.5,
     "sharpe": 0.88,
