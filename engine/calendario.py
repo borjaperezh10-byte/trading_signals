@@ -651,6 +651,14 @@ def main():
         if v in ("Favorable", "Favorable tras resultados") and x["fiabilidad"] < 6:
             v = "Vigilar"
             x["motivo"] += f" La fiabilidad ({x['fiabilidad']}/10) no llega a 6, así que queda en vigilar."
+        x["aviso"] = None
+        if (v in ("Favorable", "Favorable tras resultados") and x["precio_objetivo"] and x["precio_actual"]
+                and x["precio_objetivo"] < x["precio_actual"]):
+            caida = (1 - x["precio_objetivo"] / x["precio_actual"]) * 100
+            v = "Vigilar"
+            x["aviso"] = f"El precio ya supera el objetivo medio de los analistas ({caida:.0f}% por encima)."
+            x["motivo"] += (" Aunque el modelo lo ve bien, el precio ya está por encima del objetivo medio de"
+                            " los analistas, así que queda en vigilar.")
         x["veredicto"] = ETIQUETAS.get(v, v)
         x["momento"] = momento(x, hoy)
         x["linea_compra"], x["linea_evitar"] = lineas_compra(x, hoy)
