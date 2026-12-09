@@ -12,6 +12,8 @@ type Resultado = {
   ingresos_estimados_m: number | null; ingresos_reales_m: number | null;
   en_cartera: boolean; en_ranking: boolean;
   veredicto?: string; motivo?: string; percentil_modelo?: number | null;
+  precio_actual?: number | null; precio_objetivo?: number | null; objetivo_rango?: [number, number] | null;
+  fiabilidad?: number; fiabilidad_detalle?: { pieza: string; peso: number; valor: number; texto: string }[];
 };
 type Ipo = {
   fecha: string | null; ticker: string | null; nombre: string | null; bolsa: string | null;
@@ -51,9 +53,39 @@ function Etiquetas({ x }: { x: Resultado }) {
 }
 
 const COLOR: Record<string, string> = {
-  "Favorable": "verde", "Favorable tras resultados": "verde", "Vigilar": "azul",
-  "Esperar": "ambar", "Esperar a los resultados": "ambar", "Evitar": "rojo",
+  "Comprar": "verde", "Comprar tras resultados": "verde", "Vigilar": "azul",
+  "Esperar": "ambar", "Esperar a resultados": "ambar", "Evitar": "rojo",
 };
+
+function Fiabilidad({ x }: { x: Resultado }) {
+  if (x.fiabilidad == null) return <span className="nota">—</span>;
+  const color = x.fiabilidad >= 7 ? "verde" : x.fiabilidad >= 5 ? "ambar" : "rojo";
+  return (
+    <details className="veredicto">
+      <summary><span className={`pastilla pastilla--sin-punto pastilla--${color}`}>{x.fiabilidad}/10</span></summary>
+      <div className="nota" style={{ marginTop: 6, minWidth: 260, whiteSpace: "normal" }}>
+        {(x.fiabilidad_detalle ?? []).map((d) => (
+          <div key={d.pieza}>
+            <b>{d.pieza}</b>{d.peso ? ` (${d.peso}%)` : ""}: {d.valor > 0 ? `${d.valor}/10` : `${d.valor}`} · {d.texto}
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+function Objetivo({ x }: { x: Resultado }) {
+  if (!x.precio_objetivo || !x.precio_actual) return <span className="nota">—</span>;
+  const pot = (x.precio_objetivo / x.precio_actual - 1) * 100;
+  return (
+    <>
+      {x.precio_objetivo} $
+      <div className={pot >= 0 ? "positivo" : "negativo"} style={{ fontSize: 12 }}>
+        {pot >= 0 ? "+" : ""}{pot.toFixed(0)}%
+      </div>
+    </>
+  );
+}
 
 function Veredicto({ v, m }: { v?: string; m?: string }) {
   if (!v) return <span className="nota">—</span>;
@@ -135,24 +167,30 @@ export default function VistaCalendario() {
             {todos ? `Ver solo los que sigue el sistema (${totalSeguidos})` : "Ver todo el S&P 500 + Nasdaq 100"}
           </button>
         </div>
-        <p className="nota" style={{ marginBottom: 14 }}>
-          BPA = beneficio por acción. «Estimado» es la media de lo que esperan los analistas:
-          si la empresa lo supera, el precio suele subir, y si se queda corta, suele bajar.
-        </p>
+        <div className="nota" style={{ marginBottom: 14, lineHeight: 1.6 }}>
+          <div><b>BPA estimado</b>: beneficio por acción que esperan los analistas para ese trimestre
+            (2 $ = creen que ganará 2 $ por cada acción). Si el real sale por encima, el precio suele subir.</div>
+          <div><b>Ventas estimadas</b>: ingresos totales que esperan los analistas para el trimestre.</div>
+          <div><b>Objetivo analistas</b>: media de los precios objetivo publicados por los analistas y cuánto
+            queda hasta él. No es una predicción nuestra y suele ir por detrás del precio.</div>
+          <div><b>Fiabilidad</b>: de 1 a 10, lo sólida que es la idea de compra. Púlsala para ver de qué sale.</div>
+        </div>
         <details className="explicacion-detalle" style={{ marginBottom: 14 }}>
-          <summary className="info-toggle">Cómo se decide «¿Entrar?»</summary>
+          <summary className="info-toggle">Cómo se decide «¿Qué hacer?» y la fiabilidad</summary>
           <div className="explicacion">
-            <p className="nota">Pulsa cada veredicto para ver el motivo. Se combinan tres cosas:
-              la nota del modelo multifuente (en qué posición queda el valor dentro del S&amp;P 500 +
-              Nasdaq 100), cuántas veces ha batido lo esperado en sus últimos 4 trimestres y cuánto
-              suele moverse su precio el día de resultados.</p>
+            <p className="nota">Pulsa cada etiqueta para ver el motivo.</p>
             <p className="nota" style={{ marginTop: 8 }}>
-              <b>Favorable</b>: entre los favoritos del modelo. <b>Vigilar</b>: buena nota sin llegar a
-              favorito. <b>Esperar</b>: presenta en menos de 5 días hábiles (apostar al resultado es casi
-              una moneda al aire) o falta información. <b>Evitar</b>: nota baja o malos resultados.
-              <b> Sin ventaja</b>: nada a favor ni en contra.</p>
-            <p className="nota" style={{ marginTop: 8 }}>No es una recomendación de compra: el modelo
-              sigue en sombra y todavía no ha demostrado batir al SPY con dinero ficticio en tiempo real.</p>
+              <b>Comprar</b>: entre los favoritos del modelo y fiabilidad de 6 o más. <b>Vigilar</b>: buena
+              nota, pero sin llegar a favorito o con fiabilidad baja. <b>Esperar a resultados</b>: presenta en
+              menos de 5 días hábiles (apostar al resultado es casi lanzar una moneda). <b>Evitar</b>: nota
+              baja o malos resultados. <b>No destaca</b>: nada a favor ni en contra.</p>
+            <p className="nota" style={{ marginTop: 8 }}>
+              <b>Fiabilidad (1-10)</b> = nota del modelo (40%) + veces que batió lo esperado en 4 trimestres
+              (20%) + recorrido hasta el objetivo de analistas (15%) + acuerdo entre analistas (10%) + lo
+              poco que se mueve el día de resultados (15%). Si presenta en menos de 5 días hábiles se restan
+              2 puntos. Un dato que falta cuenta algo por debajo de la media.</p>
+            <p className="nota" style={{ marginTop: 8 }}>No es una recomendación de inversión: el modelo
+              está en prueba con dinero ficticio hasta junio de 2027 y todavía no ha demostrado batir al SPY.</p>
           </div>
         </details>
         {Object.keys(porDia).length === 0 ? (
@@ -161,19 +199,21 @@ export default function VistaCalendario() {
         ) : (
           <div className="desplazable">
             <table className="tabla">
-              <thead><tr><th>Día</th><th>Empresa</th><th>Cuándo</th><th>Trimestre</th>
-                <th>BPA estimado</th><th>Ventas estimadas</th><th>¿Entrar?</th></tr></thead>
+              <thead><tr><th>Día</th><th>Empresa</th><th>Precio hoy</th><th>Objetivo analistas</th>
+                <th>BPA estimado</th><th>Ventas estimadas</th><th>Fiabilidad</th><th>¿Qué hacer?</th></tr></thead>
               <tbody>
                 {Object.entries(porDia).flatMap(([f, filas]) =>
                   filas.map((x, i) => (
                     <tr key={`${x.ticker}-${f}`}>
-                      <td className="fecha-entrada">{i === 0 ? dia(f) : ""}</td>
+                      <td className="fecha-entrada">{i === 0 ? dia(f) : ""}
+                        {x.hora && <div className="nota" style={{ fontSize: 11 }}>{x.hora}</div>}</td>
                       <td><strong>{x.ticker}</strong><Etiquetas x={x} />
                         {x.nombre && <div className="nota">{x.nombre}</div>}</td>
-                      <td className="nota">{x.hora ?? "—"}</td>
-                      <td className="nota">{x.trimestre ?? "—"}</td>
+                      <td>{x.precio_actual != null ? `${x.precio_actual} $` : "—"}</td>
+                      <td><Objetivo x={x} /></td>
                       <td>{x.bpa_estimado ?? "—"}</td>
                       <td>{millones(x.ingresos_estimados_m)}</td>
+                      <td><Fiabilidad x={x} /></td>
                       <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
                     </tr>
                   )))}
@@ -188,7 +228,7 @@ export default function VistaCalendario() {
             <div className="desplazable" style={{ marginTop: 10 }}>
               <table className="tabla">
                 <thead><tr><th>Día</th><th>Empresa</th><th>BPA real</th><th>Estimado</th>
-                  <th>Sorpresa</th><th>Ventas reales</th><th>¿Entrar?</th></tr></thead>
+                  <th>Sorpresa</th><th>Ventas reales</th><th>Fiabilidad</th><th>¿Qué hacer?</th></tr></thead>
                 <tbody>
                   {[...recientes].reverse().map((x) => {
                     const s = sorpresa(x.bpa_real, x.bpa_estimado);
@@ -202,6 +242,7 @@ export default function VistaCalendario() {
                         <td className={s == null ? "nota" : s >= 0 ? "positivo" : "negativo"}>
                           {s == null ? "—" : `${s >= 0 ? "+" : ""}${s.toFixed(1)}%`}</td>
                         <td>{millones(x.ingresos_reales_m)}</td>
+                        <td><Fiabilidad x={x} /></td>
                         <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
                       </tr>
                     );
@@ -235,7 +276,7 @@ export default function VistaCalendario() {
           <div className="desplazable" style={{ marginTop: 10, marginBottom: 24 }}>
             <table className="tabla">
               <thead><tr><th>Fecha prevista</th><th>Empresa</th><th>Bolsa</th>
-                <th>Precio previsto</th><th>Importe</th><th>Certeza</th><th>¿Entrar?</th></tr></thead>
+                <th>Precio previsto</th><th>Importe</th><th>Certeza</th><th>¿Qué hacer?</th></tr></thead>
               <tbody>
                 {ipoProximas.map((x, i) => (
                   <tr key={`${x.nombre}-${i}`}>
@@ -292,7 +333,7 @@ export default function VistaCalendario() {
             </p>
             <div className="desplazable" style={{ marginTop: 10, marginBottom: 24 }}>
               <table className="tabla">
-                <thead><tr><th>Registro</th><th>Empresa</th><th>Importe</th><th>¿Entrar?</th></tr></thead>
+                <thead><tr><th>Registro</th><th>Empresa</th><th>Importe</th><th>¿Qué hacer?</th></tr></thead>
                 <tbody>
                   {(verRegistradas ? registradas : registradas.slice(0, 8)).map((x, i) => (
                     <tr key={`${x.nombre}-${i}`}>
@@ -322,7 +363,7 @@ export default function VistaCalendario() {
           <div className="desplazable" style={{ marginTop: 10 }}>
             <table className="tabla">
               <thead><tr><th>Debut</th><th>Empresa</th><th>Bolsa</th><th>Precio salida</th>
-                <th>Importe</th><th>Hoy</th><th>Desde la salida</th><th>¿Entrar?</th></tr></thead>
+                <th>Importe</th><th>Hoy</th><th>Desde la salida</th><th>¿Qué hacer?</th></tr></thead>
               <tbody>
                 {ipoRecientes.map((x, i) => (
                   <tr key={`${x.ticker}-${i}`}>

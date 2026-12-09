@@ -325,6 +325,81 @@ def reaccion_tipica(tickers):
     return out
 
 
+def objetivos_analistas(tickers):
+    """Precio actual y precio objetivo de los analistas (Yahoo, gratis):
+    media, minimo y maximo de los objetivos publicados."""
+    out = {}
+    try:
+        import yfinance as yf
+    except Exception:
+        return out
+    for t in sorted(tickers):
+        try:
+            d = yf.Ticker(t).analyst_price_targets or {}
+            actual, media = num(d.get("current")), num(d.get("mean"))
+            if actual or media:
+                out[t] = {"actual": actual, "media": media, "minimo": num(d.get("low")),
+                          "maximo": num(d.get("high"))}
+        except Exception:
+            continue
+    return out
+
+
+def recorte(v, lo, hi):
+    return max(0.0, min(1.0, (v - lo) / (hi - lo)))
+
+
+def fiabilidad(x, m, h, r, o, dias):
+    """Nota de 1 a 10 de lo solida que es la idea de compra. Media ponderada
+    de cinco piezas (0 a 1); si falta un dato cuenta algo por debajo de neutro (0,4; 0,3 sin nota del modelo)."""
+    piezas = []
+    p = m["p"] / 100 if m else 0.3
+    piezas.append(("Nota del modelo", 0.40, p,
+                   f"mejor que el {m['p']}% del universo" if m else "sin nota del modelo"))
+    if h:
+        piezas.append(("Bate lo esperado", 0.20, h["superadas"] / h["de"],
+                       f"{h['superadas']} de {h['de']} trimestres"))
+    else:
+        piezas.append(("Bate lo esperado", 0.20, 0.4, "sin datos"))
+    if o and o.get("actual") and o.get("media"):
+        pot = o["media"] / o["actual"] - 1
+        piezas.append(("Recorrido hasta el objetivo", 0.15, recorte(pot, -0.10, 0.30),
+                       f"{pot * 100:+.0f}% hasta el objetivo medio"))
+        if o.get("maximo") and o.get("minimo"):
+            disp = (o["maximo"] - o["minimo"]) / o["media"]
+            piezas.append(("Analistas de acuerdo", 0.10, 1 - recorte(disp, 0.2, 1.0),
+                           f"objetivos entre {o['minimo']} y {o['maximo']} $"))
+        else:
+            piezas.append(("Analistas de acuerdo", 0.10, 0.4, "sin datos"))
+    else:
+        piezas.append(("Recorrido hasta el objetivo", 0.15, 0.4, "sin datos"))
+        piezas.append(("Analistas de acuerdo", 0.10, 0.4, "sin datos"))
+    if r:
+        piezas.append(("Sustos en resultados", 0.15, 1 - recorte(r["mov_medio"], 2, 12),
+                       f"suele moverse ±{r['mov_medio']}% ese día"))
+    else:
+        piezas.append(("Sustos en resultados", 0.15, 0.4, "sin datos"))
+    total = sum(w * v for _, w, v, _ in piezas)
+    nota = 1 + 9 * total
+    penal = dias is not None and 0 <= dias <= VENTANA_HABIL
+    if penal:
+        nota -= 2
+    nota = int(max(1, min(10, round(nota))))
+    detalle = [{"pieza": n, "peso": int(w * 100), "valor": round(v * 10, 1), "texto": t}
+               for n, w, v, t in piezas]
+    if penal:
+        detalle.append({"pieza": "Resultados inminentes", "peso": 0, "valor": -2,
+                        "texto": f"presenta en {dias} días hábiles: se restan 2 puntos"})
+    return nota, detalle
+
+
+ETIQUETAS = {  # lenguaje de accion para la web
+    "Favorable": "Comprar", "Favorable tras resultados": "Comprar tras resultados",
+    "Esperar a los resultados": "Esperar a resultados", "Sin ventaja": "No destaca",
+    "Sin opinión": "Sin datos",
+}
+
+
 def frase_historial(h, r):
     trozos = []
     if h:
@@ -439,16 +514,26 @@ def main():
     modelo = vista_modelo()
     tickers = {x["ticker"] for x in res}
     hist = historial_bpa(tickers)
-    cerca = {x["ticker"] for x in res
-             if x["en_cartera"] or x["en_ranking"] or modelo.get(x["ticker"], {}).get("p", 0) >= 70
-             or x["fecha"] <= (hoy + timedelta(days=14)).isoformat()}
-    reac = reaccion_tipica(sorted(cerca)[:200])
+    reac = reaccion_tipica(sorted(tickers)[:450])
     print(f"Modelo {len(modelo)} valores · historial BPA {len(hist)} · reaccion {len(reac)}")
+    obj = objetivos_analistas(tickers)
+    print(f"Objetivos de analistas {len(obj)}")
     for x in res:
-        x["percentil_modelo"] = modelo.get(x["ticker"], {}).get("p")
-        x["historial"] = hist.get(x["ticker"])
-        x["reaccion"] = reac.get(x["ticker"])
-        x["veredicto"], x["motivo"] = veredicto(x, modelo, hist, reac, hoy)
+        t = x["ticker"]
+        x["percentil_modelo"] = modelo.get(t, {}).get("p")
+        x["historial"] = hist.get(t)
+        x["reaccion"] = reac.get(t)
+        o = obj.get(t) or {}
+        x["precio_actual"], x["precio_objetivo"] = o.get("actual"), o.get("media")
+        x["objetivo_rango"] = [o.get("minimo"), o.get("maximo")] if o.get("minimo") else None
+        v, x["motivo"] = veredicto(x, modelo, hist, reac, hoy)
+        dias = (int(np.busday_count(np.datetime64(hoy.isoformat()), np.datetime64(x["fecha"])))
+                if x["fecha"] >= hoy.isoformat() else None)
+        x["fiabilidad"], x["fiabilidad_detalle"] = fiabilidad(x, modelo.get(t), hist.get(t), reac.get(t), o, dias)
+        if v in ("Favorable", "Favorable tras resultados") and x["fiabilidad"] < 6:
+            v = "Vigilar"
+            x["motivo"] += f" La fiabilidad ({x['fiabilidad']}/10) no llega a 6, así que queda en vigilar."
+        x["veredicto"] = ETIQUETAS.get(v, v)
     for x in ip:
         x["veredicto"], x["motivo"] = veredicto_ipo(x, hoy)
     mc = macro()
