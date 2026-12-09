@@ -169,13 +169,16 @@ def main():
 
     # --- cortafuegos: nada se escribe ni se opera si los precios no cuadran ---
     import watchdog
-    previo_wd = json.load(open(RUTA)) if os.path.exists(RUTA) else {}
+    try:
+        previo_wd = json.load(open(RUTA)) if os.path.exists(RUTA) else {}
+    except ValueError:
+        previo_wd = {}
     entradas = {}
     for o in previo_wd.get("operaciones", []):
         if o.get("accion") == "compra" and o["ticker"] in previo_wd.get("posiciones", {}):
             entradas[o["ticker"]] = float(o["precio"])
     candidatos = sorted(set(top) | set(combinada.sort_values(ascending=False).index[:20]) | set(actuales))
-    salud = watchdog.validar(cierres, candidatos, entradas)
+    salud = watchdog.validar(cierres, candidatos, entradas, RUTA)
     if not salud["ok"]:
         print("Cortafuegos BLOQUEADO: no se actualiza la cartera, ni el registro, ni Alpaca.")
         sys.exit(3)
@@ -214,7 +217,9 @@ def main():
     equity = estado["cash"] + valor_pos
     mes = fecha.strftime("%Y-%m")
     if estado["ultimo_rebalanceo"] != mes:
-        objetivo = {t: equity * float(w[t]) / float(px[t]) for t in top}
+        # colchon para comisiones y diferencial: el efectivo no puede quedar negativo
+        invertible = equity - (len(top) + len(estado["posiciones"])) * ORDEN_EUR - COSTE * 2 * equity - 5.0
+        objetivo = {t: invertible * float(w[t]) / float(px[t]) for t in top}
         todos = set(objetivo) | set(estado["posiciones"])
         for t in sorted(todos):
             antes = estado["posiciones"].get(t, 0.0)

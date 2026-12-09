@@ -87,7 +87,41 @@ def entradas_alpaca(cab):
         return {}
 
 
-def validar(cierres, candidatos, entradas):
+def integridad(ruta_estado, cierres, fecha):
+    """JSON de la cartera fantasma legible, con sus campos, y cuentas que
+    cuadran: efectivo + posiciones al cierre del ultimo apunte anterior debe
+    dar el valor apuntado ese dia (tolerancia 2 %). Efectivo negativo: aviso."""
+    criticos, avisos = [], []
+    if not os.path.exists(ruta_estado):
+        return criticos, avisos
+    try:
+        e = json.load(open(ruta_estado))
+    except ValueError as x:
+        return [f"multifuente.json no se puede leer: {x}"], avisos
+    if e.get("es_demo"):
+        return criticos, avisos
+    faltan = [k for k in ("capital_inicial", "cash", "posiciones", "historico", "operaciones") if k not in e]
+    if faltan:
+        return [f"multifuente.json sin campos: {faltan}"], avisos
+    if e["cash"] < 0:
+        avisos.append(f"Efectivo negativo en la cartera fantasma ({e['cash']:.2f} EUR): las comisiones se pagaron "
+                      "sin colchon; el proximo rebalanceo deja margen.")
+    previos = [h for h in e["historico"] if pd.Timestamp(h["fecha"]) < fecha and pd.Timestamp(h["fecha"]) in cierres.index]
+    if previos and e["posiciones"]:
+        h = previos[-1]
+        f = pd.Timestamp(h["fecha"])
+        if not any(pd.Timestamp(o["fecha"]) >= f for o in e["operaciones"]):
+            px = cierres.loc[f]
+            sin = [t for t in e["posiciones"] if t not in px.index or pd.isna(px[t])]
+            if not sin:
+                v = e["cash"] + sum(a * float(px[t]) for t, a in e["posiciones"].items())
+                if h["equity"] and abs(v / h["equity"] - 1) > 0.02:
+                    criticos.append(f"Las cuentas no cuadran: efectivo + posiciones el {h['fecha']} = {v:.2f} EUR, "
+                                    f"apuntado {h['equity']:.2f} EUR.")
+    return criticos, avisos
+
+
+def validar(cierres, candidatos, entradas, ruta_estado=None):
     """cierres: DataFrame diario de Yahoo (columnas = tickers).
     candidatos: valores que se van a comprar, mantener o vender.
     entradas: {ticker: precio de compra guardado}."""
@@ -111,6 +145,10 @@ def validar(cierres, candidatos, entradas):
         avisos.append("Sin claves de Alpaca: no hay contraste de precios ni de calendario.")
         if (pd.Timestamp.now(tz="UTC").tz_localize(None) - pd.Timestamp(ultima_yahoo)).days > 4:
             criticos.append(f"Datos viejos: Yahoo llega a {ultima_yahoo}.")
+    if ruta_estado:
+        c_, a_ = integridad(ruta_estado, cierres, pd.Timestamp(cierres.index[-1]))
+        criticos += c_
+        avisos += a_
     revisar = sorted(set(candidatos) | set(entradas) | {"SPY"})
     if cab and not criticos:
         try:
