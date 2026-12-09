@@ -1,5 +1,6 @@
 "use client";
 
+import { Termino as T } from "./glosario";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import mf from "../public/data/multifuente.json";
 
@@ -364,7 +365,7 @@ export default function VistaCartera() {
         ) : (
           <div className="desplazable">
             <table className="tabla">
-              <thead><tr><th>Valor</th><th>Acc.</th><th>Precio</th><th>Total</th><th>Peso</th><th>Result.</th><th>Nota modelo</th><th></th></tr></thead>
+              <thead><tr><th>Valor</th><th>Acc.</th><th>Precio</th><th>Total</th><th><T id="peso">Peso</T></th><th>Result.</th><th><T id="nota">Nota modelo</T></th><th></th></tr></thead>
               <tbody>
                 {filas.map((f) => {
                   const m = notaModelo[f.t];
@@ -392,7 +393,7 @@ export default function VistaCartera() {
             </table>
           </div>
         )}
-        <p className="nota" style={{ marginTop: 8 }}>Resultado incluye comisiones. Nota del modelo: de −1 a +1; ● = el modelo también la tiene; — = fuera de su top 30.</p>
+        <p className="nota" style={{ marginTop: 8 }}>Resultado incluye comisiones de <T id="ibkr">Interactive Brokers</T>. ● = el modelo también la tiene; — = fuera de su top 30.</p>
         {datos.operaciones.length > 0 && <div style={{ marginTop: 20 }}><Grafico puntos={puntos} /></div>}
       </section>
 
@@ -401,12 +402,12 @@ export default function VistaCartera() {
           <div className="seccion-cabecera">
             <span className="epigrafe">Solo lectura</span>
             <h2 className="seccion-titulo">Cartera del modelo hoy</h2>
-            <p className="nota">Para comparar. El modelo la gestiona solo (y la replica en Alpaca paper);
+            <p className="nota">Para comparar. El modelo la gestiona solo (y la replica en <T id="alpaca">Alpaca paper</T>);
               desde aquí no se puede cambiar.</p>
           </div>
           <div className="desplazable">
             <table className="tabla">
-              <thead><tr><th>Valor</th><th>Sector</th><th>Peso</th><th>Nota</th><th>¿La tienes?</th></tr></thead>
+              <thead><tr><th>Valor</th><th>Sector</th><th><T id="peso">Peso</T></th><th><T id="nota">Nota</T></th><th>¿La tienes?</th></tr></thead>
               <tbody>
                 {Object.entries(modelo.posiciones)
                   .map(([t, a]) => ({ t, v: a * (precios[t]?.ultimo ?? 0) }))

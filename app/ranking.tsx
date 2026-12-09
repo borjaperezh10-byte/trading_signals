@@ -1,5 +1,6 @@
 "use client";
 
+import { Termino as T } from "./glosario";
 import { useMemo, useState } from "react";
 import {
   datosMF as mf, rankingCompleto, filasCompletas, DetalleSenal, Activo, sector, cls,
@@ -51,11 +52,11 @@ export default function VistaRanking() {
 
   const PastillaZona = ({ x }: { x: Fila }) => {
     const z = zona(x.puesto ?? 999);
-    if (z === "compra") return <span className="pastilla pastilla--verde">Compra</span>;
-    if (z === "retencion") return <span className="pastilla pastilla--azul">Retención</span>;
+    if (z === "compra") return <T id="zona_compra"><span className="pastilla pastilla--verde">Compra</span></T>;
+    if (z === "retencion") return <T id="zona_retencion"><span className="pastilla pastilla--azul">Retención</span></T>;
     return x.en_cartera
-      ? <span className="pastilla pastilla--rojo">Vender</span>
-      : <span className="pastilla pastilla--gris">Fuera</span>;
+      ? <T id="zona_venta"><span className="pastilla pastilla--rojo">Vender</span></T>
+      : <T id="zona_venta"><span className="pastilla pastilla--gris">Fuera</span></T>;
   };
 
   return (
@@ -69,7 +70,7 @@ export default function VistaRanking() {
       <div className="tablero" style={{ marginTop: 0 }}>
         <section className="seccion">
           <div className="caja-cabecera">
-            <span className="caja-titulo">Ranking S&amp;P 500</span>
+            <span className="caja-titulo">Ranking <T id="sp500">S&amp;P 500</T></span>
             <label className="buscador">
               <IconoBuscar />
               <input value={texto} onChange={(e) => { setTexto(e.target.value); setMostrar(50); }}
@@ -91,8 +92,8 @@ export default function VistaRanking() {
             <table className="tabla">
               <thead>
                 <tr>
-                  <th>#</th><th>Acción</th><th>Zona</th><th>Nota</th>
-                  {ACTIVAS.map(([k, et]) => <th key={k}>{et}</th>)}
+                  <th><T id="puesto">#</T></th><th>Acción</th><th>Zona</th><th><T id="nota">Nota</T></th>
+                  {ACTIVAS.map(([k, et]) => <th key={k}><T id={k}>{et}</T></th>)}
                   <th>Cartera</th>
                 </tr>
               </thead>
@@ -122,10 +123,7 @@ export default function VistaRanking() {
               Ver más ({visibles.length - mostrar} restantes)
             </button>
           )}
-          <p className="nota" style={{ marginTop: 12 }}>
-            Cada nota va de −1 (en contra) a +1 (a favor); la nota final es la media de las cuatro.
-            Pulsa una fila para ver el desglose.
-          </p>
+          <p className="nota" style={{ marginTop: 12 }}>Pulsa una fila para ver el desglose.</p>
         </section>
 
         <div className="columna-detalle">
