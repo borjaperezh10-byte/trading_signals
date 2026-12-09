@@ -330,6 +330,50 @@ def ultimos_meses(fechas, cierres_ff, rets, sc, cfg, sectores, bench):
     return filas
 
 
+def ventanas_versiones(ctx, extra=None):
+    """Fase 7: cada version del historial recalculada sobre 1, 2, 5 y 10 anos
+    hasta el ultimo mes de 'ctx'. Escribe public/data/versiones_ventanas.json."""
+    bench, cierres_ff, rets, sectores = ctx["bench"], ctx["cierres_ff"], ctx["rets"], ctx["sectores"]
+    todas, scores = ctx["todas"], ctx["scores"]
+    print("\n=== FASE 7: VERSIONES EN 1, 2, 5 Y 10 ANOS ===")
+    sma = bench.rolling(200).mean()
+    bajista = (bench < sma).dropna()
+    pesos_v1 = {"tendencia": 25, "calidad": 20, "resultados": 20, "valoracion": 10, "directivos": 10}
+    sc_v1 = {d: L.combinar(ctx["notas"][d], pesos_v1) for d in ctx["notas"]}
+    specs = {
+        "1.0": (sc_v1, 10, "igual", None, dict(costes="basico", estres=bajista, expo_estres=0.0)),
+        "1.1": (scores["iguales"], 10, "igual", None, dict(costes="basico")),
+        "2.1": (scores["adaptativo"], 10, "inv_vol", 0.3, dict(costes="basico")),
+        "3.0": (scores["adaptativo"], 20, "inv_vol", None, dict(costes="basico")),
+        "4.0": (scores["iguales"], 10, "igual", 0.3, dict(costes="tr")),
+        "4.1": (scores["iguales"], 10, "igual", 0.3, dict(costes="tr", retener=2, banda=0.02)),
+        "4.2": (scores["iguales"], 10, "igual", 0.3, dict(costes="ibkr", retener=2, banda=0.02)),
+        "4.3": (scores["iguales"], 10, "inv_vol", 0.3, dict(costes="ibkr", retener=2, banda=0.02)),
+    }
+    fin_v = todas[-1]
+    ventanas = {}
+    for años in (1, 2, 5, 10):
+        ini_v = fin_v - pd.DateOffset(years=años)
+        ventanas[años] = [d for d in todas if d >= ini_v]
+    por_version = {"fin": str(pd.Timestamp(fin_v).date()), "spy": {}, "versiones": {}}
+    for años, fv in ventanas.items():
+        sp = bench.loc[fv[0]:fv[-1]]
+        por_version["spy"][f"{años}a"] = L.metricas(sp / sp.iloc[0])
+    for v, (sc_v, n_v, rep_v, tope_v, kw_v) in specs.items():
+        fila = {}
+        for años, fv in ventanas.items():
+            r = simular(fv, cierres_ff, rets, sc_v, n_v, rep_v, tope_v, None, sectores, **kw_v)
+            fila[f"{años}a"] = L.metricas(r[0]) if r else None
+        por_version["versiones"][v] = fila
+        print(f"  v{v:<4} " + " | ".join(f"{k}: {m['cagr']}%/{m['dd']}%" for k, m in fila.items() if m))
+    print("  SPY   " + " | ".join(f"{k}: {m['cagr']}%/{m['dd']}%" for k, m in por_version["spy"].items()))
+    ruta_v = os.path.join(DIR, "..", "public", "data", "versiones_ventanas.json")
+    with open(ruta_v, "w") as f:
+        json.dump(dict(por_version, **(extra or {})), f, indent=1)
+
+    return por_version
+
+
 def main():
     ctx = preparar()
     bench, cierres_ff, rets, sectores = (ctx["bench"], ctx["cierres_ff"], ctx["rets"],
@@ -517,41 +561,7 @@ def main():
 
     # Fase 7: cada version del historial, recalculada con los datos actuales en
     # ventanas de 1, 2, 5 y 10 anos hasta hoy, frente al SPY (para la web).
-    print("\n=== FASE 7: VERSIONES EN 1, 2, 5 Y 10 ANOS ===")
-    sma = bench.rolling(200).mean()
-    bajista = (bench < sma).dropna()
-    pesos_v1 = {"tendencia": 25, "calidad": 20, "resultados": 20, "valoracion": 10, "directivos": 10}
-    sc_v1 = {d: L.combinar(ctx["notas"][d], pesos_v1) for d in ctx["notas"]}
-    specs = {
-        "1.0": (sc_v1, 10, "igual", None, dict(costes="basico", estres=bajista, expo_estres=0.0)),
-        "1.1": (scores["iguales"], 10, "igual", None, dict(costes="basico")),
-        "2.1": (scores["adaptativo"], 10, "inv_vol", 0.3, dict(costes="basico")),
-        "3.0": (scores["adaptativo"], 20, "inv_vol", None, dict(costes="basico")),
-        "4.0": (scores["iguales"], 10, "igual", 0.3, dict(costes="tr")),
-        "4.1": (scores["iguales"], 10, "igual", 0.3, dict(costes="tr", retener=2, banda=0.02)),
-        "4.2": (scores["iguales"], 10, "igual", 0.3, dict(costes="ibkr", retener=2, banda=0.02)),
-        "4.3": (scores["iguales"], 10, "inv_vol", 0.3, dict(costes="ibkr", retener=2, banda=0.02)),
-    }
-    fin_v = todas[-1]
-    ventanas = {}
-    for años in (1, 2, 5, 10):
-        ini_v = fin_v - pd.DateOffset(years=años)
-        ventanas[años] = [d for d in todas if d >= ini_v]
-    por_version = {"fin": str(pd.Timestamp(fin_v).date()), "spy": {}, "versiones": {}}
-    for años, fv in ventanas.items():
-        sp = bench.loc[fv[0]:fv[-1]]
-        por_version["spy"][f"{años}a"] = L.metricas(sp / sp.iloc[0])
-    for v, (sc_v, n_v, rep_v, tope_v, kw_v) in specs.items():
-        fila = {}
-        for años, fv in ventanas.items():
-            r = simular(fv, cierres_ff, rets, sc_v, n_v, rep_v, tope_v, None, sectores, **kw_v)
-            fila[f"{años}a"] = L.metricas(r[0]) if r else None
-        por_version["versiones"][v] = fila
-        print(f"  v{v:<4} " + " | ".join(f"{k}: {m['cagr']}%/{m['dd']}%" for k, m in fila.items() if m))
-    print("  SPY   " + " | ".join(f"{k}: {m['cagr']}%/{m['dd']}%" for k, m in por_version["spy"].items()))
-    ruta_v = os.path.join(DIR, "..", "public", "data", "versiones_ventanas.json")
-    with open(ruta_v, "w") as f:
-        json.dump(por_version, f, indent=1)
+    ventanas_versiones(ctx)
 
     # Fase 8: stop por volatilidad (ATR aproximado) frente a la rotacion mensual
     print("\n=== FASE 8: STOP POR VOLATILIDAD (salida si cae k x movimiento diario medio) ===")
