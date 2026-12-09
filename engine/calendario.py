@@ -15,7 +15,7 @@ Escribe public/data/calendario.json con:
     entrar en esa ventana).
   - veredicto por valor y por IPO ("¿merece la pena entrar?"), con el motivo
     en lenguaje sencillo. Se basa en: la nota del modelo multifuente
-    (percentil en el universo, multifuente.json), el historial de sorpresas
+    (percentil en el universo, ranking_completo.json), el historial de sorpresas
     de beneficio (Finnhub /stock/earnings, ultimos 4 trimestres), el
     movimiento tipico del precio el dia de resultados (yfinance) y, para
     IPOs, la evidencia academica (rinden menos que el mercado a 1-3 anos).
@@ -228,16 +228,34 @@ def macro():
 #  Analisis: ¿merece la pena entrar?
 # ----------------------------------------------------------------------------
 
+FRASES = {  # mismas frases que senales_multifuente.py, solo las cuatro fuentes principales
+    "tendencia": ("lleva meses subiendo con fuerza", "su precio viene cayendo o está bajo su media de 200 sesiones"),
+    "calidad": ("negocio rentable y poco endeudado", "rentabilidad baja o mucha deuda para su tamaño"),
+    "resultados": ("superó previsiones y los analistas mejoran su recomendación", "decepcionó en resultados o los analistas la rebajan"),
+    "valoracion": ("barata frente a lo que gana y genera en caja", "cara frente a lo que gana y genera en caja"),
+}
+
+
 def vista_modelo():
     """ticker -> {p: percentil 0-100 en la nota del modelo, top: esta entre las
-    30 mejores, favor/contra: argumentos}. Usa universo_notas si el motor ya
-    lo genera; si no, solo el top 30 del ranking."""
+    30 mejores, favor/contra: argumentos}. Usa ranking_completo.json (todo el
+    universo, lo genera senales_multifuente.py) y el top 30 de multifuente.json."""
+    out = {}
+    try:
+        rc = json.load(open(os.path.join(DATOS, "ranking_completo.json")))
+        filas = rc.get("filas") or []
+        n = len(filas)
+        for f in filas:
+            favor = [FRASES[k][0] for k in FRASES if (f.get(k) is not None and f[k] >= 0.5)]
+            contra = [FRASES[k][1] for k in FRASES if (f.get(k) is not None and f[k] <= -0.5)]
+            out[f["ticker"]] = {"p": int(round(100 * (1 - (f["puesto"] - 1) / max(n, 1)))),
+                                "top": False, "favor": favor[:2], "contra": contra[:2]}
+    except Exception as e:
+        print(f"  ranking_completo.json no leido ({type(e).__name__})")
     try:
         m = json.load(open(os.path.join(DATOS, "multifuente.json")))
     except Exception:
-        return {}
-    out = {t: {"p": v["p"], "top": False, "favor": v.get("favor", []), "contra": v.get("contra", [])}
-           for t, v in (m.get("universo_notas") or {}).items()}
+        return out
     for fila in m.get("ranking") or []:
         t = fila["ticker"]
         base = out.get(t, {"p": 95})
