@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import cal from "../public/data/calendario.json";
 import labCal from "../public/data/lab_calendario.json";
+import { Termino as T } from "./glosario";
 
 /* Pestaña Calendario. Lee calendario.json (engine/calendario.py, cada mañana):
    resultados empresariales, salidas a bolsa y citas macro. Solo informativo. */
@@ -189,14 +190,6 @@ export default function VistaCalendario() {
             {todos ? `Ver solo los que sigue el sistema (${totalSeguidos})` : "Ver todo el S&P 500 + Nasdaq 100"}
           </button>
         </div>
-        <div className="nota" style={{ marginBottom: 14, lineHeight: 1.6 }}>
-          <div><b>BPA estimado</b>: beneficio por acción que esperan los analistas para ese trimestre
-            (2 $ = creen que ganará 2 $ por cada acción). Si el real sale por encima, el precio suele subir.</div>
-          <div><b>Ventas estimadas</b>: ingresos totales que esperan los analistas para el trimestre.</div>
-          <div><b>Objetivo analistas</b>: media de los precios objetivo publicados por los analistas y cuánto
-            queda hasta él. No es una predicción nuestra y suele ir por detrás del precio.</div>
-          <div><b>Fiabilidad</b>: de 1 a 10, lo sólida que es la idea de compra. Púlsala para ver de qué sale.</div>
-        </div>
         <details className="ayuda-cal" style={{ marginBottom: 14 }}>
           <summary className="ver-mas">Cómo se decide «¿Qué hacer?» y la fiabilidad</summary>
           <div className="panel" style={{ marginTop: 10 }}>
@@ -225,8 +218,8 @@ export default function VistaCalendario() {
         ) : (
           <div className="desplazable">
             <table className="tabla">
-              <thead><tr><th>Día</th><th>Empresa</th><th>Precio hoy</th><th>Objetivo analistas</th>
-                <th>BPA estimado</th><th>Ventas estimadas</th><th>Fiabilidad</th><th>¿Qué hacer?</th></tr></thead>
+              <thead><tr><th>Día</th><th>Empresa</th><th>Precio hoy</th><th><T id="objetivo_analistas">Objetivo analistas</T></th>
+                <th><T id="bpa_estimado">BPA estimado</T></th><th><T id="ventas_estimadas">Ventas estimadas</T></th><th><T id="fiabilidad">Fiabilidad</T></th><th>¿Qué hacer?</th></tr></thead>
               <tbody>
                 {Object.entries(porDia).flatMap(([f, filas]) =>
                   filas.map((x, i) => (
@@ -254,8 +247,8 @@ export default function VistaCalendario() {
             <span className="epigrafe">Últimos 7 días · ya publicados</span>
             <div className="desplazable" style={{ marginTop: 10 }}>
               <table className="tabla">
-                <thead><tr><th>Día</th><th>Empresa</th><th>BPA real</th><th>Estimado</th>
-                  <th>Sorpresa</th><th>Ventas reales</th><th>Fiabilidad</th><th>¿Qué hacer?</th></tr></thead>
+                <thead><tr><th>Día</th><th>Empresa</th><th><T id="bpa">BPA real</T></th><th><T id="bpa_estimado">Estimado</T></th>
+                  <th><T id="sorpresa">Sorpresa</T></th><th>Ventas reales</th><th><T id="fiabilidad">Fiabilidad</T></th><th>¿Qué hacer?</th></tr></thead>
                 <tbody>
                   {[...recientes].reverse().map((x) => {
                     const s = sorpresa(x.bpa_real, x.bpa_estimado);
@@ -382,12 +375,12 @@ export default function VistaCalendario() {
       <section className="seccion">
         <div className="seccion-cabecera">
           <span className="epigrafe">IPOs</span>
-          <h2 className="seccion-titulo">Salidas a bolsa</h2>
+          <h2 className="seccion-titulo"><T id="ipo">Salidas a bolsa</T></h2>
           <p className="nota">
             Empresas que empiezan a cotizar en EE. UU. El sistema no las compra: necesita al menos
             un año de historial de precios para valorarlas. «Desde la salida» compara el precio de
-            hoy con el precio al que se vendieron las acciones en la oferta. Las marcadas como SPAC son
-            sociedades vacías que salen a 10 $ para comprar después otra empresa: no son negocios reales todavía.
+            hoy con el precio al que se vendieron las acciones en la oferta. Ojo con las marcadas como{" "}
+            <T id="spac">SPAC</T>.
           </p>
         </div>
         <span className="epigrafe">Próximas · con fecha</span>
@@ -407,7 +400,7 @@ export default function VistaCalendario() {
                   <tr key={`${x.nombre}-${i}`}>
                     <td className="fecha-entrada">{x.fecha ? dia(x.fecha) : "—"}</td>
                     <td><strong>{x.ticker ?? "—"}</strong>
-                      {esSpac(x.nombre) && <span className="etiqueta" style={{ marginLeft: 6 }}>SPAC</span>}
+                      {esSpac(x.nombre) && <T id="spac"><span className="etiqueta" style={{ marginLeft: 6 }}>SPAC</span></T>}
                       <div className="nota">{x.nombre}</div></td>
                     <td className="nota">{x.bolsa ?? "—"}</td>
                     <td>{x.precio_rango ? `${x.precio_rango} $` : "—"}</td>
@@ -464,7 +457,7 @@ export default function VistaCalendario() {
                     <tr key={`${x.nombre}-${i}`}>
                       <td className="fecha-entrada">{x.fecha ? dia(x.fecha) : "—"}</td>
                       <td><strong>{x.ticker ?? "—"}</strong>
-                        {esSpac(x.nombre) && <span className="etiqueta" style={{ marginLeft: 6 }}>SPAC</span>}
+                        {esSpac(x.nombre) && <T id="spac"><span className="etiqueta" style={{ marginLeft: 6 }}>SPAC</span></T>}
                         <div className="nota">{x.nombre}</div></td>
                       <td>{millones(x.importe_m)}</td>
                       <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
@@ -494,7 +487,7 @@ export default function VistaCalendario() {
                   <tr key={`${x.ticker}-${i}`}>
                     <td className="fecha-entrada">{x.fecha ? dia(x.fecha) : "—"}</td>
                     <td><strong>{x.ticker ?? "—"}</strong>
-                      {esSpac(x.nombre) && <span className="etiqueta" style={{ marginLeft: 6 }}>SPAC</span>}
+                      {esSpac(x.nombre) && <T id="spac"><span className="etiqueta" style={{ marginLeft: 6 }}>SPAC</span></T>}
                       <div className="nota">{x.nombre}</div></td>
                     <td className="nota">{x.bolsa ?? "—"}</td>
                     <td>{x.precio_salida != null ? `${x.precio_salida} $` : "—"}</td>
