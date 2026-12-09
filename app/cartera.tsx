@@ -135,8 +135,16 @@ export default function VistaCartera() {
     try { setPin(localStorage.getItem(CLAVE_PIN) ?? ""); } catch { /* nada */ }
     fetch("/api/cartera", { cache: "no-store" }).then((r) => r.json()).then((j) => {
       setNube({ activa: !!j.nube, pin: !!j.pin });
-      if (j.nube && j.datos?.operaciones) setDatos(j.datos);
-      else if (local) setDatos(local);
+      const remota: Datos | null = j.nube && j.datos?.operaciones ? j.datos : null;
+      if (remota && (remota.operaciones.length > 0 || !local?.operaciones.length)) setDatos(remota);
+      else if (local) {
+        setDatos(local);
+        // La nube está vacía y este navegador tiene operaciones: las subimos
+        if (j.nube && local.operaciones.length) {
+          fetch("/api/cartera", { method: "PUT", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ datos: local, pin: localStorage.getItem(CLAVE_PIN) ?? "" }) }).catch(() => { /* nada */ });
+        }
+      }
     }).catch(() => { if (local) setDatos(local); }).finally(() => setCargado(true));
   }, []);
 
