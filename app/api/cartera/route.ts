@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 /* Guarda la cartera ficticia de Borja en Vercel Blob (gratis) para que sea
    la misma en el móvil y en el ordenador.
-   - Sin almacén Blob conectado al proyecto (no existe BLOB_READ_WRITE_TOKEN),
+   - Sin almacén Blob conectado al proyecto (no existe BLOB_STORE_ID ni BLOB_READ_WRITE_TOKEN),
      responde { nube: false } y la web guarda solo en el navegador.
    - Si existe CARTERA_PIN, para guardar hay que enviar ese PIN. */
 
@@ -44,7 +44,8 @@ async function escribir(datos: unknown) {
   throw ultimoError;
 }
 
-const hayNube = () => !!process.env.BLOB_READ_WRITE_TOKEN;
+// Vercel conecta Blob con OIDC (BLOB_STORE_ID) o con token fijo (BLOB_READ_WRITE_TOKEN)
+const hayNube = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const pideClave = () => !!process.env.CARTERA_PIN;
 
 export async function GET() {
