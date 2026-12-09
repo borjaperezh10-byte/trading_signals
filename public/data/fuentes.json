@@ -125,7 +125,7 @@
    "nombre": "Tiingo",
    "tipo": "Datos",
    "estado": "activa",
-   "motivo": "Precios de empresas que salieron del índice (evita el sesgo de supervivencia).",
+   "motivo": "Precios de 127 empresas que salieron del índice (51 descartadas por falta de datos o ticker reutilizado). Corrige el sesgo de supervivencia.",
    "origen": "Borja",
    "url": null
   },

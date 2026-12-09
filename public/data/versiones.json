@@ -154,6 +154,26 @@
     "dd": -37.8
    },
    "veredicto": "Gana más que el SPY en todos los periodos; la caída sigue algo peor (1,3 puntos en 2023-2026, 4 en 2016-2026). Aún no cumple el criterio del todo."
+  },
+  {
+   "version": "4.3",
+   "fecha": "2026-12-09",
+   "nombre": "Con empresas deslistadas (Tiingo) — primera que cumple el criterio",
+   "cambios": "Precios de 127 empresas que salieron del índice (51 descartadas: sin datos o ticker reutilizado por otra empresa). Con el universo más completo, la mejor cartera pasa a 10 valores, notas iguales, reparto por volatilidad, máximo 30 % por sector. Retención 2n y sin ajustes menores del 2 %. Costes de Interactive Brokers.",
+   "costes": "Interactive Brokers",
+   "validacion": {
+    "cagr": 20.3,
+    "dd": -12.0
+   },
+   "24m": {
+    "cagr": 16.8,
+    "dd": -13.0
+   },
+   "largo": {
+    "cagr": 15.5,
+    "dd": -34.8
+   },
+   "veredicto": "Cumple el criterio en 2023-2026 y en los últimos 24 meses: gana algo más que el SPY con bastante menos caída. En 2016-2026 gana más pero cae un punto más. Falta confirmarlo con la cartera fantasma."
   }
  ]
 }
