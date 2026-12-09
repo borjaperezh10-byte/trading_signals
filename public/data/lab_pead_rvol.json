@@ -1,0 +1,118 @@
+{
+ "generado": "2026-12-09T16:01:52.763568+00:00",
+ "ensayos_anadidos": 4,
+ "eventos": 29207,
+ "pct_rvol3": 32.8,
+ "pct_con_sue": 84.0,
+ "cobertura_8k_%": 87.2,
+ "franjas_%": {
+  "antes_apertura": 50.8,
+  "en_sesion": 5.3,
+  "tras_cierre": 43.8
+ },
+ "diseno": {
+  "v43_actual": {
+   "total": 133.5,
+   "cagr": 12.9,
+   "dd": -34.8,
+   "sharpe": 0.69,
+   "calmar": 0.371,
+   "rotacion": 57.5,
+   "activas_mes": 436.8,
+   "ic_1m": 0.0016,
+   "ic_3m": 0.0062
+  },
+  "sin_rvol": {
+   "total": 115.5,
+   "cagr": 11.6,
+   "dd": -47.6,
+   "sharpe": 0.63,
+   "calmar": 0.244,
+   "rotacion": 65.3,
+   "activas_mes": 462.6,
+   "ic_1m": -0.0067,
+   "ic_3m": -0.0125
+  },
+  "estricta_rvol3": {
+   "total": 110.6,
+   "cagr": 11.2,
+   "dd": -37.5,
+   "sharpe": 0.61,
+   "calmar": 0.299,
+   "rotacion": 47.5,
+   "activas_mes": 115.4,
+   "ic_1m": -0.0168,
+   "ic_3m": -0.0216
+  },
+  "puerta_decaimiento": {
+   "total": 127.6,
+   "cagr": 12.5,
+   "dd": -41.5,
+   "sharpe": 0.67,
+   "calmar": 0.301,
+   "rotacion": 63.3,
+   "activas_mes": 462.6,
+   "ic_1m": -0.0081,
+   "ic_3m": -0.0138
+  }
+ },
+ "ganadora": "puerta_decaimiento",
+ "validacion": {
+  "v43_actual": {
+   "total": 106.0,
+   "cagr": 20.3,
+   "dd": -12.0,
+   "sharpe": 1.22,
+   "calmar": 1.692,
+   "rotacion": 65.5
+  },
+  "puerta_decaimiento": {
+   "total": 59.7,
+   "cagr": 12.7,
+   "dd": -23.3,
+   "sharpe": 0.75,
+   "calmar": 0.545,
+   "rotacion": 67.8
+  }
+ },
+ "informativo_24m_largo": {
+  "v43_actual": {
+   "24m": {
+    "total": 36.4,
+    "cagr": 16.8,
+    "dd": -13.0,
+    "sharpe": 1.07,
+    "calmar": 1.292,
+    "rotacion": 61.4
+   },
+   "largo": {
+    "total": 382.6,
+    "cagr": 15.5,
+    "dd": -34.8,
+    "sharpe": 0.85,
+    "calmar": 0.445,
+    "rotacion": 59.8
+   }
+  },
+  "puerta_decaimiento": {
+   "24m": {
+    "total": 14.2,
+    "cagr": 6.9,
+    "dd": -23.6,
+    "sharpe": 0.45,
+    "calmar": 0.292,
+    "rotacion": 66.9
+   },
+   "largo": {
+    "total": 267.4,
+    "cagr": 12.7,
+    "dd": -41.5,
+    "sharpe": 0.7,
+    "calmar": 0.306,
+    "rotacion": 64.5
+   }
+  }
+ },
+ "adoptar": false,
+ "veredicto": "RECHAZAR puerta_decaimiento: se mantiene la v4.3."
+}
