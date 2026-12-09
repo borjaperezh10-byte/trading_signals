@@ -1,4 +1,4 @@
-# Señales swing — S&P 500 + Nasdaq 100
+# NexTrade — señales de trading (S&P 500 + Nasdaq 100)
 
 Sistema de trading swing con señales diarias, cartera fantasma y métricas de backtest.
 

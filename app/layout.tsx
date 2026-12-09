@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Señales swing · S&P 500 + Nasdaq 100",
-  description: "Sistema de trading swing con cartera fantasma y métricas de backtest.",
+  title: "NexTrade · Trading signals",
+  description: "NexTrade: señales de inversión para acciones de EE. UU. con cartera fantasma y validación frente al SPY.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
