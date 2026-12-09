@@ -11,18 +11,22 @@ type Resultado = {
   trimestre: string | null; bpa_estimado: number | null; bpa_real: number | null;
   ingresos_estimados_m: number | null; ingresos_reales_m: number | null;
   en_cartera: boolean; en_ranking: boolean;
+  veredicto?: string; motivo?: string; percentil_modelo?: number | null;
 };
 type Ipo = {
   fecha: string | null; ticker: string | null; nombre: string | null; bolsa: string | null;
   estado: string; precio_rango: string | null; precio_salida: number | null;
   importe_m: number | null; precio_actual?: number; desde_salida_pct?: number;
+  veredicto?: string; motivo?: string; certeza?: string;
 };
+type Esperada = { nombre: string; certeza: string; detalle: string; cuando: string; fuente: string };
 type Cita = { fecha: string; evento: string; hora: string };
 type Aviso = { ticker: string; fecha: string; dias_habiles: number; en_cartera: boolean };
 
 const C = cal as unknown as {
   actualizado: string | null; ventana_habil: number; resultados: Resultado[];
   ipos: Ipo[]; macro: Cita[]; aviso_cartera: Aviso[];
+  ipos_esperadas?: { revisado: string; empresas: Esperada[] };
 };
 
 const hoy = new Date().toISOString().slice(0, 10);
@@ -37,16 +41,29 @@ const millones = (m: number | null) =>
 
 const esSpac = (n: string | null) => /acquisition|spac/i.test(n ?? "");
 
-const ESTADO_IPO: Record<string, string> = {
-  priced: "Ya cotiza", expected: "Prevista", filed: "Solicitada", withdrawn: "Retirada",
-};
-
 function Etiquetas({ x }: { x: Resultado }) {
   return (
     <>
       {x.en_cartera && <span className="etiqueta destacado" style={{ marginLeft: 6 }}>en cartera</span>}
       {!x.en_cartera && x.en_ranking && <span className="etiqueta" style={{ marginLeft: 6 }}>en ranking</span>}
     </>
+  );
+}
+
+const COLOR: Record<string, string> = {
+  "Favorable": "verde", "Favorable tras resultados": "verde", "Vigilar": "azul",
+  "Esperar": "ambar", "Esperar a los resultados": "ambar", "Evitar": "rojo",
+};
+
+function Veredicto({ v, m }: { v?: string; m?: string }) {
+  if (!v) return <span className="nota">—</span>;
+  const p = <span className={`pastilla pastilla--${COLOR[v] ?? "gris"}`}>{v}</span>;
+  if (!m) return p;
+  return (
+    <details className="veredicto">
+      <summary>{p}</summary>
+      <p className="nota" style={{ marginTop: 6, maxWidth: 420, whiteSpace: "normal" }}>{m}</p>
+    </details>
   );
 }
 
@@ -57,6 +74,7 @@ function sorpresa(real: number | null, est: number | null) {
 
 export default function VistaCalendario() {
   const [todos, setTodos] = useState(false);
+  const [verRegistradas, setVerRegistradas] = useState(false);
   const seguidos = (x: Resultado) => x.en_cartera || x.en_ranking;
 
   const proximos = C.resultados.filter((x) => x.fecha >= hoy && (todos || seguidos(x)));
@@ -66,7 +84,10 @@ export default function VistaCalendario() {
     return acc;
   }, {});
   const ipoRecientes = C.ipos.filter((x) => x.estado === "priced" && (x.fecha ?? "") <= hoy).reverse();
-  const ipoProximas = C.ipos.filter((x) => x.estado !== "priced" && (x.fecha ?? "") >= hoy);
+  const ipoProximas = C.ipos.filter((x) => x.certeza !== "Registrada en la SEC" && (x.fecha ?? "") > hoy);
+  const registradas = C.ipos.filter((x) => x.certeza === "Registrada en la SEC")
+    .sort((a, b) => (b.importe_m ?? 0) - (a.importe_m ?? 0));
+  const esperadas = C.ipos_esperadas?.empresas ?? [];
   const totalSeguidos = C.resultados.filter((x) => x.fecha >= hoy && seguidos(x)).length;
 
   if (!C.actualizado) {
@@ -118,6 +139,22 @@ export default function VistaCalendario() {
           BPA = beneficio por acción. «Estimado» es la media de lo que esperan los analistas:
           si la empresa lo supera, el precio suele subir, y si se queda corta, suele bajar.
         </p>
+        <details className="explicacion-detalle" style={{ marginBottom: 14 }}>
+          <summary className="info-toggle">Cómo se decide «¿Entrar?»</summary>
+          <div className="explicacion">
+            <p className="nota">Pulsa cada veredicto para ver el motivo. Se combinan tres cosas:
+              la nota del modelo multifuente (en qué posición queda el valor dentro del S&amp;P 500 +
+              Nasdaq 100), cuántas veces ha batido lo esperado en sus últimos 4 trimestres y cuánto
+              suele moverse su precio el día de resultados.</p>
+            <p className="nota" style={{ marginTop: 8 }}>
+              <b>Favorable</b>: entre los favoritos del modelo. <b>Vigilar</b>: buena nota sin llegar a
+              favorito. <b>Esperar</b>: presenta en menos de 5 días hábiles (apostar al resultado es casi
+              una moneda al aire) o falta información. <b>Evitar</b>: nota baja o malos resultados.
+              <b> Sin ventaja</b>: nada a favor ni en contra.</p>
+            <p className="nota" style={{ marginTop: 8 }}>No es una recomendación de compra: el modelo
+              sigue en sombra y todavía no ha demostrado batir al SPY con dinero ficticio en tiempo real.</p>
+          </div>
+        </details>
         {Object.keys(porDia).length === 0 ? (
           <div className="vacio"><p>{todos ? "No hay resultados anunciados en este periodo."
             : "Ningún valor de las carteras ni del ranking presenta resultados en los próximos 60 días."}</p></div>
@@ -125,7 +162,7 @@ export default function VistaCalendario() {
           <div className="desplazable">
             <table className="tabla">
               <thead><tr><th>Día</th><th>Empresa</th><th>Cuándo</th><th>Trimestre</th>
-                <th>BPA estimado</th><th>Ventas estimadas</th></tr></thead>
+                <th>BPA estimado</th><th>Ventas estimadas</th><th>¿Entrar?</th></tr></thead>
               <tbody>
                 {Object.entries(porDia).flatMap(([f, filas]) =>
                   filas.map((x, i) => (
@@ -137,6 +174,7 @@ export default function VistaCalendario() {
                       <td className="nota">{x.trimestre ?? "—"}</td>
                       <td>{x.bpa_estimado ?? "—"}</td>
                       <td>{millones(x.ingresos_estimados_m)}</td>
+                      <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
                     </tr>
                   )))}
               </tbody>
@@ -150,7 +188,7 @@ export default function VistaCalendario() {
             <div className="desplazable" style={{ marginTop: 10 }}>
               <table className="tabla">
                 <thead><tr><th>Día</th><th>Empresa</th><th>BPA real</th><th>Estimado</th>
-                  <th>Sorpresa</th><th>Ventas reales</th></tr></thead>
+                  <th>Sorpresa</th><th>Ventas reales</th><th>¿Entrar?</th></tr></thead>
                 <tbody>
                   {[...recientes].reverse().map((x) => {
                     const s = sorpresa(x.bpa_real, x.bpa_estimado);
@@ -164,6 +202,7 @@ export default function VistaCalendario() {
                         <td className={s == null ? "nota" : s >= 0 ? "positivo" : "negativo"}>
                           {s == null ? "—" : `${s >= 0 ? "+" : ""}${s.toFixed(1)}%`}</td>
                         <td>{millones(x.ingresos_reales_m)}</td>
+                        <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
                       </tr>
                     );
                   })}
@@ -185,22 +224,57 @@ export default function VistaCalendario() {
             sociedades vacías que salen a 10 $ para comprar después otra empresa: no son negocios reales todavía.
           </p>
         </div>
-        {ipoProximas.length > 0 && (
+        <span className="epigrafe">Próximas · con fecha</span>
+        {ipoProximas.length === 0 ? (
+          <div className="vacio" style={{ marginTop: 10, marginBottom: 24 }}>
+            <p>Ahora mismo no hay ninguna salida a bolsa con fecha y precio anunciados en los próximos 6 meses.</p>
+            <p>Es normal en diciembre: las empresas suelen fijar la fecha pocas semanas antes. Abajo tienes las
+              que ya han presentado papeles y las grandes que se esperan.</p>
+          </div>
+        ) : (
+          <div className="desplazable" style={{ marginTop: 10, marginBottom: 24 }}>
+            <table className="tabla">
+              <thead><tr><th>Fecha prevista</th><th>Empresa</th><th>Bolsa</th>
+                <th>Precio previsto</th><th>Importe</th><th>Certeza</th><th>¿Entrar?</th></tr></thead>
+              <tbody>
+                {ipoProximas.map((x, i) => (
+                  <tr key={`${x.nombre}-${i}`}>
+                    <td className="fecha-entrada">{x.fecha ? dia(x.fecha) : "—"}</td>
+                    <td><strong>{x.ticker ?? "—"}</strong>
+                      {esSpac(x.nombre) && <span className="etiqueta" style={{ marginLeft: 6 }}>SPAC</span>}
+                      <div className="nota">{x.nombre}</div></td>
+                    <td className="nota">{x.bolsa ?? "—"}</td>
+                    <td>{x.precio_rango ? `${x.precio_rango} $` : "—"}</td>
+                    <td>{millones(x.importe_m)}</td>
+                    <td><span className="pastilla pastilla--verde pastilla--sin-punto">{x.certeza ?? "Con fecha"}</span></td>
+                    <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {esperadas.length > 0 && (
           <>
-            <span className="epigrafe">Anunciadas</span>
+            <span className="epigrafe">Grandes nombres esperados · sin fecha</span>
+            <p className="nota" style={{ marginTop: 6 }}>
+              Lista revisada a mano el {C.ipos_esperadas?.revisado}. «Registro confidencial» significa que ya
+              han enviado los papeles a la SEC sin hacerlos públicos; «rumor de prensa», que solo hay
+              noticias. Ninguna tiene fecha: pueden tardar meses o no salir nunca. Veredicto para todas:
+              esperar (mismos motivos que el resto de salidas a bolsa).
+            </p>
             <div className="desplazable" style={{ marginTop: 10, marginBottom: 24 }}>
               <table className="tabla">
-                <thead><tr><th>Fecha prevista</th><th>Empresa</th><th>Bolsa</th>
-                  <th>Precio previsto</th><th>Importe</th><th>Estado</th></tr></thead>
+                <thead><tr><th>Empresa</th><th>Certeza</th><th>Cuándo</th><th>Qué se sabe</th></tr></thead>
                 <tbody>
-                  {ipoProximas.map((x, i) => (
-                    <tr key={`${x.nombre}-${i}`}>
-                      <td className="fecha-entrada">{x.fecha ? dia(x.fecha) : "—"}</td>
-                      <td><strong>{x.ticker ?? "—"}</strong><div className="nota">{x.nombre}</div></td>
-                      <td className="nota">{x.bolsa ?? "—"}</td>
-                      <td>{x.precio_rango ? `${x.precio_rango} $` : "—"}</td>
-                      <td>{millones(x.importe_m)}</td>
-                      <td className="nota">{ESTADO_IPO[x.estado] ?? x.estado}</td>
+                  {esperadas.map((x) => (
+                    <tr key={x.nombre}>
+                      <td><strong>{x.nombre}</strong></td>
+                      <td><span className={`pastilla pastilla--sin-punto pastilla--${x.certeza.startsWith("Rumor") ? "gris" : "azul"}`}>{x.certeza}</span></td>
+                      <td className="nota">{x.cuando}</td>
+                      <td className="nota" style={{ whiteSpace: "normal", maxWidth: 420 }}>{x.detalle}{" "}
+                        <a href={x.fuente} target="_blank" rel="noreferrer">Fuente</a></td>
                     </tr>
                   ))}
                 </tbody>
@@ -208,14 +282,47 @@ export default function VistaCalendario() {
             </div>
           </>
         )}
-        <span className="epigrafe">Recientes · últimos 60 días</span>
+
+        {registradas.length > 0 && (
+          <>
+            <span className="epigrafe">Registradas en la SEC · sin fecha</span>
+            <p className="nota" style={{ marginTop: 6 }}>
+              Empresas que han presentado los papeles de salida a bolsa en los últimos 4 meses. Casi todas son
+              pequeñas o SPAC; ordenadas de mayor a menor importe.
+            </p>
+            <div className="desplazable" style={{ marginTop: 10, marginBottom: 24 }}>
+              <table className="tabla">
+                <thead><tr><th>Registro</th><th>Empresa</th><th>Importe</th><th>¿Entrar?</th></tr></thead>
+                <tbody>
+                  {(verRegistradas ? registradas : registradas.slice(0, 8)).map((x, i) => (
+                    <tr key={`${x.nombre}-${i}`}>
+                      <td className="fecha-entrada">{x.fecha ? dia(x.fecha) : "—"}</td>
+                      <td><strong>{x.ticker ?? "—"}</strong>
+                        {esSpac(x.nombre) && <span className="etiqueta" style={{ marginLeft: 6 }}>SPAC</span>}
+                        <div className="nota">{x.nombre}</div></td>
+                      <td>{millones(x.importe_m)}</td>
+                      <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {registradas.length > 8 && (
+              <button className="ver-mas" style={{ marginBottom: 24 }} onClick={() => setVerRegistradas(!verRegistradas)}>
+                {verRegistradas ? "Ver menos" : `Ver las ${registradas.length}`}
+              </button>
+            )}
+          </>
+        )}
+
+        <span className="epigrafe">Ya cotizan · últimos 60 días</span>
         {ipoRecientes.length === 0 ? (
           <div className="vacio" style={{ marginTop: 10 }}><p>Sin salidas a bolsa en este periodo.</p></div>
         ) : (
           <div className="desplazable" style={{ marginTop: 10 }}>
             <table className="tabla">
               <thead><tr><th>Debut</th><th>Empresa</th><th>Bolsa</th><th>Precio salida</th>
-                <th>Importe</th><th>Hoy</th><th>Desde la salida</th></tr></thead>
+                <th>Importe</th><th>Hoy</th><th>Desde la salida</th><th>¿Entrar?</th></tr></thead>
               <tbody>
                 {ipoRecientes.map((x, i) => (
                   <tr key={`${x.ticker}-${i}`}>
@@ -230,6 +337,7 @@ export default function VistaCalendario() {
                     <td className={x.desde_salida_pct == null ? "nota" : x.desde_salida_pct >= 0 ? "positivo" : "negativo"}>
                       {x.desde_salida_pct == null ? "—" : `${x.desde_salida_pct >= 0 ? "+" : ""}${x.desde_salida_pct}%`}
                     </td>
+                    <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
                   </tr>
                 ))}
               </tbody>

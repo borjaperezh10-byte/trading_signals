@@ -1,0 +1,14 @@
+{
+  "nota": "Lista mantenida a mano con grandes empresas que podrían salir a bolsa y aún no tienen fecha. Revisada el 2026-12-09. Fuentes: prensa económica (enlaces en cada fila).",
+  "revisado": "2026-12-09",
+  "empresas": [
+    {"nombre": "OpenAI", "certeza": "Registro confidencial", "detalle": "Anunció en junio de 2026 que presentó el borrador confidencial a la SEC. Su dirección apunta a 2027.", "cuando": "2027 (previsto)", "fuente": "https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/"},
+    {"nombre": "Discord", "certeza": "Registro confidencial", "detalle": "Según Bloomberg, registró su salida de forma confidencial en enero de 2026, con Goldman Sachs y JPMorgan. Sin fecha anunciada.", "cuando": "Sin fecha", "fuente": "https://news.bloomberglaw.com/securities-law/chat-platform-discord-is-said-to-file-confidentially-for-ipo"},
+    {"nombre": "Wonder", "certeza": "Registro confidencial", "detalle": "Dijo en noviembre de 2026 que había registrado su salida de forma confidencial.", "cuando": "Sin fecha", "fuente": "https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/"},
+    {"nombre": "Oura", "certeza": "Registrada y aplazada", "detalle": "Lanzó en septiembre una oferta en el Nasdaq de hasta 2.200 M$ y la aplazó. Sin nueva fecha.", "cuando": "Sin fecha", "fuente": "https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/"},
+    {"nombre": "Kraken", "certeza": "Registro confidencial", "detalle": "Registró de forma confidencial en noviembre de 2025 y pausó los preparativos en marzo de 2026.", "cuando": "2027 (según prensa)", "fuente": "https://regolith.com/news/ipo-2026-2027-after-spacex-130"},
+    {"nombre": "Databricks", "certeza": "Rumor de prensa", "detalle": "Su consejero delegado dijo que 2026 era mal año para salir a bolsa; la prensa espera la salida más adelante.", "cuando": "Sin fecha", "fuente": "https://news.bloomberglaw.com/capital-markets/databricks-ceo-plans-to-avoid-ipo-during-year-of-huge-offerings"},
+    {"nombre": "Canva", "certeza": "Rumor de prensa", "detalle": "Su cofundador espera salir a bolsa en 2027; está contratando perfiles de empresa cotizada.", "cuando": "2027 (según la empresa)", "fuente": "https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/"},
+    {"nombre": "Anduril", "certeza": "Rumor de prensa", "detalle": "Tiene un equipo interno preparando la salida en los próximos años. Sin registro conocido.", "cuando": "Sin fecha", "fuente": "https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/"}
+  ]
+}

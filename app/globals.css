@@ -931,3 +931,7 @@ button.kpi:hover { border-color: var(--borde); }
 .tablero .tabla td, .tablero .tabla th { padding-left: 10px; padding-right: 10px; }
 .kpi-chip { border-radius: 8px; }
 .contenido .seccion + .seccion { margin-top: 20px !important; }
+
+/* Calendario: veredicto desplegable */
+.veredicto summary { list-style: none; cursor: pointer; }
+.veredicto summary::-webkit-details-marker { display: none; }
