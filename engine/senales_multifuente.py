@@ -20,6 +20,7 @@
 """
 
 import json
+import sys
 import os
 import time
 from datetime import datetime, timezone
@@ -155,6 +156,19 @@ def main():
         w = pd.Series(1 / len(top), index=top)
     w = limitar_pesos(w)
 
+    # --- cortafuegos: nada se escribe ni se opera si los precios no cuadran ---
+    import watchdog
+    previo_wd = json.load(open(RUTA)) if os.path.exists(RUTA) else {}
+    entradas = {}
+    for o in previo_wd.get("operaciones", []):
+        if o.get("accion") == "compra" and o["ticker"] in previo_wd.get("posiciones", {}):
+            entradas[o["ticker"]] = float(o["precio"])
+    candidatos = sorted(set(top) | set(combinada.sort_values(ascending=False).index[:20]) | set(actuales))
+    salud = watchdog.validar(cierres, candidatos, entradas)
+    if not salud["ok"]:
+        print("Cortafuegos BLOQUEADO: no se actualiza la cartera, ni el registro, ni Alpaca.")
+        sys.exit(3)
+
     # --- cartera fantasma ---------------------------------------------------
     previo = json.load(open(RUTA)) if os.path.exists(RUTA) else None
     estado = previo if previo and not previo.get("es_demo") else {
@@ -209,9 +223,11 @@ def main():
         equity = estado["cash"] + valor_pos
         print(f"Rebalanceo de {mes}: {len(estado['posiciones'])} posiciones")
     spy = float(px["SPY"])
-    if not estado["historico"] or estado["historico"][-1]["fecha"] != str(fecha.date()):
-        estado["historico"].append({"fecha": str(fecha.date()), "equity": round(equity, 2),
-                                    "spy": round(spy, 2)})
+    punto = {"fecha": str(fecha.date()), "equity": round(equity, 2), "spy": round(spy, 2)}
+    if estado["historico"] and estado["historico"][-1]["fecha"] == punto["fecha"]:
+        estado["historico"][-1] = punto
+    else:
+        estado["historico"].append(punto)
     estado["operaciones"] = estado["operaciones"][-300:]
 
     detalle = []
@@ -253,6 +269,7 @@ def main():
     print(f"Equity {equity:.2f} EUR | guardado {RUTA}")
     guardar_ranking_completo(combinada, notas, sectores, estado, w, cfg, proximos, fecha)
     registrar_senales(top30[:10], combinada, cierres, fecha)
+    registrar_lote(combinada, notas, sectores, estado, w, cierres, fecha, cfg)
     foto_mensual(combinada, cierres, fecha)
 
 
@@ -387,6 +404,91 @@ def registrar_senales(top, combinada, cierres, fecha):
     with open(RUTA_REGISTRO, "w") as f:
         json.dump(reg, f, indent=1)
     print(f"Registro de senales: {len(reg['senales'])} apuntes; resumen {resumen}")
+
+
+def _huella(lote):
+    import hashlib
+    items = [{"t": x["ticker"], "r": x["puesto"], "c": x["cubo"], "n": round(float(x["nota"]), 6),
+              "p": round(float(x["precio_base"]), 4)} for x in sorted(lote["senales"], key=lambda x: (x["puesto"], x["ticker"]))]
+    texto = json.dumps({"id": lote["id"], "fecha": lote["fecha_senal"], "spy": round(float(lote["spy_base"]), 4),
+                        "items": items}, separators=(",", ":"), sort_keys=True)
+    return hashlib.sha256(texto.encode()).hexdigest()
+
+
+def registrar_lote(combinada, notas, sectores, estado, w, cierres, fecha, cfg):
+    """Lote sellado cada semana (primera sesion de la semana) y cada dia de
+    rebalanceo: 10 mejores, puestos 11-20 y 10 peores, con huella SHA-256.
+    Las ventanas a 5, 20 y 60 sesiones se rellenan una sola vez, con la serie
+    ajustada (precio de la fecha de evaluacion / precio de la fecha de senal),
+    asi un split posterior no deforma el resultado."""
+    reg = json.load(open(RUTA_REGISTRO)) if os.path.exists(RUTA_REGISTRO) else {}
+    lotes = reg.setdefault("lotes", [])
+    idx = cierres.index
+    pos = idx.get_loc(fecha)
+    nueva_semana = pos == 0 or idx[pos - 1].isocalendar()[1] != fecha.isocalendar()[1]
+    rebalanceo = any(o["fecha"] == str(fecha.date()) for o in estado.get("operaciones", []))
+    version = str(cfg.get("version") or "4.3")
+    lid = f"{fecha.date()}_v{version}"
+    if (nueva_semana or rebalanceo or not lotes) and not any(l["id"] == lid for l in lotes):
+        orden = combinada.dropna().sort_values(ascending=False)
+        cubos = [("top10", orden.index[:10]), ("retencion_11_20", orden.index[10:20]), ("bottom10", orden.index[-10:])]
+        senales = []
+        for cubo, ts in cubos:
+            for t in ts:
+                if pd.isna(cierres[t].loc[fecha]):
+                    continue
+                senales.append({"ticker": t, "sector": sectores.get(t, "Desconocido"), "cubo": cubo,
+                                "puesto": int(orden.index.get_loc(t)) + 1, "en_cartera": t in estado["posiciones"],
+                                "peso_objetivo": round(float(w.get(t, 0)), 4), "nota": round(float(orden[t]), 4),
+                                "fuentes": {f: (None if pd.isna(notas.at[t, f]) else round(float(notas.at[t, f]), 4))
+                                            for f in ("tendencia", "calidad", "resultados", "valoracion")},
+                                "precio_base": round(float(cierres[t].loc[fecha]), 4),
+                                "evaluacion": {}})
+        lote = {"id": lid, "fecha_senal": str(fecha.date()), "modelo_version": version,
+                "spy_base": round(float(cierres["SPY"].loc[fecha]), 4), "senales": senales}
+        lote["sha256"] = _huella(lote)
+        lotes.append(lote)
+        print(f"Lote sellado {lid}: {len(senales)} senales, sha256 {lote['sha256'][:12]}")
+    alfas = {h: {"top10": [], "bottom10": []} for h in HORIZONTES}
+    maduros = {h: 0 for h in HORIZONTES}
+    rotos = 0
+    for lote in lotes:
+        if _huella(lote) != lote["sha256"]:
+            rotos += 1
+            lote["integridad_ok"] = False
+            continue
+        f0 = pd.Timestamp(lote["fecha_senal"])
+        if f0 not in idx:
+            continue
+        p0 = idx.get_loc(f0)
+        for h in HORIZONTES:
+            if p0 + h >= len(idx):
+                continue
+            maduros[h] += 1
+            f1 = idx[p0 + h]
+            spy = 100 * (float(cierres["SPY"].iloc[p0 + h]) / float(cierres["SPY"].iloc[p0]) - 1)
+            for x in lote["senales"]:
+                ev = x["evaluacion"]
+                if str(h) not in ev and x["ticker"] in cierres.columns:
+                    a0, a1 = cierres[x["ticker"]].iloc[p0], cierres[x["ticker"]].iloc[p0 + h]
+                    if pd.notna(a0) and pd.notna(a1) and a0 > 0:
+                        r = 100 * (float(a1) / float(a0) - 1)
+                        ev[str(h)] = {"fecha": str(f1.date()), "ret": round(r, 2), "spy": round(spy, 2),
+                                      "alfa": round(r - spy, 2)}
+                if str(h) in ev and x["cubo"] in ("top10", "bottom10"):
+                    alfas[h][x["cubo"]].append(ev[str(h)]["alfa"])
+    media = lambda v: round(float(np.mean(v)), 2) if v else None
+    reg["resumen_lotes"] = {
+        "lotes": len(lotes), "maduros": {str(h): maduros[h] for h in HORIZONTES}, "integridad_rota": rotos,
+        "alfa_top10": {str(h): media(alfas[h]["top10"]) for h in HORIZONTES},
+        "acierto_top10_%": {str(h): (round(100 * float(np.mean([a > 0 for a in alfas[h]["top10"]])), 1)
+                                     if alfas[h]["top10"] else None) for h in HORIZONTES},
+        "spread_top_menos_bottom": {str(h): (round(media(alfas[h]["top10"]) - media(alfas[h]["bottom10"]), 2)
+                                             if alfas[h]["top10"] and alfas[h]["bottom10"] else None)
+                                    for h in HORIZONTES}}
+    with open(RUTA_REGISTRO, "w") as f:
+        json.dump(reg, f, indent=1)
+    print(f"Lotes: {reg['resumen_lotes']}")
 
 
 if __name__ == "__main__":
