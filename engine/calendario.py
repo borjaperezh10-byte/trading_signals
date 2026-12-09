@@ -179,7 +179,7 @@ def ipos():
 
 def macro():
     hoy = date.today().isoformat()
-    citas = [{"fecha": f, "evento": "Decisión de tipos de la Fed", "hora": "20:00 (hora de España)"}
+    citas = [{"fecha": f, "evento": "Decisión de tipos de la Fed", "hora": "14:00 en Nueva York (20:00 en España)"}
              for f in FOMC if f >= hoy]
     clave = os.environ.get("FRED_API_KEY")
     if clave:
@@ -189,11 +189,11 @@ def macro():
                                  params={"release_id": rid, "api_key": clave, "file_type": "json",
                                          "realtime_start": hoy, "realtime_end": "9999-12-31",
                                          "include_release_dates_with_no_data": "true",
-                                         "sort_order": "asc", "limit": 10}, timeout=30)
+                                         "sort_order": "asc"}, timeout=30)
                 r.raise_for_status()
                 for d in r.json().get("release_dates", []):
                     if d["date"] >= hoy:
-                        citas.append({"fecha": d["date"], "evento": nombre, "hora": "14:30 (hora de España)"})
+                        citas.append({"fecha": d["date"], "evento": nombre, "hora": "8:30 en Nueva York (14:30 en España)"})
             except Exception as e:
                 print(f"  FRED release {rid} fallo ({type(e).__name__})")
     limite = (date.today() + timedelta(days=IPO_ADELANTE)).isoformat()
