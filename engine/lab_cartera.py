@@ -458,11 +458,33 @@ def main():
     except Exception as e:
         print(f"  quantstats no disponible: {type(e).__name__} {e}")
 
+    # Fase 6: candidatas a v4.4. Misma cartera recomendada (con retencion y
+    # banda), cambiando solo la mezcla de fuentes. Se decide por el DISENYO.
+    print("\n=== FASE 6: MEZCLAS CANDIDATAS (decidir por disenyo 2016-2022) ===")
+    base_pesos = {f: 1 for f in L.PESOS}
+    mezclas = {"actual": base_pesos,
+               "sin_calidad": {f: 1 for f in L.PESOS if f != "calidad"},
+               "calidad_es_rentab_bruta": {**{f: 1 for f in L.PESOS if f != "calidad"},
+                                           "rentabilidad_bruta": 1}}
+    for s_ in L.SOMBRA:
+        mezclas[f"mas_{s_}"] = {**base_pesos, s_: 1}
+    candidatas = {}
+    for nombre_m, pesos_m in mezclas.items():
+        sc_m = {d: L.combinar(ctx["notas"][d].reindex(columns=sorted(set(ctx["notas"][d].columns) | set(pesos_m))),
+                              pesos_m) for d in ctx["notas"]}
+        fila = {}
+        for t in ("disenyo", "validacion", "24m", "largo"):
+            r = simular(tramos[t], cierres_ff, rets, sc_m, cfg[1], cfg[2], cfg[3], None, sectores,
+                        retener=2, banda=0.02)
+            fila[t] = L.metricas(r[0])
+        candidatas[nombre_m] = fila
+        print(f"  {nombre_m:<30} " + " | ".join(f"{t}: {v['cagr']}%/{v['dd']}%" for t, v in fila.items()))
+
     fuentes = analisis_fuentes(todas, ctx["notas"], cierres_ff)
     meses = ultimos_meses(todas, cierres_ff, rets, scores[cfg[0]], cfg, sectores, bench)
 
     salida = {"recomendada": recomendada, "frenos": frenos, "costes_tr": costes_tr,
-              "filtro_credito": filtro_credito, "analisis_fuentes": fuentes,
+              "filtro_credito": filtro_credito, "candidatas": candidatas, "analisis_fuentes": fuentes,
               "ultimos_meses": meses, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,

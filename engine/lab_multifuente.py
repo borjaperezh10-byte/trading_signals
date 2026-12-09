@@ -67,7 +67,7 @@ PESOS = {  # fuentes activas y pesos iniciales; los datos los ajustan despues
 #   directivos (compras de consejeros y altos cargos), estabilidad (baja
 #   volatilidad) y sorpresa_sec (BPA frente al mismo trimestre, SEC).
 SOMBRA = ["directivos", "estabilidad", "sorpresa_sec",
-          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos", "rentabilidad_bruta"]
+          "reaccion_resultados", "maximo_52s", "precio_objetivo", "casas_buenas", "cortos", "rentabilidad_bruta", "inversores_13f"]
 TODAS = list(PESOS) + SOMBRA
 TRAMOS = {
     "24m": ("2024-11-29", "2026-11-30"),
@@ -546,6 +546,125 @@ def cortos_en(df, tickers, fecha, retraso=12):
     return nota(-ult.clip(upper=30)).reindex(tickers)
 
 
+CACHE_13F = os.path.join(DIR, "cache_13f.pkl")
+GESTORES_13F = {   # CIK en EDGAR -> nombre esperado (se comprueba al descargar)
+    "1067983": "Berkshire Hathaway (Buffett)",
+    "1061768": "Baupost (Klarman)",
+    "1079114": "Greenlight (Einhorn)",
+    "1656456": "Appaloosa (Tepper)",
+}
+_13F = {}
+
+
+def _sec_json(url):
+    import requests
+    r = requests.get(url, headers={"User-Agent": UA_SEC}, timeout=60)
+    time.sleep(0.15)
+    r.raise_for_status()
+    return r.json()
+
+
+def _cusip_a_ticker(cusips, previo):
+    """CUSIP -> ticker con OpenFIGI (gratis, sin clave, 25 peticiones/min)."""
+    import requests
+    faltan = [c for c in cusips if c not in previo]
+    for i in range(0, len(faltan), 10):
+        lote = faltan[i:i + 10]
+        try:
+            r = requests.post("https://api.openfigi.com/v3/mapping", timeout=60,
+                              json=[{"idType": "ID_CUSIP", "idValue": c, "exchCode": "US"} for c in lote])
+            res = r.json() if r.status_code == 200 else []
+        except Exception:
+            res = []
+        for c, x in zip(lote, res):
+            datos = (x or {}).get("data") or []
+            previo[c] = datos[0].get("ticker", "").replace("/", "-").replace(".", "-") if datos else None
+        time.sleep(2.6)
+    return previo
+
+
+def cargar_13f(desde="2013-01-01"):
+    """Las 10 mayores posiciones de cada gestor en cada 13F-HR, con su fecha
+    de PRESENTACION (ya incluye los ~45 dias de retraso). Sin opciones."""
+    import xml.etree.ElementTree as ET
+    if "df" in _13F:
+        return _13F["df"]
+    cache = pd.read_pickle(CACHE_13F) if os.path.exists(CACHE_13F) else {"filas": [], "hechos": set(), "cusip": {}}
+    filas, hechos = cache["filas"], cache["hechos"]
+    for cik, nombre in GESTORES_13F.items():
+        try:
+            sub = _sec_json(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json")
+        except Exception as e:
+            print(f"    13F {nombre}: sin datos ({type(e).__name__})")
+            continue
+        print(f"    13F {nombre}: EDGAR dice '{sub.get('name')}'")
+        bloques = [sub["filings"]["recent"]]
+        for f in sub["filings"].get("files", []):
+            try:
+                bloques.append(_sec_json("https://data.sec.gov/submissions/" + f["name"]))
+            except Exception:
+                pass
+        for b in bloques:
+            for forma, acc, fecha in zip(b["form"], b["accessionNumber"], b["filingDate"]):
+                if forma != "13F-HR" or fecha < desde or acc in hechos:
+                    continue
+                base = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{acc.replace('-', '')}"
+                try:
+                    idx = _sec_json(base + "/index.json")
+                    xmls = [x["name"] for x in idx["directory"]["item"]
+                            if x["name"].lower().endswith(".xml") and "primary_doc" not in x["name"].lower()]
+                    if not xmls:
+                        continue
+                    import requests
+                    r = requests.get(f"{base}/{xmls[0]}", headers={"User-Agent": UA_SEC}, timeout=60)
+                    time.sleep(0.15)
+                    raiz = ET.fromstring(r.content)
+                except Exception:
+                    continue
+                pos = {}
+                for it in raiz.iter():
+                    if not it.tag.endswith("infoTable"):
+                        continue
+                    campos = {c.tag.split("}")[-1]: c for c in it.iter()}
+                    if "putCall" in campos and (campos["putCall"].text or "").strip():
+                        continue
+                    cusip = (campos.get("cusip").text or "").strip().upper() if "cusip" in campos else None
+                    try:
+                        valor = float(campos["value"].text)
+                    except (KeyError, TypeError, ValueError):
+                        continue
+                    if cusip:
+                        pos[cusip] = pos.get(cusip, 0) + valor
+                if pos:
+                    total = sum(pos.values())
+                    for c, v in sorted(pos.items(), key=lambda x: -x[1])[:10]:
+                        filas.append({"gestor": nombre, "fecha": pd.Timestamp(fecha), "cusip": c, "peso": v / total})
+                hechos.add(acc)
+    cache["cusip"] = _cusip_a_ticker(sorted({f["cusip"] for f in filas}), cache.get("cusip", {}))
+    cache.update(filas=filas, hechos=hechos)
+    pd.to_pickle(cache, CACHE_13F)
+    df = pd.DataFrame(filas)
+    if len(df):
+        df["ticker"] = df["cusip"].map(cache["cusip"])
+        print(f"    13F: {df['gestor'].nunique()} gestores, {df['fecha'].nunique()} informes, "
+              f"{df['ticker'].notna().mean():.0%} de posiciones con ticker, desde {df['fecha'].min().date()}")
+    _13F["df"] = df
+    return df
+
+
+def inversores_en(df, tickers, fecha):
+    """Suma del peso que tiene cada valor en el ultimo 13F conocido de cada
+    gestor (top 10). Valores fuera de esas carteras = 0."""
+    if df is None or not len(df):
+        return pd.Series(np.nan, index=tickers)
+    v = df[(df["fecha"] <= fecha) & (df["fecha"] > fecha - pd.Timedelta(days=200))].dropna(subset=["ticker"])
+    if v.empty:
+        return pd.Series(np.nan, index=tickers)
+    ult = v[v["fecha"] == v.groupby("gestor")["fecha"].transform("max")]
+    sc = ult.groupby("ticker")["peso"].sum().reindex(tickers).fillna(0.0)
+    return nota(sc).reindex(tickers)
+
+
 _EVENTOS_CASAS = {}
 
 
@@ -689,6 +808,7 @@ def notas_en(fecha, cierres, mascara, sec, ins, yh):
     notas["precio_objetivo"] = objetivo_en(yh, elegibles, fecha)
     notas["casas_buenas"] = casas_en(eventos_casas(yh, cierres), elegibles, fecha)
     notas["cortos"] = cortos_en(cargar_cortos(list(cierres.columns)), elegibles, fecha)
+    notas["inversores_13f"] = inversores_en(cargar_13f(), elegibles, fecha)
     return notas, cob
 
 

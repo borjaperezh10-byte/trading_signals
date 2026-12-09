@@ -58,6 +58,7 @@ FRASES = {  # (a favor, en contra) por fuente
     "casas_buenas": ("casas de análisis con buen historial la mejoran", "casas de análisis con buen historial la empeoran"),
     "cortos": ("pocas apuestas bajistas contra ella", "muchas apuestas bajistas contra ella"),
     "rentabilidad_bruta": ("margen bruto alto sobre sus activos", "margen bruto bajo sobre sus activos"),
+    "inversores_13f": ("entre las mayores posiciones de Buffett, Klarman, Einhorn o Tepper", "fuera de las carteras de los grandes inversores value"),
 }
 
 

@@ -52,6 +52,13 @@ jobs:
           restore-keys: |
             fuentes-v2-
 
+      - name: Recuperar caché 13F
+        uses: actions/cache@v4
+        with:
+          path: engine/cache_13f.pkl
+          key: trecef-v1-${{ github.run_id }}
+          restore-keys: |
+            trecef-v1-
       - name: Ejecutar el laboratorio
         working-directory: engine
         env:
