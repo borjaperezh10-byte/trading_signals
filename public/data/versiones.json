@@ -173,7 +173,59 @@
     "cagr": 15.5,
     "dd": -34.8
    },
-   "veredicto": "Cumple el criterio en 2023-2026 y en los últimos 24 meses: gana algo más que el SPY con bastante menos caída. En 2016-2026 gana más pero cae un punto más. Falta confirmarlo con la cartera fantasma. Frente a la v4.2: gana menos en 2, 5 y 10 años, pero gana más en el último año y cae mucho menos (−11,6 % frente a −18,5 % en 2 años). Es la única que bate al SPY con menos caída en 1, 2 y 5 años, que es tu criterio, así que se mantiene la 4.3. Si la cartera fantasma no lo confirma, la alternativa es volver a la 4.2."
+   "veredicto": "Cumple el criterio en 2023-2026 y en los últimos 24 meses: gana algo más que el SPY con bastante menos caída. En 2016-2026 gana más pero cae un punto más. Falta confirmarlo con la cartera fantasma. Frente a la v4.2: gana menos en 2, 5 y 10 años, pero gana más en el último año y cae mucho menos (−11,6 % frente a −18,5 % en 2 años). Es la única que bate al SPY con menos caída en 1, 2 y 5 años, que es tu criterio, así que se mantiene la 4.3. Si la cartera fantasma no lo confirma, la alternativa es volver a la 4.2. Auditoría del 9-dic-2026: resiste las pruebas de datos, azar y Deflated Sharpe; se congela sin cambios hasta junio de 2027.",
+   "ensayos_acumulados": 360,
+   "auditoria": {
+    "fecha": "2026-12-09",
+    "resultado": "Se mantiene la v4.3 sin cambios (no hizo falta sanear datos, así que no hay v4.3.1). Congelada hasta el 7-jun-2027.",
+    "filas": [
+     {
+      "fase": "1A Deslistadas",
+      "estado": "GO",
+      "detalle": "Solo 2 valores en cartera dejaron de cotizar y ambos fueron compras (Catalent, Discover), no quiebras. SVB y First Republic no tienen precio en ninguna fuente gratuita; Signature sí y el modelo nunca la puso entre las 300 primeras."
+     },
+     {
+      "fase": "1B Recomendaciones de Yahoo",
+      "estado": "GO",
+      "detalle": "Cobertura 75 % en 2016 frente a 95 % hoy; con un día de retraso no cambia; sin ellas la caída 2023-26 empeora a −21,5 %. Se mantienen."
+     },
+     {
+      "fase": "Datos erróneos de Yahoo",
+      "estado": "GO",
+      "detalle": "14 picos de un día que se deshacen; ninguno con el valor en cartera. Limpiarlos no cambia el resultado."
+     },
+     {
+      "fase": "2A 300 carteras al azar",
+      "estado": "GO",
+      "detalle": "Percentil Calmar/Sharpe: 100/95 en 2023-26, 98/97 en 2016-26 (azar con rotación parecida, 58 % frente a 65 %)."
+     },
+     {
+      "fase": "2B Deflated Sharpe",
+      "estado": "GO",
+      "detalle": "93,8 % en 2023-26 y 93,1 % en 2016-26 con 360 ensayos (≈69 independientes). Por debajo del 95 %: no se ajusta nada más sobre 2023-26."
+     },
+     {
+      "fase": "3 PEAD con volumen (8-K)",
+      "estado": "RECHAZADA",
+      "detalle": "Ninguna variante mejora a la v4.3 ni en 2016-22 (IC negativo). La elegida en diseño (puerta suave) se destapó una vez en 2023-26: 12,7 %/−23,3 % frente a 20,3 %/−12,0 %."
+     },
+     {
+      "fase": "Stops por volatilidad",
+      "estado": "RECHAZADA",
+      "detalle": "Mejoran la caída en 2016-22 pero recortan mucho la rentabilidad en 2023-26 (k=4: 10,1 %/−16,9 %)."
+     },
+     {
+      "fase": "4 IRPF frente a fondo indexado",
+      "estado": "ALERTA",
+      "detalle": "Ventaja neta en el bolsillo: +3,6 pt/año (2 años), +3,2 (5 años), +0,1 (2023-26, con 7 puntos menos de caída) y −0,1 (10 años)."
+     },
+     {
+      "fase": "5 Dinero real",
+      "estado": "NO TODAVÍA",
+      "detalle": "Nada antes del rebalanceo de junio de 2027: hacen falta 6 rebalanceos en vivo."
+     }
+    ]
+   }
   }
  ]
 }
