@@ -97,7 +97,18 @@ def refrescar_cache(ruta):
             os.remove(ruta)
 
 
+# Congelacion (Borja, 2026-12-09): la v4.3 no se toca hasta el rebalanceo de
+# junio de 2027. Aunque un laboratorio recomiende otra cosa, se usa esta.
+CONGELADA_HASTA = "2027-06-07"
+CONFIG_CONGELADA = {"notas": "iguales", "n": 10, "reparto": "inv_vol", "tope": 0.3,
+                    "etiqueta": "igual|n10|inv_vol|sect30|sinvol", "retener": 2, "banda": 0.02,
+                    "version": "4.3", "supera_criterio": True}
+
+
 def leer_lab():
+    if str(datetime.now(timezone.utc).date()) < CONGELADA_HASTA:
+        cfg = dict(CONFIG_CONGELADA, congelada_hasta=CONGELADA_HASTA)
+        return {f: 1 / len(L.PESOS) for f in L.PESOS}, cfg
     pesos, cfg = None, dict(CONFIG_DEFECTO)
     if os.path.exists(RUTA_LAB):
         lab = json.load(open(RUTA_LAB))

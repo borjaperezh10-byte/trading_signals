@@ -1,0 +1,1265 @@
+{
+ "generado": "2026-12-09T15:31:38.791019+00:00",
+ "spy": {
+  "24m": {
+   "total": 24.4,
+   "cagr": 11.5,
+   "dd": -18.8,
+   "sharpe": 0.72
+  },
+  "disenyo": {
+   "total": 112.8,
+   "cagr": 11.4,
+   "dd": -33.7,
+   "sharpe": 0.66
+  },
+  "validacion": {
+   "total": 100.9,
+   "cagr": 19.5,
+   "dd": -18.8,
+   "sharpe": 1.24
+  },
+  "largo": {
+   "total": 327.5,
+   "cagr": 14.2,
+   "dd": -33.7,
+   "sharpe": 0.84
+  }
+ },
+ "carcasa": {
+  "n": 10,
+  "reparto": "inv_vol",
+  "tope": 0.3,
+  "retener": 2,
+  "banda": 0.02
+ },
+ "test1": {
+  "deslistadas": [
+   {
+    "ticker": "ABC",
+    "salida_sp500": "2023-08-25",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "ADS",
+    "salida_sp500": "2020-05-22",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "ANSS",
+    "salida_sp500": "2025-07-09",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "ANTM",
+    "salida_sp500": "2022-06-21",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "APC",
+    "salida_sp500": "2019-08-08",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "BBBY",
+    "salida_sp500": "2017-07-25",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "BHGE",
+    "salida_sp500": "2019-10-03",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "BK",
+    "salida_sp500": "2026-05-07",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "BLL",
+    "salida_sp500": "2022-04-11",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "BRCM",
+    "salida_sp500": "2016-01-26",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "CBS",
+    "salida_sp500": "2019-11-21",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "CCE",
+    "salida_sp500": "2016-05-24",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "CDAY",
+    "salida_sp500": "2023-12-18",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "COG",
+    "salida_sp500": "2021-09-20",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "CSRA",
+    "salida_sp500": "2018-04-02",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "CTL",
+    "salida_sp500": "2020-06-22",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "DISCA",
+    "salida_sp500": "2022-04-04",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "ENDP",
+    "salida_sp500": "2017-03-01",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "EQR",
+    "salida_sp500": "2026-08-05",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "ESV",
+    "salida_sp500": "2016-03-29",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "FBHS",
+    "salida_sp500": "2022-11-08",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "FI",
+    "salida_sp500": "2025-11-04",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "FLT",
+    "salida_sp500": "2024-03-18",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "FRC",
+    "salida_sp500": "2023-03-20",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "GPS",
+    "salida_sp500": "2022-01-10",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "HFC",
+    "salida_sp500": "2021-05-14",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "HRS",
+    "salida_sp500": "2019-04-02",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "IGT",
+    "salida_sp500": "2014-06-19",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "JEC",
+    "salida_sp500": "2019-12-09",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "KORS",
+    "salida_sp500": "2018-09-18",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "LIFE",
+    "salida_sp500": "2014-01-22",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "MMC",
+    "salida_sp500": "2025-12-22",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "MNK",
+    "salida_sp500": "2017-07-25",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "NFX",
+    "salida_sp500": "2019-01-18",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "NLOK",
+    "salida_sp500": "2022-11-01",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "PCP",
+    "salida_sp500": "2016-01-26",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "PEAK",
+    "salida_sp500": "2024-02-01",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "PKI",
+    "salida_sp500": "2023-05-04",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "PSKY",
+    "salida_sp500": "2026-08-18",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "RE",
+    "salida_sp500": "2023-06-20",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "SATS",
+    "salida_sp500": "2026-06-22",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "SIVB",
+    "salida_sp500": "2023-01-04",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "SPLS",
+    "salida_sp500": "2017-09-12",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "SYMC",
+    "salida_sp500": "2019-10-18",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "TMK",
+    "salida_sp500": "2019-07-15",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "UTX",
+    "salida_sp500": "2020-03-03",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "VYLR",
+    "salida_sp500": null,
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "WIN",
+    "salida_sp500": "2015-03-31",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "WLTW",
+    "salida_sp500": "2021-12-20",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "WRK",
+    "salida_sp500": "2024-06-24",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   },
+   {
+    "ticker": "WYND",
+    "salida_sp500": "2018-05-24",
+    "recuperada": null,
+    "sin_precio": true,
+    "meses_en_cartera": 0,
+    "ultimo_mes_en_cartera": null,
+    "mejor_puesto_ultimo_ano": null
+   }
+  ],
+  "n_descartes_tiingo": 51,
+  "n_sin_precio_final": 51,
+  "recuperadas": {},
+  "series_sospechosas": [
+   {
+    "ticker": "IR",
+    "motivo": [
+     "hueco_26%"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "FOXA",
+    "motivo": [
+     "hueco_40%"
+    ],
+    "meses_en_cartera": 7
+   },
+   {
+    "ticker": "SNDK",
+    "motivo": [
+     "hueco_69%"
+    ],
+    "meses_en_cartera": 2
+   },
+   {
+    "ticker": "KDP",
+    "motivo": [
+     "salto_92%_2022-06-21"
+    ],
+    "meses_en_cartera": 9
+   },
+   {
+    "ticker": "DHR",
+    "motivo": [
+     "salto_61%_2016-07-05"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "EQT",
+    "motivo": [
+     "salto_127%_2022-10-03"
+    ],
+    "meses_en_cartera": 2
+   },
+   {
+    "ticker": "MRNA",
+    "motivo": [
+     "salto_176%_2026-08-19"
+    ],
+    "meses_en_cartera": 5
+   },
+   {
+    "ticker": "FOX",
+    "motivo": [
+     "precio_empieza_tarde",
+     "hueco_31%"
+    ],
+    "meses_en_cartera": 15
+   },
+   {
+    "ticker": "PARA",
+    "motivo": [
+     "salto_97%_2024-09-20"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "DXC",
+    "motivo": [
+     "salto_125%_2017-04-04"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "FSLR",
+    "motivo": [
+     "salto_392%_2022-12-19"
+    ],
+    "meses_en_cartera": 1
+   },
+   {
+    "ticker": "DOW",
+    "motivo": [
+     "hueco_32%"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "JBL",
+    "motivo": [
+     "salto_585%_2023-12-18"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "PCG",
+    "motivo": [
+     "salto_106%_2022-10-03"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "HAR",
+    "motivo": [
+     "hueco_62%"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "ARNC",
+    "motivo": [
+     "hueco_99%"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "LLTC",
+    "motivo": [
+     "hueco_62%"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "GMCR",
+    "motivo": [
+     "salto_71%_2015-12-07"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "CVC",
+    "motivo": [
+     "hueco_83%"
+    ],
+    "meses_en_cartera": 0
+   },
+   {
+    "ticker": "HOT",
+    "motivo": [
+     "hueco_73%"
+    ],
+    "meses_en_cartera": 0
+   }
+  ],
+  "sospechosas_en_cartera": [
+   {
+    "ticker": "FOXA",
+    "motivo": [
+     "hueco_40%"
+    ],
+    "meses_en_cartera": 7
+   },
+   {
+    "ticker": "SNDK",
+    "motivo": [
+     "hueco_69%"
+    ],
+    "meses_en_cartera": 2
+   },
+   {
+    "ticker": "KDP",
+    "motivo": [
+     "salto_92%_2022-06-21"
+    ],
+    "meses_en_cartera": 9
+   },
+   {
+    "ticker": "EQT",
+    "motivo": [
+     "salto_127%_2022-10-03"
+    ],
+    "meses_en_cartera": 2
+   },
+   {
+    "ticker": "MRNA",
+    "motivo": [
+     "salto_176%_2026-08-19"
+    ],
+    "meses_en_cartera": 5
+   },
+   {
+    "ticker": "FOX",
+    "motivo": [
+     "precio_empieza_tarde",
+     "hueco_31%"
+    ],
+    "meses_en_cartera": 15
+   },
+   {
+    "ticker": "FSLR",
+    "motivo": [
+     "salto_392%_2022-12-19"
+    ],
+    "meses_en_cartera": 1
+   }
+  ]
+ },
+ "test2": {
+  "publicada_v43": {
+   "24m": {
+    "total": 36.4,
+    "cagr": 16.8,
+    "dd": -13.0,
+    "sharpe": 1.07,
+    "calmar": 1.29
+   },
+   "disenyo": {
+    "total": 133.5,
+    "cagr": 12.9,
+    "dd": -34.8,
+    "sharpe": 0.69,
+    "calmar": 0.37
+   },
+   "validacion": {
+    "total": 106.0,
+    "cagr": 20.3,
+    "dd": -12.0,
+    "sharpe": 1.22,
+    "calmar": 1.69
+   },
+   "largo": {
+    "total": 382.6,
+    "cagr": 15.5,
+    "dd": -34.8,
+    "sharpe": 0.85,
+    "calmar": 0.45
+   }
+  },
+  "con_recuperadas": {
+   "24m": {
+    "total": 36.4,
+    "cagr": 16.8,
+    "dd": -13.0,
+    "sharpe": 1.07,
+    "calmar": 1.29
+   },
+   "disenyo": {
+    "total": 133.5,
+    "cagr": 12.9,
+    "dd": -34.8,
+    "sharpe": 0.69,
+    "calmar": 0.37
+   },
+   "validacion": {
+    "total": 106.0,
+    "cagr": 20.3,
+    "dd": -12.0,
+    "sharpe": 1.22,
+    "calmar": 1.69
+   },
+   "largo": {
+    "total": 382.6,
+    "cagr": 15.5,
+    "dd": -34.8,
+    "sharpe": 0.85,
+    "calmar": 0.45
+   }
+  },
+  "con_recuperadas_pen35": {
+   "24m": {
+    "total": 22.2,
+    "cagr": 10.5,
+    "dd": -15.3,
+    "sharpe": 0.68,
+    "calmar": 0.69
+   },
+   "disenyo": {
+    "total": 133.5,
+    "cagr": 12.9,
+    "dd": -34.8,
+    "sharpe": 0.69,
+    "calmar": 0.37
+   },
+   "validacion": {
+    "total": 84.9,
+    "cagr": 17.0,
+    "dd": -15.1,
+    "sharpe": 1.02,
+    "calmar": 1.13
+   },
+   "largo": {
+    "total": 333.4,
+    "cagr": 14.4,
+    "dd": -34.8,
+    "sharpe": 0.79,
+    "calmar": 0.41
+   }
+  },
+  "con_recuperadas_pen50": {
+   "24m": {
+    "total": 16.6,
+    "cagr": 8.0,
+    "dd": -18.7,
+    "sharpe": 0.52,
+    "calmar": 0.43
+   },
+   "disenyo": {
+    "total": 133.5,
+    "cagr": 12.9,
+    "dd": -34.8,
+    "sharpe": 0.69,
+    "calmar": 0.37
+   },
+   "validacion": {
+    "total": 75.4,
+    "cagr": 15.4,
+    "dd": -18.2,
+    "sharpe": 0.92,
+    "calmar": 0.85
+   },
+   "largo": {
+    "total": 311.1,
+    "cagr": 13.8,
+    "dd": -34.8,
+    "sharpe": 0.76,
+    "calmar": 0.4
+   }
+  },
+  "crisis_2023": {
+   "SIVB": {
+    "tiene_precio": false,
+    "fuente": null,
+    "puestos": {
+     "2022-10-31": null,
+     "2022-11-30": null,
+     "2022-12-30": null,
+     "2023-01-31": null,
+     "2023-02-28": null,
+     "2023-03-31": null,
+     "2023-04-28": null,
+     "2023-05-31": null,
+     "2023-06-30": null
+    },
+    "en_cartera": []
+   },
+   "FRC": {
+    "tiene_precio": false,
+    "fuente": null,
+    "puestos": {
+     "2022-10-31": null,
+     "2022-11-30": null,
+     "2022-12-30": null,
+     "2023-01-31": null,
+     "2023-02-28": null,
+     "2023-03-31": null,
+     "2023-04-28": null,
+     "2023-05-31": null,
+     "2023-06-30": null
+    },
+    "en_cartera": []
+   },
+   "SBNY": {
+    "tiene_precio": true,
+    "fuente": "yahoo/tiingo",
+    "puestos": {
+     "2022-10-31": null,
+     "2022-11-30": null,
+     "2022-12-30": null,
+     "2023-01-31": null,
+     "2023-02-28": null,
+     "2023-03-31": null,
+     "2023-04-28": null,
+     "2023-05-31": null,
+     "2023-06-30": null
+    },
+    "en_cartera": []
+   },
+   "LUMN": {
+    "tiene_precio": true,
+    "fuente": "yahoo/tiingo",
+    "puestos": {
+     "2022-10-31": 401,
+     "2022-11-30": 449,
+     "2022-12-30": 452,
+     "2023-01-31": 425,
+     "2023-02-28": 300,
+     "2023-03-31": null,
+     "2023-04-28": null,
+     "2023-05-31": null,
+     "2023-06-30": null
+    },
+    "en_cartera": []
+   },
+   "PARA": {
+    "tiene_precio": true,
+    "fuente": "yahoo/tiingo",
+    "puestos": {
+     "2022-10-31": 136,
+     "2022-11-30": 266,
+     "2022-12-30": 230,
+     "2023-01-31": 180,
+     "2023-02-28": 215,
+     "2023-03-31": 129,
+     "2023-04-28": 146,
+     "2023-05-31": 65,
+     "2023-06-30": 133
+    },
+    "en_cartera": []
+   },
+   "WBA": {
+    "tiene_precio": true,
+    "fuente": "yahoo/tiingo",
+    "puestos": {
+     "2022-10-31": 392,
+     "2022-11-30": 269,
+     "2022-12-30": 317,
+     "2023-01-31": 421,
+     "2023-02-28": 410,
+     "2023-03-31": 417,
+     "2023-04-28": 359,
+     "2023-05-31": 397,
+     "2023-06-30": 408
+    },
+    "en_cartera": []
+   }
+  }
+ },
+ "test3": {
+  "cobertura_anual": {
+   "2015": {
+    "rat_%": 73.7,
+    "sor_%": 87.2,
+    "eventos": 1231.0,
+    "sin_from_%": 69.5
+   },
+   "2016": {
+    "rat_%": 74.8,
+    "sor_%": 87.0,
+    "eventos": 1506.2,
+    "sin_from_%": 67.2
+   },
+   "2017": {
+    "rat_%": 70.4,
+    "sor_%": 87.9,
+    "eventos": 1066.2,
+    "sin_from_%": 51.9
+   },
+   "2018": {
+    "rat_%": 80.2,
+    "sor_%": 89.7,
+    "eventos": 1776.9,
+    "sin_from_%": 15.1
+   },
+   "2019": {
+    "rat_%": 80.1,
+    "sor_%": 91.2,
+    "eventos": 1651.8,
+    "sin_from_%": 48.2
+   },
+   "2020": {
+    "rat_%": 86.6,
+    "sor_%": 93.0,
+    "eventos": 3184.5,
+    "sin_from_%": 73.0
+   },
+   "2021": {
+    "rat_%": 87.2,
+    "sor_%": 94.7,
+    "eventos": 2559.7,
+    "sin_from_%": 70.5
+   },
+   "2022": {
+    "rat_%": 91.8,
+    "sor_%": 96.1,
+    "eventos": 3623.7,
+    "sin_from_%": 74.9
+   },
+   "2023": {
+    "rat_%": 94.5,
+    "sor_%": 97.6,
+    "eventos": 4508.5,
+    "sin_from_%": 40.8
+   },
+   "2024": {
+    "rat_%": 95.3,
+    "sor_%": 97.8,
+    "eventos": 4872.2,
+    "sin_from_%": 5.3
+   },
+   "2025": {
+    "rat_%": 96.3,
+    "sor_%": 98.0,
+    "eventos": 5136.1,
+    "sin_from_%": 3.9
+   },
+   "2026": {
+    "rat_%": 98.4,
+    "sor_%": 98.0,
+    "eventos": 5721.7,
+    "sin_from_%": 3.4
+   }
+  },
+  "cobertura_rat_2016_19": 76.4,
+  "cobertura_rat_2024_26": 96.7,
+  "sesgo_cobertura": false,
+  "ic_recomendaciones": {
+   "retraso_0d": {
+    "disenyo": {
+     "ic": -0.0004,
+     "t": -0.05
+    },
+    "validacion": {
+     "ic": -0.0088,
+     "t": -0.99
+    },
+    "24m": {
+     "ic": -0.0097,
+     "t": -0.68
+    }
+   },
+   "retraso_1d": {
+    "disenyo": {
+     "ic": -0.0011,
+     "t": -0.13
+    },
+    "validacion": {
+     "ic": -0.0096,
+     "t": -1.05
+    },
+    "24m": {
+     "ic": -0.0095,
+     "t": -0.65
+    }
+   }
+  }
+ },
+ "test4": {
+  "A_v43_actual": {
+   "disenyo": {
+    "total": 133.5,
+    "cagr": 12.9,
+    "dd": -34.8,
+    "sharpe": 0.69,
+    "calmar": 0.37,
+    "ic": -0.0015,
+    "t": -0.09
+   },
+   "validacion": {
+    "total": 106.0,
+    "cagr": 20.3,
+    "dd": -12.0,
+    "sharpe": 1.22,
+    "calmar": 1.69,
+    "ic": 0.0099,
+    "t": 0.52
+   },
+   "24m": {
+    "total": 36.4,
+    "cagr": 16.8,
+    "dd": -13.0,
+    "sharpe": 1.07,
+    "calmar": 1.29,
+    "ic": 0.0216,
+    "t": 0.92
+   },
+   "largo": {
+    "total": 382.6,
+    "cagr": 15.5,
+    "dd": -34.8,
+    "sharpe": 0.85,
+    "calmar": 0.45,
+    "ic": 0.0026,
+    "t": 0.21
+   }
+  },
+  "B_solo_sorpresa_yahoo": {
+   "disenyo": {
+    "total": 129.8,
+    "cagr": 12.6,
+    "dd": -38.9,
+    "sharpe": 0.68,
+    "calmar": 0.32,
+    "ic": 0.0012,
+    "t": 0.08
+   },
+   "validacion": {
+    "total": 70.3,
+    "cagr": 14.6,
+    "dd": -21.5,
+    "sharpe": 0.86,
+    "calmar": 0.68,
+    "ic": 0.0146,
+    "t": 0.79
+   },
+   "24m": {
+    "total": 32.6,
+    "cagr": 15.1,
+    "dd": -20.2,
+    "sharpe": 0.89,
+    "calmar": 0.75,
+    "ic": 0.031,
+    "t": 1.4
+   },
+   "largo": {
+    "total": 301.4,
+    "cagr": 13.6,
+    "dd": -38.9,
+    "sharpe": 0.75,
+    "calmar": 0.35,
+    "ic": 0.006,
+    "t": 0.52
+   }
+  },
+  "C_solo_recomendaciones_yahoo": {
+   "disenyo": {
+    "total": 122.9,
+    "cagr": 12.1,
+    "dd": -35.6,
+    "sharpe": 0.67,
+    "calmar": 0.34,
+    "ic": -0.0007,
+    "t": -0.04
+   },
+   "validacion": {
+    "total": 114.6,
+    "cagr": 21.5,
+    "dd": -12.0,
+    "sharpe": 1.3,
+    "calmar": 1.79,
+    "ic": 0.0033,
+    "t": 0.19
+   },
+   "24m": {
+    "total": 43.6,
+    "cagr": 19.8,
+    "dd": -12.0,
+    "sharpe": 1.17,
+    "calmar": 1.65,
+    "ic": 0.0067,
+    "t": 0.31
+   },
+   "largo": {
+    "total": 388.6,
+    "cagr": 15.6,
+    "dd": -35.6,
+    "sharpe": 0.87,
+    "calmar": 0.44,
+    "ic": 0.0007,
+    "t": 0.06
+   }
+  },
+  "D_tres_fuentes": {
+   "disenyo": {
+    "total": 91.7,
+    "cagr": 9.7,
+    "dd": -35.0,
+    "sharpe": 0.55,
+    "calmar": 0.28,
+    "ic": -0.0026,
+    "t": -0.14
+   },
+   "validacion": {
+    "total": 103.6,
+    "cagr": 19.9,
+    "dd": -20.4,
+    "sharpe": 1.14,
+    "calmar": 0.98,
+    "ic": 0.011,
+    "t": 0.56
+   },
+   "24m": {
+    "total": 33.4,
+    "cagr": 15.5,
+    "dd": -18.2,
+    "sharpe": 0.93,
+    "calmar": 0.85,
+    "ic": 0.0164,
+    "t": 0.65
+   },
+   "largo": {
+    "total": 276.4,
+    "cagr": 12.9,
+    "dd": -35.0,
+    "sharpe": 0.72,
+    "calmar": 0.37,
+    "ic": 0.0023,
+    "t": 0.16
+   }
+  },
+  "E_sorpresa_sec": {
+   "disenyo": {
+    "total": 127.0,
+    "cagr": 12.4,
+    "dd": -35.3,
+    "sharpe": 0.67,
+    "calmar": 0.35,
+    "ic": -0.0026,
+    "t": -0.15
+   },
+   "validacion": {
+    "total": 107.0,
+    "cagr": 20.4,
+    "dd": -21.7,
+    "sharpe": 1.11,
+    "calmar": 0.94,
+    "ic": 0.0106,
+    "t": 0.53
+   },
+   "24m": {
+    "total": 17.3,
+    "cagr": 8.3,
+    "dd": -21.9,
+    "sharpe": 0.51,
+    "calmar": 0.38,
+    "ic": 0.0095,
+    "t": 0.4
+   },
+   "largo": {
+    "total": 358.8,
+    "cagr": 15.0,
+    "dd": -35.3,
+    "sharpe": 0.8,
+    "calmar": 0.42,
+    "ic": 0.0022,
+    "t": 0.16
+   }
+  },
+  "F_recomendaciones_retraso_1d": {
+   "disenyo": {
+    "total": 126.6,
+    "cagr": 12.4,
+    "dd": -33.7,
+    "sharpe": 0.68,
+    "calmar": 0.37,
+    "ic": -0.0018,
+    "t": -0.11
+   },
+   "validacion": {
+    "total": 106.0,
+    "cagr": 20.3,
+    "dd": -12.3,
+    "sharpe": 1.23,
+    "calmar": 1.65,
+    "ic": 0.0097,
+    "t": 0.51
+   },
+   "24m": {
+    "total": 36.5,
+    "cagr": 16.8,
+    "dd": -13.7,
+    "sharpe": 1.06,
+    "calmar": 1.23,
+    "ic": 0.0216,
+    "t": 0.92
+   },
+   "largo": {
+    "total": 364.0,
+    "cagr": 15.1,
+    "dd": -33.7,
+    "sharpe": 0.84,
+    "calmar": 0.45,
+    "ic": 0.0024,
+    "t": 0.19
+   }
+  }
+ },
+ "matriz": {
+  "reglas": {
+   "yahoo_aporta_poco": false,
+   "fuga_por_cobertura": false,
+   "punto_ciego_quiebras": false,
+   "resiste": false
+  },
+  "veredicto": "Resultado mixto: revisar a mano antes de tocar nada."
+ }
+}

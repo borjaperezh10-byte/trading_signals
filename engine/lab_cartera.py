@@ -633,11 +633,30 @@ def main():
     print("  Carcasa al azar (misma construccion, notas aleatorias), mediana de 100: " + " | ".join(
         f"{t}: {v['cagr_mediana']}%/{v['dd_mediana']}%" for t, v in resumen_c.items()))
 
+    # Fase 10: lo que queda en el bolsillo de un residente en Espana
+    print("\n=== FASE 10: DESPUES DE IRPF (FIFO en EUR) FRENTE A UN FONDO INDEXADO ===")
+    try:
+        import fiscalidad_espana as FE
+        fiscal = FE.comparar(todas, cierres_ff, rets, scores[cfg[0]], sectores, bench, elegir)
+        r_chk = simular(tramos["validacion"], cierres_ff, rets, scores[cfg[0]], cfg[1], cfg[2], cfg[3], None,
+                        sectores, retener=2, banda=0.02)
+        m_chk = FE.simular_neto(tramos["validacion"], cierres_ff, rets, scores[cfg[0]], sectores,
+                                FE.cambio_eurusd()[0], elegir)
+        c = m_chk["curva_bruta"]
+        fiscal["control_replica"] = {"simular_cagr_usd": L.metricas(r_chk[0])["cagr"],
+                                     "replica_bruta_cagr_eur": L.metricas(c)["cagr"]}
+        print(f"  Control: motor normal {fiscal['control_replica']['simular_cagr_usd']}% USD | replica con "
+              f"acciones {fiscal['control_replica']['replica_bruta_cagr_eur']}% EUR antes de impuestos")
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        fiscal = {"error": f"{type(e).__name__}: {e}"}
+
     fuentes = analisis_fuentes(todas, ctx["notas"], cierres_ff)
     meses = ultimos_meses(todas, cierres_ff, rets, scores[cfg[0]], cfg, sectores, bench)
 
     salida = {"recomendada": recomendada, "frenos": frenos, "costes_tr": costes_tr,
-              "filtro_credito": filtro_credito, "candidatas": candidatas, "stops_atr": stops, "auditoria": auditoria, "analisis_fuentes": fuentes,
+              "filtro_credito": filtro_credito, "candidatas": candidatas, "stops_atr": stops, "auditoria": auditoria, "fiscal_espana": fiscal, "analisis_fuentes": fuentes,
               "ultimos_meses": meses, "generado": pd.Timestamp.now(tz="UTC").isoformat(),
               "disenyo": {k: v[1] for k, v in dis.items()},
               "finalistas": finalistas, "resultados": res, "referencias": refs,

@@ -487,10 +487,6 @@ def main():
     print("  v4.3 con precios limpios: " + " | ".join(f"{k}: {m['cagr']}%/{m['dd']}%" for k, m in t6.items()))
     out["test6_picos"] = {"lista": lista_out, "v43_precios_limpios": t6}
 
-    # ---------------- Test 7: impuestos para un residente en Espana ----------------
-    print("\n=== TEST 7: DESPUES DE IMPUESTOS (residente en Espana) ===")
-    out["test7_fiscal"] = fiscal(tramos, base, ctx, bench)
-
     # ---------------- Matriz de decision ----------------
     A, B, Cc = t4["A_v43_actual"], t4["B_solo_sorpresa_yahoo"], t4["C_solo_recomendaciones_yahoo"]
     peor = t2["con_recuperadas_pen35"]["validacion"]

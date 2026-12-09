@@ -12,5 +12,357 @@
   }
  },
  "actualizado": "2026-12-09T15:21:32.991462+00:00",
- "deciles": {}
+ "deciles": {},
+ "lotes": [
+  {
+   "id": "2026-12-08_v4.3",
+   "fecha_senal": "2026-12-08",
+   "modelo_version": "4.3",
+   "spy_base": 724.36,
+   "senales": [
+    {
+     "ticker": "APA",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 1,
+     "en_cartera": true,
+     "peso_objetivo": 0.069,
+     "nota": 0.619,
+     "fuentes": {
+      "tendencia": 0.86,
+      "calidad": 0.3,
+      "resultados": 0.38,
+      "valoracion": 0.94
+     },
+     "precio_base": 44.69,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "CVX",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 2,
+     "en_cartera": true,
+     "peso_objetivo": 0.121,
+     "nota": 0.526,
+     "fuentes": {
+      "tendencia": 0.95,
+      "calidad": 0.6,
+      "resultados": 0.53,
+      "valoracion": 0.02
+     },
+     "precio_base": 212.45,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "OXY",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 3,
+     "en_cartera": true,
+     "peso_objetivo": 0.089,
+     "nota": 0.515,
+     "fuentes": {
+      "tendencia": -0.25,
+      "calidad": 0.6,
+      "resultados": 0.81,
+      "valoracion": 0.91
+     },
+     "precio_base": 54.42,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "ABNB",
+     "sector": "Consumer Cyclical",
+     "cubo": "top10",
+     "puesto": 4,
+     "en_cartera": true,
+     "peso_objetivo": 0.067,
+     "nota": 0.507,
+     "fuentes": {
+      "tendencia": 0.78,
+      "calidad": 0.54,
+      "resultados": 0.71,
+      "valoracion": null
+     },
+     "precio_base": 185.76,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "TGT",
+     "sector": "Consumer Defensive",
+     "cubo": "top10",
+     "puesto": 5,
+     "en_cartera": true,
+     "peso_objetivo": 0.091,
+     "nota": 0.504,
+     "fuentes": {
+      "tendencia": 0.98,
+      "calidad": -0.1,
+      "resultados": 0.8,
+      "valoracion": 0.33
+     },
+     "precio_base": 173.68,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "EOG",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 6,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.504,
+     "fuentes": {
+      "tendencia": 0.69,
+      "calidad": 0.45,
+      "resultados": 0.17,
+      "valoracion": 0.7
+     },
+     "precio_base": 149.72,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "ALL",
+     "sector": "Financial Services",
+     "cubo": "top10",
+     "puesto": 7,
+     "en_cartera": true,
+     "peso_objetivo": 0.107,
+     "nota": 0.479,
+     "fuentes": {
+      "tendencia": 0.65,
+      "calidad": -0.47,
+      "resultados": 0.83,
+      "valoracion": 0.9
+     },
+     "precio_base": 266.73,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "VTRS",
+     "sector": "Healthcare",
+     "cubo": "top10",
+     "puesto": 8,
+     "en_cartera": true,
+     "peso_objetivo": 0.105,
+     "nota": 0.467,
+     "fuentes": {
+      "tendencia": 1.0,
+      "calidad": 0.09,
+      "resultados": 0.24,
+      "valoracion": 0.54
+     },
+     "precio_base": 20.21,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "TRV",
+     "sector": "Financial Services",
+     "cubo": "top10",
+     "puesto": 9,
+     "en_cartera": true,
+     "peso_objetivo": 0.149,
+     "nota": 0.431,
+     "fuentes": {
+      "tendencia": 0.96,
+      "calidad": -0.36,
+      "resultados": 0.38,
+      "valoracion": 0.74
+     },
+     "precio_base": 408.5,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "COP",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 10,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.42,
+     "fuentes": {
+      "tendencia": 0.85,
+      "calidad": 0.65,
+      "resultados": -0.36,
+      "valoracion": 0.54
+     },
+     "precio_base": 136.75,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "CNC",
+     "sector": "Healthcare",
+     "cubo": "retencion_11_20",
+     "puesto": 11,
+     "en_cartera": false,
+     "peso_objetivo": 0.063,
+     "nota": 0.415,
+     "fuentes": {
+      "tendencia": 0.94,
+      "calidad": 0.31,
+      "resultados": 0.48,
+      "valoracion": -0.06
+     },
+     "precio_base": 61.53,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "HST",
+     "sector": "Real Estate",
+     "cubo": "retencion_11_20",
+     "puesto": 12,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.396,
+     "fuentes": {
+      "tendencia": 0.97,
+      "calidad": 0.24,
+      "resultados": 0.09,
+      "valoracion": 0.29
+     },
+     "precio_base": 26.04,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "WST",
+     "sector": "Healthcare",
+     "cubo": "retencion_11_20",
+     "puesto": 13,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.382,
+     "fuentes": {
+      "tendencia": 0.79,
+      "calidad": 0.69,
+      "resultados": 0.75,
+      "valoracion": -0.7
+     },
+     "precio_base": 359.82,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "AIZ",
+     "sector": "Financial Services",
+     "cubo": "retencion_11_20",
+     "puesto": 14,
+     "en_cartera": true,
+     "peso_objetivo": 0.138,
+     "nota": 0.367,
+     "fuentes": {
+      "tendencia": 0.93,
+      "calidad": -0.51,
+      "resultados": 0.43,
+      "valoracion": 0.62
+     },
+     "precio_base": 314.42,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "BBY",
+     "sector": "Consumer Cyclical",
+     "cubo": "retencion_11_20",
+     "puesto": 15,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.366,
+     "fuentes": {
+      "tendencia": 0.63,
+      "calidad": 0.22,
+      "resultados": 0.15,
+      "valoracion": 0.45
+     },
+     "precio_base": 101.75,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "BMY",
+     "sector": "Healthcare",
+     "cubo": "retencion_11_20",
+     "puesto": 16,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.352,
+     "fuentes": {
+      "tendencia": 0.52,
+      "calidad": 0.38,
+      "resultados": -0.07,
+      "valoracion": 0.58
+     },
+     "precio_base": 62.08,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "REGN",
+     "sector": "Healthcare",
+     "cubo": "retencion_11_20",
+     "puesto": 17,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.344,
+     "fuentes": {
+      "tendencia": 0.44,
+      "calidad": 0.08,
+      "resultados": 0.87,
+      "valoracion": null
+     },
+     "precio_base": 1060.48,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "CINF",
+     "sector": "Financial Services",
+     "cubo": "retencion_11_20",
+     "puesto": 18,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.337,
+     "fuentes": {
+      "tendencia": 0.46,
+      "calidad": -0.28,
+      "resultados": 0.44,
+      "valoracion": 0.72
+     },
+     "precio_base": 187.26,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "VZ",
+     "sector": "Communication Services",
+     "cubo": "retencion_11_20",
+     "puesto": 19,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.331,
+     "fuentes": {
+      "tendencia": 0.3,
+      "calidad": -0.07,
+      "resultados": 0.22,
+      "valoracion": 0.87
+     },
+     "precio_base": 49.03,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "SWK",
+     "sector": "Industrials",
+     "cubo": "retencion_11_20",
+     "puesto": 20,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.322,
+     "fuentes": {
+      "tendencia": 0.91,
+      "calidad": 0.16,
+      "resultados": 0.46,
+      "valoracion": -0.25
+     },
+     "precio_base": 107.15,
+     "evaluacion": {}
+    }
+   ],
+   "nota_origen": "Sembrado desde el commit 84baedb (ejecucion del 9-dic 06:43 UTC con cierres del 8-dic). Sin los 10 peores: ese dia solo se guardaba el top 30.",
+   "sha256": "708ef2c12f3a9d30ed25db13920583387612ba019e4be98f9b7d0671fd163a72"
+  }
+ ]
 }

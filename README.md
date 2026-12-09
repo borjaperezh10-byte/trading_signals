@@ -75,3 +75,17 @@ no sabrás cuál fue y probablemente sea casualidad.
 Herramienta de uso personal. No es asesoramiento financiero.
 Los resultados históricos no anticipan los futuros y operar en bolsa
 puede acarrear la pérdida del capital invertido.
+
+## Auditoría de la v4.3: matriz Go / No-Go (fijada el 9-dic-2026)
+
+Protocolo: fases en orden (1 datos, 2 azar y DSR, 3 PEAD ciego, 4 fiscal). En 2023-2026 solo se destapa la variante ganadora en 2016-2022; las descartadas no se miran nunca en validación. Si solo se sanean datos, la versión se registra como v4.3.1 con la comparativa antes y después. Pesos y reglas congelados hasta el 7-jun-2027 (`CONGELADA_HASTA` en `engine/senales_multifuente.py`). Copias de partida en `audit_snapshots/`.
+
+| Fase / métrica | GO | ALERTA | NO-GO | Acción si NO-GO |
+|---|---|---|---|---|
+| 1A. Deslistadas (−35 % + SIVB/FRC) | Caída 23-26 ≤ 15 % y CAGR > SPY | Caída 15,1-18,5 % | Caída > 18,8 % | Incluir CSV con las quiebras reales; el modelo no cumple su criterio de riesgo |
+| 1B. Sin recomendaciones de Yahoo | Pierde < 1 pt CAGR y < 1,5 pt de caída | Cobertura 2016-19 < 40 % frente a > 80 % hoy | El alfa 23-26 desaparece sin Yahoo o con 1 día de retraso | Quitar recomendaciones de Yahoo |
+| 2A. 300 carteras al azar | Percentil Calmar y Sharpe ≥ 90 (23-26) y ≥ 80 (16-26) | 75-89 | < 75 | Solo paper, ni un euro real |
+| 2B. Deflated Sharpe | ≥ 90 % | 70-89 % | < 65 % | Congelar I+D sobre 2023-26; solo decide el forward test |
+| 3. PEAD + RVOL (8-K) | Mejora Calmar 16-22 y ≥ 98 % del Calmar en 23-26 | Empate ±2 % | Gana 16-22 y pierde > 1,5 pt de CAGR o caída en 23-26 | Empate: adoptar PEAD. Si empeora: rechazar |
+| 4. Neto de IRPF frente a indexado UCITS | Ventaja ≥ +1,5 %/año (o igual con 5 pt menos de caída) | 0 a +1,4 %/año | Pierde tras IRPF sin bajar la caída ≥ 5 pt | No operar acciones sueltas en cuenta tributable; seguir en paper o subir retención |
+| 5. Dinero real (5.000 € en IBKR) | Fases 1-4 + 6 rebalanceos en vivo con top 10 > 10 peores y 0 fallos graves | 3-5 meses en vivo positivos | < 6 meses en vivo o diferencia fantasma/Alpaca > 0,5 % | Nada de dinero real antes del rebalanceo de junio de 2027 |
