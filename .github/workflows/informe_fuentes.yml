@@ -1,0 +1,47 @@
+name: Informe trimestral de fuentes
+
+# Primer dia habil de enero, abril, julio y octubre: mide en vivo el IC de
+# cada fuente (activas y en sombra) y escribe public/data/informe_fuentes.json.
+# El script comprueba que hoy es el primer dia habil; los demas dias no hace nada.
+# No toca el modelo congelado.
+on:
+  schedule:
+    - cron: "0 7 1-5 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Generar aunque no sea el primer dia habil"
+        default: "no"
+
+permissions:
+  contents: write
+
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Instalar dependencias
+        run: pip install -r engine/requirements.txt
+      - name: Generar informe
+        working-directory: engine
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python informe_fuentes.py ${{ github.event.inputs.forzar == 'si' && '--forzar' || '' }}
+      - name: Publicar
+        run: |
+          git config user.name  "motor-swing"
+          git config user.email "actions@github.com"
+          git add public/data/informe_fuentes.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Informe de fuentes $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi

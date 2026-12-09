@@ -289,6 +289,7 @@ def main():
     registrar_senales(top30[:10], combinada, cierres, fecha)
     registrar_lote(combinada, notas, sectores, estado, w, cierres, fecha, cfg)
     foto_mensual(combinada, cierres, fecha)
+    foto_fuentes(notas, cierres, fecha)
 
 
 DIR_FOTOS = os.path.join(DATOS, "fotos_ranking")
@@ -422,6 +423,31 @@ def registrar_senales(top, combinada, cierres, fecha):
     with open(RUTA_REGISTRO, "w") as f:
         json.dump(reg, f, indent=1)
     print(f"Registro de senales: {len(reg['senales'])} apuntes; resumen {resumen}")
+
+
+DIR_FUENTES = os.path.join(DATOS, "fotos_fuentes")
+
+
+def foto_fuentes(notas, cierres, fecha):
+    """Una vez por semana (primera sesion de la semana) guarda la nota de CADA
+    fuente, activa o en sombra, para todos los valores, con su precio. Es la
+    base del informe trimestral de fuentes (IC a 20 y 60 sesiones en vivo)."""
+    idx = cierres.index
+    pos = idx.get_loc(fecha)
+    if pos > 0 and idx[pos - 1].isocalendar()[1] == fecha.isocalendar()[1]:
+        return
+    os.makedirs(DIR_FUENTES, exist_ok=True)
+    ruta = os.path.join(DIR_FUENTES, f"{fecha.date()}.json")
+    if os.path.exists(ruta):
+        return
+    cols = [c for c in notas.columns if not c.startswith("_")]
+    cuerpo = {"fecha": str(fecha.date()),
+              "precios": {t: round(float(cierres[t].loc[fecha]), 4) for t in notas.index
+                          if pd.notna(cierres[t].loc[fecha])},
+              "notas": {c: {t: round(float(v), 3) for t, v in notas[c].dropna().items()} for c in cols}}
+    with open(ruta, "w") as f:
+        json.dump(cuerpo, f, separators=(",", ":"))
+    print(f"Foto semanal de fuentes: {len(cols)} fuentes, {len(cuerpo['precios'])} valores")
 
 
 def _huella(lote):
