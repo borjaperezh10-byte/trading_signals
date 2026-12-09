@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import lab from "../public/data/lab_cartera.json";
 import reg from "../public/data/registro_senales.json";
 import poly from "../public/data/polymarket.json";
-import { datosMF as d, NOMBRES, TablaSenales, DetalleSenal, pct, cls, eur } from "./senales";
+import rob from "../public/data/lab_robustez.json";
+import { datosMF as d, NOMBRES } from "./senales";
 
 /* Vista del modelo multifuente en sombra. Lee dos archivos:
    - multifuente.json: cartera fantasma diaria (senales_multifuente.py)
@@ -19,52 +19,49 @@ const l = lab as unknown as {
   ic?: Record<string, Record<string, { media: number | null; t: number | null }>>;
 };
 
+const RB = rob as unknown as {
+  config?: { etiqueta?: string };
+  azar?: Record<string, { modelo_cagr: number; modelo_dd: number; azar_mediana: number;
+    azar_p10: number; azar_p90: number; percentil_modelo: number }>;
+};
+
+export function superaCriterio(): boolean {
+  return !!(d.config?.supera_criterio ?? l.recomendada?.supera_criterio);
+}
+export const TEXTO_CRITERIO_OK =
+  "El modelo supera su criterio en el backtest (batir al SPY con menos caída), pero aún debe " +
+  "confirmarlo en la cartera fantasma durante unos meses: sus señales son para observar y " +
+  "practicar, todavía no para dinero real.";
+export const TEXTO_CRITERIO_NO =
+  "El modelo aún no ha superado su criterio (batir al SPY con menos caída): sus señales son " +
+  "para observar, no para operar.";
+
 export function retornoMultifuente(): number | undefined {
   return d.es_demo ? undefined : d.rentabilidad;
 }
 
-export default function VistaMultifuente() {
-  const [abierta, setAbierta] = useState<string | null>(d.ranking[0]?.ticker ?? null);
+export default function VistaValidacion() {
   const rec = l.recomendada;
   const val = rec && l.resultados?.validacion?.[rec.etiqueta];
   const m24 = rec && l.resultados?.["24m"]?.[rec.etiqueta];
   const spyVal = l.referencias?.validacion?.SPY;
   const spy24 = l.referencias?.["24m"]?.SPY;
   const ic = l.ic?.largo ?? {};
+  const azar = RB.azar ?? {};
+  const TRAMOS: [string, string][] = [["disenyo", "Diseño 2016-2022"], ["validacion", "Validación 2023-2026"], ["24m", "Últimos 24 meses"]];
 
   return (
     <>
       <section className="seccion" style={{ marginTop: 0 }}>
         <div className="seccion-cabecera">
-          <span className="epigrafe">Modelo en sombra</span>
-          <h2 className="seccion-titulo">Multifuente</h2>
+          <span className="epigrafe">Modelo multifuente</span>
+          <h2 className="seccion-titulo">Cómo funciona y cómo se valida</h2>
           <p className="nota">
-            Combina varias fuentes (tendencia, calidad, resultados y analistas, valoración)
-            con pesos que se recalibran según lo que acierta cada una. Cartera fantasma de
-            {" "}{eur(d.capital_inicial)} €, rebalanceo mensual. <strong>Todavía no ha
-            superado el criterio</strong> (batir al SPY con menos caída), así que sus
-            señales son para observar, no para operar.
+            Combina cuatro fuentes activas (tendencia, calidad, resultados y analistas,
+            valoración) con el mismo peso. Las demás se miden en sombra hasta demostrar que
+            aciertan. Rebalanceo mensual. {superaCriterio() ? TEXTO_CRITERIO_OK : TEXTO_CRITERIO_NO}
           </p>
         </div>
-
-        {d.es_demo ? (
-          <div className="vacio"><p>La cartera empezará con la primera ejecución del flujo
-            <em> Señales multifuente (sombra)</em>.</p></div>
-        ) : (
-          <div className="duo">
-            <div className="panel">
-              <span className="panel-titulo"><span>Cartera fantasma</span>
-                <span className="etiqueta">{d.fecha_datos}</span></span>
-              <div className={`panel-cifra ${cls(d.rentabilidad)}`}>{pct(d.rentabilidad)}</div>
-              <p className="nota">{eur(d.equity)} € · {Object.keys(d.posiciones).length} posiciones</p>
-            </div>
-            <div className="panel">
-              <span className="panel-titulo"><span>SPY mismo periodo</span></span>
-              <div className={`panel-cifra ${cls(d.rentabilidad_spy)}`}>{pct(d.rentabilidad_spy)}</div>
-              <p className="nota">La referencia a batir</p>
-            </div>
-          </div>
-        )}
       </section>
 
       {rec && val && spyVal && (
@@ -112,18 +109,34 @@ export default function VistaMultifuente() {
         </div>
       </section>
 
-      {d.ranking.length > 0 && (
-        <div className="tablero">
-          <TablaSenales filas={d.ranking} elegida={abierta}
-                        onElegir={(t) => setAbierta(t)} titulo="Mejores notas de hoy" />
-          <div className="columna-detalle">
-            <DetalleSenal x={d.ranking.find((x) => x.ticker === abierta)} />
+      {Object.keys(azar).length > 0 && (
+        <section className="seccion">
+          <div className="seccion-cabecera">
+            <span className="epigrafe">Robustez</span>
+            <h2 className="seccion-titulo">¿Aporta el ranking o es suerte?</h2>
+            <p className="nota">Se comparan 300 carteras al azar construidas con las mismas reglas.
+              Percentil 90 = el modelo lo hizo mejor que 9 de cada 10 carteras al azar.
+              {RB.config?.etiqueta ? ` Configuración medida: ${RB.config.etiqueta}.` : ""}</p>
           </div>
-        </div>
+          <div className="desplazable">
+            <table className="tabla">
+              <thead><tr><th>Tramo</th><th>Modelo anual</th><th>Caída</th><th>Azar (mediana)</th><th>Azar 10-90 %</th><th>Percentil</th></tr></thead>
+              <tbody>
+                {TRAMOS.filter(([k]) => azar[k]).map(([k, et]) => {
+                  const z = azar[k];
+                  return (
+                    <tr key={k}><td>{et}</td><td>{z.modelo_cagr}%</td><td>{z.modelo_dd}%</td>
+                      <td>{z.azar_mediana}%</td><td>{z.azar_p10}% a {z.azar_p90}%</td>
+                      <td className={z.percentil_modelo >= 90 ? "positivo" : ""}>{z.percentil_modelo}</td></tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
       )}
 
       <RegistroSenales />
-      <RadarPolymarket />
 
       <section className="seccion">
         <p className="nota">
@@ -140,7 +153,7 @@ type Apunte = { fecha: string; puesto: number; ticker: string; precio: number;
   resultado: Record<string, { accion: number; spy: number; extra: number }> };
 const R = reg as unknown as { senales: Apunte[]; resumen: Record<string, { n: number; extra_medio?: number; baten_spy_pct?: number }> };
 
-function RegistroSenales() {
+export function RegistroSenales() {
   const ultimos = [...R.senales].reverse().slice(0, 30);
   return (
     <section className="seccion">
@@ -194,7 +207,7 @@ function RegistroSenales() {
 type Mercado = { id: string; pregunta: string; prob: number; cambio: number | null; volumen_24h: number; slug?: string };
 const PM = poly as unknown as { hoy: Mercado[]; saltos: Mercado[]; actualizado?: string };
 
-function RadarPolymarket() {
+export function RadarPolymarket() {
   if (!PM.hoy || PM.hoy.length === 0) return null;
   return (
     <section className="seccion">

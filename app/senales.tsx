@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import mf from "../public/data/multifuente.json";
 import cal from "../public/data/calendario.json";
+import rc from "../public/data/ranking_completo.json";
 import { IconoBuscar } from "./iconos";
 
 /* Piezas compartidas del nuevo estilo: tabla de señales del modelo
@@ -12,7 +13,7 @@ export type Fila = {
   ticker: string; sector: string; nota: number; en_cartera: boolean;
   peso_objetivo: number; fuentes: Record<string, number | null>;
   a_favor?: string[]; en_contra?: string[]; proximos_resultados?: string | null;
-  precios?: [string, number][];
+  precios?: [string, number][]; puesto?: number;
 };
 
 export const datosMF = mf as unknown as {
@@ -21,7 +22,25 @@ export const datosMF = mf as unknown as {
   pesos_fuentes: Record<string, number>; fecha_datos: string;
   historico: { fecha: string; equity: number; spy: number }[];
   operaciones: { fecha: string; ticker: string; accion: string; importe: number }[];
+  config?: { n?: number; retener?: number; etiqueta?: string; supera_criterio?: boolean };
 };
+datosMF.ranking.forEach((x, i) => { if (x.puesto == null) x.puesto = i + 1; });
+
+/* Ranking completo (~500 valores) que exporta el motor, si ya existe.
+   Las 30 primeras filas de multifuente.json traen además precios y ficha. */
+export const rankingCompleto = rc as unknown as {
+  fecha_datos: string | null; n_cartera: number; retener: number; filas: Fila[];
+};
+export function filasCompletas(): Fila[] {
+  const ficha = new Map(datosMF.ranking.map((x) => [x.ticker, x]));
+  const base = rankingCompleto.filas?.length ? rankingCompleto.filas : datosMF.ranking;
+  return base.map((x, i) => {
+    const plano = x as unknown as Record<string, number | null>;
+    const fuentes = x.fuentes ?? Object.fromEntries(
+      ["tendencia", "calidad", "resultados", "valoracion"].map((k) => [k, plano[k] ?? null]));
+    return { ...x, fuentes, ...(ficha.get(x.ticker) ?? {}), puesto: x.puesto ?? i + 1 };
+  });
+}
 
 export const NOMBRES: Record<string, string> = {
   tendencia: "Tendencia", calidad: "Calidad", resultados: "Resultados y analistas",
