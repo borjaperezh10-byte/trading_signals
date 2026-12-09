@@ -211,7 +211,13 @@ function Pagina() {
     <main className="envoltura">
       <header className="cabecera">
         <div className="marca">
-          <h1 className="titulo">Señales swing</h1>
+          <div className="logo">
+            <img src="/marca/nextrade-simbolo.png" alt="" width={52} height={52} />
+            <div>
+              <h1 className="titulo">Nex<span className="titulo-acento">Trade</span></h1>
+              <span className="lema">Trading signals</span>
+            </div>
+          </div>
           <span className="epigrafe">{r.universo} valores · S&amp;P 500 + Nasdaq 100</span>
         </div>
 

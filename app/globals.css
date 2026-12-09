@@ -585,3 +585,17 @@ a { color: var(--ambar); }
 .boton--primario { background: var(--ambar); border-color: var(--ambar); color: #12161c; font-weight: 600; }
 .boton--primario:hover:not(:disabled) { color: #12161c; filter: brightness(1.08); }
 .boton--peque { padding: 3px 10px; font-size: 12.5px; }
+
+/* --- Marca NexTrade ------------------------------------------------------ */
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo img { width: 52px; height: 52px; flex: 0 0 auto; }
+.titulo-acento { color: #00d8ff; }
+.lema {
+  display: block;
+  font-family: var(--cuerpo);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8fa3b8;
+  margin-top: 4px;
+}
