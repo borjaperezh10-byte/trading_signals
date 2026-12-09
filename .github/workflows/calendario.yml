@@ -28,11 +28,16 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python calendario.py
+      - name: Radar Polymarket (sombra, peso 0)
+        working-directory: engine
+        continue-on-error: true
+        run: python polymarket_radar.py --calendario
       - name: Publicar
         run: |
           git config user.name  "motor-swing"
           git config user.email "actions@github.com"
           git add public/data/calendario.json 2>/dev/null || true
+          git add public/data/polymarket.json data/polymarket_historial.jsonl 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Sin cambios"
           else

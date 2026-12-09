@@ -620,6 +620,16 @@
    "aporta": "Habilidad de IA para intradía.",
    "motivo": "Intradía; su propio ejemplo es casi azar.",
    "origen": "Borja"
+  },
+  {
+   "nombre": "Polymarket (radar macro)",
+   "url": "https://polymarket.com",
+   "tipo": "Mercado de predicción",
+   "estado": "sombra",
+   "peso": 0,
+   "aporta": "Probabilidad que el dinero real asigna a decisiones de la Fed, inflación, recesión y aranceles, y cuánto se ha movido en 24 h. Avisa de los valores de la cartera cuyo sector es sensible a ese tema.",
+   "motivo": "Solo contexto. No hay histórico gratuito para medir si anticipa a la bolsa; se guarda un registro diario propio y se evaluará tras 12 meses. Un movimiento solo cuenta como shock con 5 puntos y 25.000 USD negociados en 24 h.",
+   "origen": "Auditoría externa de Borja (2026-12-09)"
   }
  ]
 }
