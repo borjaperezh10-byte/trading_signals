@@ -4,6 +4,7 @@ import { useState } from "react";
 import datos from "../public/data/results.json";
 import VistaMultifuente, { retornoMultifuente } from "./multifuente";
 import { VistaVersiones, VistaFuentes } from "./historial";
+import VistaCalendario from "./calendario";
 import VistaCartera from "./cartera";
 import type { Resultados, Cartera } from "../lib/tipos";
 
@@ -191,7 +192,7 @@ function BloqueCartera({ c, nota }: { c: Cartera; nota: string }) {
 /*  switch de renderVista(). Nada más cambia.                          */
 /* ------------------------------------------------------------------ */
 
-type VistaId = "resumen" | "cartera" | "momentum" | "multifuente" | "versiones" | "fuentes";
+type VistaId = "resumen" | "cartera" | "momentum" | "multifuente" | "calendario" | "versiones" | "fuentes";
 
 function Pagina() {
   const [vista, setVista] = useState<VistaId>("resumen");
@@ -203,6 +204,7 @@ function Pagina() {
     { id: "cartera", etiqueta: "Cartera" },
     ...(momentum ? [{ id: "momentum" as VistaId, etiqueta: "Momentum", retorno: momentum.retorno_pct }] : []),
     { id: "multifuente", etiqueta: "Multifuente", retorno: retornoMultifuente() },
+    { id: "calendario", etiqueta: "Calendario" },
     { id: "versiones", etiqueta: "Versiones" },
     { id: "fuentes", etiqueta: "Fuentes" },
   ];
@@ -362,6 +364,7 @@ function Pagina() {
 
           {vista === "cartera" && <VistaCartera />}
           {vista === "multifuente" && <VistaMultifuente />}
+          {vista === "calendario" && <VistaCalendario />}
           {vista === "versiones" && <VistaVersiones />}
           {vista === "fuentes" && <VistaFuentes />}
 
