@@ -66,14 +66,21 @@ def cargar_8k(tickers):
                 for b in bloques:
                     for form, fd, acc, items in zip(b["form"], b["filingDate"], b["acceptanceDateTime"],
                                                     b.get("items", [""] * len(b["form"]))):
-                        if form == "8-K" and "2.02" in str(items) and fd >= "2013-01-01":
-                            filas.append((fd, acc))
+                        if form in ("8-K", "8-K/A") and "2.02" in str(items) and fd >= "2013-01-01":
+                            filas.append((fd, acc, form))
             except Exception as e:
                 print(f"  8-K {t}: {type(e).__name__}")
             if filas:
-                df = pd.DataFrame(filas, columns=["fecha", "aceptado"]).drop_duplicates("fecha")
+                df = pd.DataFrame(filas, columns=["fecha", "aceptado", "form"])
                 df["fecha"] = pd.to_datetime(df["fecha"])
-                cache[t] = df.sort_values("fecha").reset_index(drop=True)
+                # el original manda; un 8-K/A o un segundo 8-K a menos de 12 dias es el mismo anuncio
+                df = df.sort_values(["fecha", "form"]).reset_index(drop=True)
+                quedan, ultimo = [], None
+                for i, f in enumerate(df["fecha"]):
+                    if ultimo is None or (f - ultimo).days > 12:
+                        quedan.append(i)
+                        ultimo = f
+                cache[t] = df.loc[quedan].reset_index(drop=True)
             time.sleep(0.12)
             if (i + 1) % 100 == 0:
                 print(f"  8-K: {i + 1}/{len(faltan)}")
@@ -101,7 +108,28 @@ def sue_por_trimestre(eps):
     return pd.DataFrame(out, columns=["end", "filed", "sue"])
 
 
+def hora_ny(acc, en_utc):
+    h = pd.Timestamp(acc)
+    if h.tzinfo is None:
+        return h
+    return h.tz_convert("America/New_York").tz_localize(None) if en_utc else h.tz_localize(None)
+
+
+def zona_edgar(ochok):
+    """EDGAR marca acceptanceDateTime con 'Z' pero historicamente lo da en hora
+    de Nueva York. Se decide mirando los datos: los anuncios se concentran
+    en 16:00-16:30 y 6:00-8:00 en Nueva York (20-21 y 10-12 si fuera UTC)."""
+    horas = pd.Series([pd.Timestamp(a).hour for d in ochok.values() if d is not None
+                       for a in d["aceptado"] if a]).value_counts()
+    ny = horas.reindex([6, 7, 8, 16]).fillna(0).sum()
+    utc = horas.reindex([10, 11, 12, 20, 21]).fillna(0).sum()
+    return bool(utc > ny), horas.sort_index().to_dict()
+
+
 def eventos(tickers, cierres, vol, sec, ochok):
+    en_utc, horas = zona_edgar(ochok)
+    print(f"  Hora EDGAR tratada como {'UTC' if en_utc else 'Nueva York'}; reparto por hora: {horas}")
+    franjas = {"antes_apertura": 0, "en_sesion": 0, "tras_cierre": 0}
     dias = cierres.index
     ret = cierres.pct_change()
     base = vol.shift(3).rolling(20, min_periods=15).median()
@@ -118,10 +146,13 @@ def eventos(tickers, cierres, vol, sec, ochok):
         if ok is not None and len(ok):
             anclas = []
             for f, acc in zip(ok["fecha"], ok["aceptado"]):
-                hora = pd.Timestamp(acc).tz_localize(None) if acc else f
-                pos = dias.searchsorted(f)
-                # EDGAR da la hora en Nueva York: tras las 16:00 la reaccion es la sesion siguiente
-                if hora.hour >= 16 and pos < len(dias) and dias[pos] == f:
+                hora = hora_ny(acc, en_utc) if acc else f
+                minutos = hora.hour * 60 + hora.minute
+                franja = "antes_apertura" if minutos < 570 else ("en_sesion" if minutos < 960 else "tras_cierre")
+                franjas[franja] += 1
+                pos = dias.searchsorted(hora.normalize())
+                # tras el cierre (o en fin de semana) la primera sesion que puede reaccionar es la siguiente
+                if franja == "tras_cierre" and pos < len(dias) and dias[pos] == hora.normalize():
                     pos += 1
                 anclas.append((f, pos, pos, pos + 1))
         else:
@@ -147,6 +178,10 @@ def eventos(tickers, cierres, vol, sec, ochok):
             filas.append({"ticker": t, "t_react": tr, "disp_ear": dias[k + 1], "ear": float(r2 - s2),
                           "rvol": float(w.max()), "sue": sue, "disp_sue": f_sue})
     ev = pd.DataFrame(filas)
+    tot = max(sum(franjas.values()), 1)
+    eventos.franjas = {k: round(100 * v / tot, 1) for k, v in franjas.items()}
+    eventos.cobertura = round(100 * (1 - sin8k / max(len(tickers), 1)), 1)
+    print(f"  Cobertura 8-K: {eventos.cobertura}% de empresas | franjas: {eventos.franjas}")
     print(f"  Eventos: {len(ev)} ({sin8k} empresas sin 8-K, ancladas al 10-Q); RVOL>3 en "
           f"{100 * float((ev['rvol'] > 3).mean()):.0f}% de los anuncios")
     return ev
@@ -255,6 +290,7 @@ def main():
     salida = {"generado": pd.Timestamp.now(tz="UTC").isoformat(), "ensayos_anadidos": 4,
               "eventos": int(len(ev)), "pct_rvol3": round(100 * float((ev["rvol"] > 3).mean()), 1),
               "pct_con_sue": round(100 * float(ev["sue"].notna().mean()), 1),
+              "cobertura_8k_%": eventos.cobertura, "franjas_%": eventos.franjas,
               "diseno": dis, "ganadora": ganadora, "validacion": val, "informativo_24m_largo": info,
               "adoptar": bool(adoptar), "veredicto": veredicto}
     with open(SALIDA, "w") as f:
