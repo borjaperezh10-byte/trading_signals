@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import cal from "../public/data/calendario.json";
 
 /* Pestaña Calendario. Lee calendario.json (engine/calendario.py, cada mañana):
@@ -13,6 +13,8 @@ type Resultado = {
   en_cartera: boolean; en_ranking: boolean;
   veredicto?: string; motivo?: string; percentil_modelo?: number | null;
   precio_actual?: number | null; precio_objetivo?: number | null; objetivo_rango?: [number, number] | null;
+  momento?: { hora_es: string | null; dia_es: string; reaccion: string; evitar_desde: string; compra_desde: string };
+  linea_compra?: string | null; linea_evitar?: string | null;
   fiabilidad?: number; fiabilidad_detalle?: { pieza: string; peso: number; valor: number; texto: string }[];
 };
 type Ipo = {
@@ -22,6 +24,7 @@ type Ipo = {
   veredicto?: string; motivo?: string; certeza?: string;
 };
 type Esperada = { nombre: string; certeza: string; detalle: string; cuando: string; fuente: string };
+type Medida = { n: number; bate_spy_pct: number; media_vs_spy_pct: number };
 type Cita = { fecha: string; evento: string; hora: string };
 type Aviso = { ticker: string; fecha: string; dias_habiles: number; en_cartera: boolean };
 
@@ -29,6 +32,8 @@ const C = cal as unknown as {
   actualizado: string | null; ventana_habil: number; resultados: Resultado[];
   ipos: Ipo[]; macro: Cita[]; aviso_cartera: Aviso[];
   ipos_esperadas?: { revisado: string; empresas: Esperada[] };
+  acierto_vivo?: { desde: string | null; fotos: number;
+    horizontes: Record<string, { por_etiqueta: Record<string, Medida>; por_fiabilidad: Record<string, Medida> }> };
 };
 
 const hoy = new Date().toISOString().slice(0, 10);
@@ -71,6 +76,16 @@ function Fiabilidad({ x }: { x: Resultado }) {
         ))}
       </div>
     </details>
+  );
+}
+
+function Lineas({ x }: { x: Resultado }) {
+  if (!x.linea_compra && !x.linea_evitar) return null;
+  return (
+    <div style={{ fontSize: 11.5, marginTop: 4, lineHeight: 1.4 }}>
+      {x.linea_compra && <div className={x.linea_compra.startsWith("Comprar") ? "positivo" : "destacado"}>{x.linea_compra}</div>}
+      {x.linea_evitar && <div className="nota">{x.linea_evitar}</div>}
+    </div>
   );
 }
 
@@ -180,6 +195,10 @@ export default function VistaCalendario() {
           <div className="explicacion">
             <p className="nota">Pulsa cada etiqueta para ver el motivo.</p>
             <p className="nota" style={{ marginTop: 8 }}>
+              La etiqueta es lo que opina hoy el modelo de la empresa, no una apuesta a sus resultados:
+              comprar semanas antes es normal. Lo que se evita es entrar en los 5 días hábiles previos y el
+              día en que el precio reacciona; por eso cada valor muestra «Evitar comprar: del … al …».
+              Las horas están en hora de España (la «~» indica hora habitual, no confirmada).<br />
               <b>Comprar</b>: entre los favoritos del modelo y fiabilidad de 6 o más. <b>Vigilar</b>: buena
               nota, pero sin llegar a favorito o con fiabilidad baja. <b>Esperar a resultados</b>: presenta en
               menos de 5 días hábiles (apostar al resultado es casi lanzar una moneda). <b>Evitar</b>: nota
@@ -206,7 +225,8 @@ export default function VistaCalendario() {
                   filas.map((x, i) => (
                     <tr key={`${x.ticker}-${f}`}>
                       <td className="fecha-entrada">{i === 0 ? dia(f) : ""}
-                        {x.hora && <div className="nota" style={{ fontSize: 11 }}>{x.hora}</div>}</td>
+                        {x.momento?.hora_es && <div className="nota" style={{ fontSize: 11 }}>
+                          {x.momento.hora_es} h España</div>}</td>
                       <td><strong>{x.ticker}</strong><Etiquetas x={x} />
                         {x.nombre && <div className="nota">{x.nombre}</div>}</td>
                       <td>{x.precio_actual != null ? `${x.precio_actual} $` : "—"}</td>
@@ -214,7 +234,7 @@ export default function VistaCalendario() {
                       <td>{x.bpa_estimado ?? "—"}</td>
                       <td>{millones(x.ingresos_estimados_m)}</td>
                       <td><Fiabilidad x={x} /></td>
-                      <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
+                      <td><Veredicto v={x.veredicto} m={x.motivo} /><Lineas x={x} /></td>
                     </tr>
                   )))}
               </tbody>
@@ -243,7 +263,7 @@ export default function VistaCalendario() {
                           {s == null ? "—" : `${s >= 0 ? "+" : ""}${s.toFixed(1)}%`}</td>
                         <td>{millones(x.ingresos_reales_m)}</td>
                         <td><Fiabilidad x={x} /></td>
-                        <td><Veredicto v={x.veredicto} m={x.motivo} /></td>
+                        <td><Veredicto v={x.veredicto} m={x.motivo} /><Lineas x={x} /></td>
                       </tr>
                     );
                   })}
@@ -252,6 +272,53 @@ export default function VistaCalendario() {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="seccion">
+        <div className="seccion-cabecera">
+          <span className="epigrafe">En vivo</span>
+          <h2 className="seccion-titulo">Acierto de los veredictos</h2>
+          <p className="nota">
+            Cada semana se guarda, sellada, la etiqueta y la fiabilidad de cada valor con su precio de ese día.
+            Después se mide si a 5, 20 y 60 sesiones batió al SPY. Solo cuenta lo que pasa después del registro:
+            no se puede retocar a posteriori.
+          </p>
+        </div>
+        {(() => {
+          const A = C.acierto_vivo;
+          const hs = A ? Object.keys(A.horizontes) : [];
+          if (!A || hs.length === 0) {
+            return (
+              <div className="vacio">
+                <p>Registro iniciado{A?.desde ? ` el ${dia(A.desde)}` : ""}. Los primeros resultados aparecerán
+                  cuando pasen 5 sesiones; los de 60 sesiones, en unos 3 meses.</p>
+              </div>
+            );
+          }
+          const etiquetas = Array.from(new Set(hs.flatMap((h) => Object.keys(A.horizontes[h].por_etiqueta))));
+          const tramos = Array.from(new Set(hs.flatMap((h) => Object.keys(A.horizontes[h].por_fiabilidad))));
+          const celda = (m?: Medida) => m ? (
+            <td>{m.bate_spy_pct}%<div className={m.media_vs_spy_pct >= 0 ? "positivo" : "negativo"} style={{ fontSize: 12 }}>
+              {m.media_vs_spy_pct >= 0 ? "+" : ""}{m.media_vs_spy_pct}% vs SPY · {m.n}</div></td>
+          ) : <td className="nota">—</td>;
+          return (
+            <div className="desplazable">
+              <table className="tabla">
+                <thead><tr><th>Grupo</th>{hs.map((h) => <th key={h}>{h} sesiones</th>)}</tr></thead>
+                <tbody>
+                  {etiquetas.map((e) => (
+                    <tr key={e}><td><strong>{e}</strong></td>{hs.map((h) => <Fragment key={h}>{celda(A.horizontes[h].por_etiqueta[e])}</Fragment>)}</tr>
+                  ))}
+                  {tramos.map((t) => (
+                    <tr key={t}><td>Fiabilidad {t}</td>{hs.map((h) => <Fragment key={h}>{celda(A.horizontes[h].por_fiabilidad[t])}</Fragment>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="nota" style={{ marginTop: 8 }}>% de veces que batió al SPY · diferencia media frente al SPY · número de casos.
+                Con pocos casos el resultado es casi azar.</p>
+            </div>
+          );
+        })()}
       </section>
 
       <section className="seccion">
