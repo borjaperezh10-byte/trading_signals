@@ -1,0 +1,45 @@
+name: Calendario
+
+# Cada manana actualiza el calendario de la web: resultados empresariales,
+# salidas a bolsa y citas macro. Solo informativo, no toca ninguna cartera.
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [calendario]   # TEMPORAL: para probarlo en la rama; se quita antes de fusionar
+    paths: [engine/calendario.py, .github/workflows/calendario.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r engine/requirements.txt
+      - name: Generar calendario
+        working-directory: engine
+        env:
+          PYTHONUNBUFFERED: "1"
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python calendario.py
+      - name: Publicar
+        run: |
+          git config user.name  "motor-swing"
+          git config user.email "actions@github.com"
+          git add public/data/calendario.json 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Calendario $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
