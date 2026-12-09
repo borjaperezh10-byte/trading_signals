@@ -3,6 +3,7 @@
 import { useState } from "react";
 import VistaValidacion from "./multifuente";
 import { VistaVersiones, VistaFuentes } from "./historial";
+import InformeFuentes from "./informe-fuentes";
 
 /* Pestaña Laboratorio: cómo se valida el modelo, su historial de versiones
    y todas las fuentes evaluadas. Antes eran tres pestañas separadas. */
@@ -26,7 +27,7 @@ export default function VistaLaboratorio() {
       </div>
       {sub === "validacion" && <VistaValidacion />}
       {sub === "versiones" && <VistaVersiones />}
-      {sub === "fuentes" && <VistaFuentes />}
+      {sub === "fuentes" && <><InformeFuentes /><div style={{ height: 20 }} /><VistaFuentes /></>}
     </>
   );
 }
