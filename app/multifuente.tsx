@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import lab from "../public/data/lab_cartera.json";
+import reg from "../public/data/registro_senales.json";
+import poly from "../public/data/polymarket.json";
 import { datosMF as d, NOMBRES, TablaSenales, DetalleSenal, pct, cls, eur } from "./senales";
 
 /* Vista del modelo multifuente en sombra. Lee dos archivos:
@@ -120,6 +122,9 @@ export default function VistaMultifuente() {
         </div>
       )}
 
+      <RegistroSenales />
+      <RadarPolymarket />
+
       <section className="seccion">
         <p className="nota">
           Informe completo del modelo frente al SPY desde 2016 (rentabilidades, caídas, meses
@@ -128,5 +133,98 @@ export default function VistaMultifuente() {
         </p>
       </section>
     </>
+  );
+}
+
+type Apunte = { fecha: string; puesto: number; ticker: string; precio: number;
+  resultado: Record<string, { accion: number; spy: number; extra: number }> };
+const R = reg as unknown as { senales: Apunte[]; resumen: Record<string, { n: number; extra_medio?: number; baten_spy_pct?: number }> };
+
+function RegistroSenales() {
+  const ultimos = [...R.senales].reverse().slice(0, 30);
+  return (
+    <section className="seccion">
+      <div className="seccion-cabecera">
+        <span className="epigrafe">Auditoría</span>
+        <h2 className="seccion-titulo">Registro de señales</h2>
+        <p className="nota">Cada día se apuntan las 10 mejores notas con su precio de cierre, sin
+          poder cambiarlas después. A los 5, 20 y 60 días se mide cuánto ganaron o perdieron frente
+          al SPY. Es la prueba real del modelo, fuera de cualquier backtest.</p>
+      </div>
+      <div className="duo">
+        {["5", "20", "60"].map((h) => {
+          const x = R.resumen?.[h];
+          return (
+            <div className="panel" key={h}>
+              <span className="panel-titulo"><span>A {h} días</span></span>
+              {x && x.n > 0 ? (
+                <>
+                  <div className={`panel-cifra ${(x.extra_medio ?? 0) >= 0 ? "positivo" : "negativo"}`}>
+                    {(x.extra_medio ?? 0) >= 0 ? "+" : ""}{x.extra_medio}% vs SPY</div>
+                  <p className="nota">{x.baten_spy_pct}% baten al SPY · {x.n} señales medidas</p>
+                </>
+              ) : <p className="nota">Aún no han pasado {h} sesiones desde el primer apunte.</p>}
+            </div>
+          );
+        })}
+      </div>
+      {ultimos.length > 0 && (
+        <div className="desplazable" style={{ marginTop: 12 }}>
+          <table className="tabla">
+            <thead><tr><th>Fecha</th><th>#</th><th>Valor</th><th>Precio</th><th>5 días</th><th>20 días</th><th>60 días</th></tr></thead>
+            <tbody>
+              {ultimos.map((x) => (
+                <tr key={x.fecha + x.ticker}>
+                  <td>{x.fecha}</td><td>{x.puesto}</td><td>{x.ticker}</td><td>{x.precio}</td>
+                  {["5", "20", "60"].map((h) => {
+                    const r = x.resultado?.[h];
+                    return <td key={h} className={r ? (r.extra >= 0 ? "positivo" : "negativo") : "nota"}>
+                      {r ? `${r.extra >= 0 ? "+" : ""}${r.extra}%` : "—"}</td>;
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
+
+type Mercado = { id: string; pregunta: string; prob: number; cambio: number | null; volumen_24h: number; slug?: string };
+const PM = poly as unknown as { hoy: Mercado[]; saltos: Mercado[]; actualizado?: string };
+
+function RadarPolymarket() {
+  if (!PM.hoy || PM.hoy.length === 0) return null;
+  return (
+    <section className="seccion">
+      <div className="seccion-cabecera">
+        <span className="epigrafe">Contexto macro (sombra)</span>
+        <h2 className="seccion-titulo">Radar Polymarket</h2>
+        <p className="nota">Probabilidades de los mercados de predicción sobre la Fed, tipos,
+          aranceles o recesión. Lo que importa es el salto: si una probabilidad se mueve 15 puntos o
+          más en un día, es información nueva. No influye en la cartera; se está midiendo.</p>
+      </div>
+      {PM.saltos.length > 0 && (
+        <div className="aviso" style={{ marginBottom: 12 }}>
+          <strong>Saltos de hoy:</strong> {PM.saltos.map((x) => `${x.pregunta} (${x.cambio! > 0 ? "+" : ""}${Math.round(100 * x.cambio!)} pts)`).join(" · ")}
+        </div>
+      )}
+      <div className="desplazable">
+        <table className="tabla">
+          <thead><tr><th>Pregunta</th><th>Probabilidad</th><th>Cambio 1 día</th></tr></thead>
+          <tbody>
+            {PM.hoy.slice(0, 15).map((x) => (
+              <tr key={x.id}>
+                <td>{x.slug ? <a href={`https://polymarket.com/market/${x.slug}`} target="_blank" rel="noreferrer">{x.pregunta}</a> : x.pregunta}</td>
+                <td>{Math.round(100 * x.prob)}%</td>
+                <td className={x.cambio == null ? "nota" : x.cambio >= 0 ? "positivo" : "negativo"}>
+                  {x.cambio == null ? "—" : `${x.cambio >= 0 ? "+" : ""}${Math.round(100 * x.cambio)} pts`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

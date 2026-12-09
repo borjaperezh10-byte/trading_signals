@@ -372,6 +372,16 @@
    "origen": "Borja (búsqueda)"
   },
   {
+   "nombre": "Estrategia Momentum (10 valores más fuertes a 12 meses)",
+   "url": null,
+   "tipo": "Estrategia",
+   "estado": "descartada",
+   "peso": "—",
+   "aporta": "Cartera fantasma que compraba cada mes los 10 valores que más habían subido en un año.",
+   "motivo": "Sustituida por Multifuente, que ya usa la tendencia como una de sus cuatro fuentes. Sus datos diarios tenían precios rotos (SNDK) y su resultado no era fiable. Retirada de la web a petición de Borja.",
+   "origen": "Borja"
+  },
+  {
    "nombre": "Filtro de mercado (SPY bajo su media de 200 días)",
    "url": null,
    "tipo": "Señal",

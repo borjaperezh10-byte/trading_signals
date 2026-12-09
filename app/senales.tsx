@@ -33,6 +33,7 @@ export const NOMBRES: Record<string, string> = {
   cortos: "Posiciones bajistas FINRA (sombra)",
   rentabilidad_bruta: "Rentabilidad bruta sola (sombra)",
   inversores_13f: "Grandes inversores value, 13F (sombra)",
+  pead_volumen: "Tras resultados con volumen alto (sombra)",
 };
 
 const SECTORES: Record<string, string> = {

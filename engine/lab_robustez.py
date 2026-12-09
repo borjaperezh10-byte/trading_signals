@@ -103,7 +103,8 @@ def main():
 
     def correr(sc, fechas):
         return simular(fechas, ctx["cierres_ff"], ctx["rets"], sc, rec["n"],
-                       rec["reparto"], rec["tope"], None, ctx["sectores"])
+                       rec["reparto"], rec["tope"], None, ctx["sectores"],
+                       retener=rec.get("retener"), banda=rec.get("banda") or 0.0)
 
     salida = {"config": rec, "azar": {}, "mezclas": {}}
     rng = np.random.default_rng(42)
@@ -112,20 +113,28 @@ def main():
     for t, fechas in tramos.items():
         curva, _ = correr(sc_modelo, fechas)
         m = L.metricas(curva)
-        azar = []
+        azar, azar_dd = [], []
         for _ in range(N_AZAR):
             sc = {d: pd.Series(rng.random(len(n)), index=n.index)
                   for d, n in ctx["notas"].items() if d in set(fechas)}
             r = correr(sc, fechas)
             if r is not None:
-                azar.append(L.metricas(r[0])["cagr"])
-        azar = np.array(azar)
+                mm = L.metricas(r[0])
+                azar.append(mm["cagr"])
+                azar_dd.append(mm["dd"])
+        azar, azar_dd = np.array(azar), np.array(azar_dd)
         pctl = float((azar < m["cagr"]).mean() * 100)
+        pctl_dd = float((azar_dd < m["dd"]).mean() * 100)
+        print(f"  {t:<11} CAIDA: modelo {m['dd']}% | azar mediana {np.median(azar_dd):.1f}% "
+              f"(p10 {np.percentile(azar_dd, 10):.1f}%, p90 {np.percentile(azar_dd, 90):.1f}%) "
+              f"| el modelo cae menos que el {pctl_dd:.0f}% de las carteras al azar")
         salida["azar"][t] = {"modelo_cagr": m["cagr"], "modelo_dd": m["dd"],
                              "azar_mediana": round(float(np.median(azar)), 1),
                              "azar_p10": round(float(np.percentile(azar, 10)), 1),
                              "azar_p90": round(float(np.percentile(azar, 90)), 1),
-                             "percentil_modelo": round(pctl, 0)}
+                             "percentil_modelo": round(pctl, 0),
+                             "azar_dd_mediana": round(float(np.median(azar_dd)), 1),
+                             "percentil_caida": round(pctl_dd, 0)}
         print(f"  {t:<11} modelo {m['cagr']:>5}% | azar mediana {np.median(azar):5.1f}% "
               f"(p10 {np.percentile(azar, 10):5.1f}%, p90 {np.percentile(azar, 90):5.1f}%) "
               f"| el modelo supera al {pctl:.0f}% de las carteras al azar")

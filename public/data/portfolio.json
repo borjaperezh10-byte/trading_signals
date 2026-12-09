@@ -975,19 +975,9 @@
     "ultimo_rebalanceo": null
   },
   "momentum": {
-    "cash": 3181.768777014034,
+    "cash": 3739.4517390140345,
     "capital_inicial": 5000.0,
-    "posiciones": {
-      "SNDK": {
-        "fecha": "2026-08-20",
-        "precio": 1539.71,
-        "precio_actual": 89.6,
-        "acciones": 0.3622,
-        "stop": 0,
-        "pnl_pct": -94.18,
-        "dias": 0
-      }
-    },
+    "posiciones": {},
     "cerradas": [
       {
         "ticker": "CIEN",
@@ -1476,6 +1466,13 @@
         "v": 3214.22
       }
     ],
-    "ultimo_rebalanceo": "2026-11-23"
+    "ultimo_rebalanceo": "2026-11-23",
+    "incidencias": [
+      {
+        "fecha": "2026-12-09",
+        "ticker": "SNDK",
+        "nota": "Cerrada al precio de compra (1.539,71) por precio roto de Yahoo (89,60, −94 % sin causa real). No cuenta como pérdida ni ganancia."
+      }
+    ]
   }
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import datos from "../public/data/results.json";
+import mfDatos from "../public/data/multifuente.json";
 import VistaMultifuente, { retornoMultifuente } from "./multifuente";
 import { VistaVersiones, VistaFuentes } from "./historial";
 import VistaCalendario from "./calendario";
@@ -235,14 +236,13 @@ function Chispa({ valores, color }: { valores: number[]; color: string }) {
 /*  el bloque de contenido. Nada más cambia.                           */
 /* ------------------------------------------------------------------ */
 
-type VistaId = "resumen" | "cartera" | "momentum" | "multifuente" | "calendario" | "versiones" | "fuentes";
+type VistaId = "resumen" | "cartera" | "multifuente" | "calendario" | "versiones" | "fuentes";
 
 function Pagina() {
   const [vista, setVista] = useState<VistaId>("resumen");
   const [elegida, setElegida] = useState<string | null>(datosMF.ranking[0]?.ticker ?? null);
   const bolsaAbierta = useBolsaAbierta();
   const { regimen } = r;
-  const momentum = r.cartera_momentum;
   const mf = datosMF;
   const retMF = retornoMultifuente();
 
@@ -250,7 +250,6 @@ function Pagina() {
     { id: "resumen", etiqueta: "Panel principal", icono: <IconoInicio /> },
     { id: "multifuente", etiqueta: "Multifuente", icono: <IconoSenales />, retorno: retMF },
     { id: "cartera", etiqueta: "Mi cartera", icono: <IconoCartera /> },
-    ...(momentum ? [{ id: "momentum" as VistaId, etiqueta: "Momentum", icono: <IconoTendencia />, retorno: momentum.retorno_pct }] : []),
     { id: "calendario", etiqueta: "Calendario", icono: <IconoCalendario /> },
     { id: "versiones", etiqueta: "Versiones", icono: <IconoHistorial /> },
     { id: "fuentes", etiqueta: "Fuentes", icono: <IconoFuentes /> },
@@ -381,15 +380,6 @@ function Pagina() {
                   </div>
                 </div>
 
-                {momentum && (
-                  <button className="kpi" onClick={() => setVista("momentum")}>
-                    <span className="kpi-titulo">Momentum <IconoTendencia /></span>
-                    <div className={`kpi-cifra ${clase(momentum.retorno_pct)}`}>
-                      {signo(momentum.retorno_pct)}{p2(momentum.retorno_pct)}%
-                    </div>
-                    <div className="kpi-sub">{eur(momentum.equity)} € · {momentum.posiciones.length} abiertas</div>
-                  </button>
-                )}
               </div>
 
               {mf.ranking.length > 0 ? (
@@ -412,48 +402,11 @@ function Pagina() {
               )}
 
               <p className="nota" style={{ marginTop: 16 }}>
-                El modelo aún no ha superado su criterio (batir al SPY con menos caída):
-                sus señales son para observar, no para operar.
+                {(mfDatos as unknown as { config?: { supera_criterio?: boolean } }).config?.supera_criterio
+                  ? "El modelo supera su criterio en el backtest (batir al SPY con menos caída), pero aún debe confirmarlo en la cartera fantasma durante unos meses: sus señales son para observar y practicar, todavía no para dinero real."
+                  : "El modelo aún no ha superado su criterio (batir al SPY con menos caída): sus señales son para observar, no para operar."}
               </p>
             </>
-          )}
-
-          {vista === "momentum" && momentum && (
-            <section className="seccion" style={{ marginTop: 0 }}>
-              <div className="seccion-cabecera">
-                <span className="epigrafe">Estrategia mensual</span>
-                <h2 className="seccion-titulo">Momentum</h2>
-                <p className="nota">
-                  Mantiene los 10 valores más fuertes por rentabilidad a 12 meses
-                  (ignorando el último mes). Rebalanceo cada ~30 días.
-                  {momentum.ultimo_rebalanceo && (
-                    <> Último rebalanceo: {fechaLarga(momentum.ultimo_rebalanceo)}.</>
-                  )}
-                </p>
-              </div>
-
-              {r.top_momentum && r.top_momentum.length > 0 && (
-                <div style={{ marginBottom: 28 }}>
-                  <span className="epigrafe">Ranking de fuerza actual</span>
-                  <p className="nota" style={{ marginTop: 8 }}>
-                    Se aplicará en el próximo rebalanceo, no de inmediato.
-                  </p>
-                  <p className="dato" style={{ marginTop: 10, lineHeight: 2 }}>
-                    {r.top_momentum.map((t, i) => (
-                      <span key={t}>
-                        <span style={{ color: "var(--apagado)" }}>{i + 1}.</span> {t}
-                        {i < r.top_momentum!.length - 1 ? "   " : ""}
-                      </span>
-                    ))}
-                  </p>
-                </div>
-              )}
-
-              <span className="epigrafe">Cartera fantasma</span>
-              <div style={{ marginTop: 14 }}>
-                <BloqueCartera c={momentum} nota="Se ajusta solo en cada rebalanceo mensual." />
-              </div>
-            </section>
           )}
 
           {vista === "cartera" && <VistaCartera />}
