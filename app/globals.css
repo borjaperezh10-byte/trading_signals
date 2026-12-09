@@ -937,6 +937,8 @@ button.kpi:hover { border-color: var(--borde); }
 .veredicto summary::-webkit-details-marker { display: none; }
 .aviso--rojo { border-color: var(--coral); background: rgba(240,82,82,.08); }
 .aviso--rojo strong { color: #f87171; }
+.ayuda-cal > summary { list-style: none; cursor: pointer; display: inline-block; width: auto; padding: 8px 14px; white-space: nowrap; }
+.ayuda-cal > summary::-webkit-details-marker { display: none; }
 
 /* --- Términos con explicación al pasar el ratón ------------------------ */
 .termino {

@@ -127,6 +127,7 @@ def resultados(universo, nombres, en_cartera, en_ranking):
                 "ticker": t, "nombre": nombres.get(t), "fecha": e["date"],
                 "hora": {"bmo": "antes de la apertura", "amc": "tras el cierre",
                          "dmh": "durante la sesión"}.get(e.get("hour") or "", None),
+                "_hora": e.get("hour") or None,
                 "trimestre": f"T{e['quarter']} {e['year']}" if e.get("quarter") else None,
                 "bpa_estimado": num(e.get("epsEstimate")),
                 "bpa_real": num(e.get("epsActual")),
@@ -325,6 +326,125 @@ def reaccion_tipica(tickers):
     return out
 
 
+def objetivos_analistas(tickers):
+    """Precio actual y precio objetivo de los analistas (Yahoo, gratis):
+    media, minimo y maximo de los objetivos publicados."""
+    out = {}
+    try:
+        import yfinance as yf
+    except Exception:
+        return out
+    for t in sorted(tickers):
+        try:
+            d = yf.Ticker(t).analyst_price_targets or {}
+            actual, media = num(d.get("current")), num(d.get("mean"))
+            if actual or media:
+                out[t] = {"actual": actual, "media": media, "minimo": num(d.get("low")),
+                          "maximo": num(d.get("high"))}
+        except Exception:
+            continue
+    return out
+
+
+def recorte(v, lo, hi):
+    return max(0.0, min(1.0, (v - lo) / (hi - lo)))
+
+
+def fiabilidad(x, m, h, r, o, dias):
+    """Nota de 1 a 10 de lo solida que es la idea de compra. Media ponderada
+    de cinco piezas (0 a 1); si falta un dato cuenta algo por debajo de neutro (0,4; 0,3 sin nota del modelo)."""
+    piezas = []
+    p = m["p"] / 100 if m else 0.3
+    piezas.append(("Nota del modelo", 0.40, p,
+                   f"mejor que el {m['p']}% del universo" if m else "sin nota del modelo"))
+    if h:
+        piezas.append(("Bate lo esperado", 0.20, h["superadas"] / h["de"],
+                       f"{h['superadas']} de {h['de']} trimestres"))
+    else:
+        piezas.append(("Bate lo esperado", 0.20, 0.4, "sin datos"))
+    if o and o.get("actual") and o.get("media"):
+        pot = o["media"] / o["actual"] - 1
+        piezas.append(("Recorrido hasta el objetivo", 0.15, recorte(pot, -0.10, 0.30),
+                       f"{pot * 100:+.0f}% hasta el objetivo medio"))
+        if o.get("maximo") and o.get("minimo"):
+            disp = (o["maximo"] - o["minimo"]) / o["media"]
+            piezas.append(("Analistas de acuerdo", 0.10, 1 - recorte(disp, 0.2, 1.0),
+                           f"objetivos entre {o['minimo']} y {o['maximo']} $"))
+        else:
+            piezas.append(("Analistas de acuerdo", 0.10, 0.4, "sin datos"))
+    else:
+        piezas.append(("Recorrido hasta el objetivo", 0.15, 0.4, "sin datos"))
+        piezas.append(("Analistas de acuerdo", 0.10, 0.4, "sin datos"))
+    if r:
+        piezas.append(("Sustos en resultados", 0.15, 1 - recorte(r["mov_medio"], 2, 12),
+                       f"suele moverse ±{r['mov_medio']}% ese día"))
+    else:
+        piezas.append(("Sustos en resultados", 0.15, 0.4, "sin datos"))
+    total = sum(w * v for _, w, v, _ in piezas)
+    nota = 1 + 9 * total
+    penal = dias is not None and 0 <= dias <= VENTANA_HABIL
+    if penal:
+        nota -= 2
+    nota = int(max(1, min(10, round(nota))))
+    detalle = [{"pieza": n, "peso": int(w * 100), "valor": round(v * 10, 1), "texto": t}
+               for n, w, v, t in piezas]
+    if penal:
+        detalle.append({"pieza": "Resultados inminentes", "peso": 0, "valor": -2,
+                        "texto": f"presenta en {dias} días hábiles: se restan 2 puntos"})
+    return nota, detalle
+
+
+DIAS_ES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
+MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+HORA_NY = {"bmo": (7, 0), "amc": (16, 5), "dmh": (12, 0)}   # hora tipica en Nueva York
+
+
+def dia_es(d):
+    return f"{DIAS_ES[d.weekday()]} {d.day} {MESES_ES[d.month - 1]}"
+
+
+def momento(x, hoy):
+    """Hora de publicacion en Espana y ventana en la que no conviene comprar.
+    Antes de la apertura (~7:00 NY) reacciona la sesion de ese dia; tras el
+    cierre (~16:05 NY) reacciona la sesion siguiente."""
+    from zoneinfo import ZoneInfo
+    f = date.fromisoformat(x["fecha"])
+    codigo = x.get("_hora")
+    hora_es = None
+    if codigo in HORA_NY:
+        h, m = HORA_NY[codigo]
+        ny = datetime(f.year, f.month, f.day, h, m, tzinfo=ZoneInfo("America/New_York"))
+        es = ny.astimezone(ZoneInfo("Europe/Madrid"))
+        hora_es = f"~{es.strftime('%H:%M')}"
+    reaccion = np.busday_offset(np.datetime64(f), 1 if codigo == "amc" else 0, roll="forward")
+    despues = np.busday_offset(reaccion, 1)
+    evitar_desde = np.busday_offset(np.datetime64(f), -VENTANA_HABIL, roll="backward")
+    a = lambda v: date.fromisoformat(str(v))
+    return {"hora_es": hora_es, "dia_es": dia_es(f), "reaccion": str(reaccion),
+            "evitar_desde": str(evitar_desde), "compra_desde": str(despues),
+            "_evitar_txt": f"del {dia_es(a(evitar_desde))} al {dia_es(a(reaccion))}",
+            "_despues_txt": dia_es(a(despues))}
+
+
+def lineas_compra(x, hoy):
+    """Dos lineas para la ficha: cuando comprar y cuando no."""
+    m = x["momento"]
+    h = hoy.isoformat()
+    compra = x["veredicto"].startswith("Comprar")
+    if h >= m["compra_desde"]:          # resultados ya digeridos
+        return (f"Comprar: sí, desde el {m['_despues_txt']}" if compra else None), None
+    if h >= m["evitar_desde"]:          # dentro de la ventana
+        return f"Esperar hasta el {m['_despues_txt']}", f"Evitar comprar: {m['_evitar_txt']}"
+    return ("Comprar: sí, desde hoy" if compra else None), f"Evitar comprar: {m['_evitar_txt']}"
+
+
+ETIQUETAS = {  # lenguaje de accion para la web
+    "Favorable": "Comprar", "Favorable tras resultados": "Comprar tras resultados",
+    "Esperar a los resultados": "Esperar a resultados", "Sin ventaja": "No destaca",
+    "Sin opinión": "Sin datos",
+}
+
+
 def frase_historial(h, r):
     trozos = []
     if h:
@@ -412,6 +532,79 @@ def veredicto_ipo(x, hoy):
             " compraron en la oferta, y después estas empresas tienden a rendir menos que el mercado.")
 
 
+# ----------------------------------------------------------------------------
+#  Registro en vivo de los veredictos (para medir su acierto sin mirar atras)
+# ----------------------------------------------------------------------------
+RUTA_REGISTRO = os.path.join(DATOS, "registro_veredictos.json")
+HORIZONTES = (5, 20, 60)
+CODIGOS = ["Comprar", "Comprar tras resultados", "Vigilar", "Esperar", "Esperar a resultados",
+           "Evitar", "No destaca", "Sin datos"]
+
+
+def registrar_veredictos(res, hoy):
+    """Una foto por semana: ticker, etiqueta, fiabilidad y precio de ese dia,
+    con una huella SHA-256 para demostrar que no se toco despues. Se mide a
+    5, 20 y 60 sesiones frente al SPY."""
+    import hashlib
+    import yfinance as yf
+    reg = json.load(open(RUTA_REGISTRO)) if os.path.exists(RUTA_REGISTRO) else {"fotos": [], "resumen": {}}
+    fotos = reg["fotos"]
+    ultima = fotos[-1]["fecha"] if fotos else None
+    nueva = ultima is None or np.busday_count(np.datetime64(ultima), np.datetime64(hoy.isoformat())) >= 5
+    if nueva:
+        filas = sorted({x["ticker"]: [x["ticker"], CODIGOS.index(x["veredicto"]) if x["veredicto"] in CODIGOS else -1,
+                                      x["fiabilidad"], x.get("precio_actual")]
+                        for x in res if x.get("precio_actual")}.values())
+        try:
+            spy = float(yf.download("SPY", period="5d", auto_adjust=True, progress=False)["Close"].dropna().iloc[-1].squeeze())
+        except Exception:
+            spy = None
+        if filas and spy:
+            cuerpo = {"fecha": hoy.isoformat(), "spy": round(spy, 4), "filas": filas}
+            cuerpo["sha256"] = hashlib.sha256(json.dumps(cuerpo, sort_keys=True).encode()).hexdigest()
+            fotos.append(cuerpo)
+            print(f"Registro de veredictos: foto {hoy} con {len(filas)} valores")
+    # evaluacion
+    tickers = sorted({f[0] for foto in fotos for f in foto["filas"]} | {"SPY"})
+    if len(fotos) and any(np.busday_count(np.datetime64(f["fecha"]), np.datetime64(hoy.isoformat())) > HORIZONTES[0]
+                          for f in fotos):
+        try:
+            px = yf.download(tickers, start=fotos[0]["fecha"], auto_adjust=True, progress=False, threads=True)["Close"]
+        except Exception as e:
+            print(f"  Precios del registro no disponibles ({type(e).__name__})")
+            px = None
+        if px is not None:
+            filas = []
+            for foto in fotos:
+                f0 = pd.Timestamp(foto["fecha"])
+                pos = px.index.searchsorted(f0)
+                for h in HORIZONTES:
+                    if pos + h >= len(px.index):
+                        continue
+                    spy_r = float(px["SPY"].iloc[pos + h]) / foto["spy"] - 1
+                    for t, cod, fiab, p0 in foto["filas"]:
+                        if t in px.columns and pd.notna(px[t].iloc[pos + h]) and p0:
+                            ex = float(px[t].iloc[pos + h]) / p0 - 1 - spy_r
+                            filas.append({"h": h, "etiqueta": CODIGOS[cod] if cod >= 0 else "?", "fiab": fiab, "ex": ex})
+            df = pd.DataFrame(filas)
+            res_h = {}
+            if len(df):
+                for h, g in df.groupby("h"):
+                    por = {e: {"n": int(len(x)), "bate_spy_pct": round(100 * float((x["ex"] > 0).mean()), 1),
+                               "media_vs_spy_pct": round(100 * float(x["ex"].mean()), 2)}
+                           for e, x in g.groupby("etiqueta")}
+                    g = g.assign(tramo=pd.cut(g["fiab"], [0, 3, 5, 7, 10], labels=["1-3", "4-5", "6-7", "8-10"]))
+                    fi = {str(e): {"n": int(len(x)), "bate_spy_pct": round(100 * float((x["ex"] > 0).mean()), 1),
+                                   "media_vs_spy_pct": round(100 * float(x["ex"].mean()), 2)}
+                          for e, x in g.groupby("tramo", observed=True)}
+                    res_h[str(h)] = {"por_etiqueta": por, "por_fiabilidad": fi}
+            reg["resumen"] = res_h
+    reg["fotos"] = fotos
+    with open(RUTA_REGISTRO, "w") as f:
+        json.dump(reg, f)
+    return reg.get("resumen", {}), len(fotos), (fotos[0]["fecha"] if fotos else None)
+
+
 def avisos(lista_resultados):
     hoy = np.datetime64(date.today().isoformat())
     out = []
@@ -439,25 +632,46 @@ def main():
     modelo = vista_modelo()
     tickers = {x["ticker"] for x in res}
     hist = historial_bpa(tickers)
-    cerca = {x["ticker"] for x in res
-             if x["en_cartera"] or x["en_ranking"] or modelo.get(x["ticker"], {}).get("p", 0) >= 70
-             or x["fecha"] <= (hoy + timedelta(days=14)).isoformat()}
-    reac = reaccion_tipica(sorted(cerca)[:200])
+    reac = reaccion_tipica(sorted(tickers)[:450])
     print(f"Modelo {len(modelo)} valores · historial BPA {len(hist)} · reaccion {len(reac)}")
+    obj = objetivos_analistas(tickers)
+    print(f"Objetivos de analistas {len(obj)}")
     for x in res:
-        x["percentil_modelo"] = modelo.get(x["ticker"], {}).get("p")
-        x["historial"] = hist.get(x["ticker"])
-        x["reaccion"] = reac.get(x["ticker"])
-        x["veredicto"], x["motivo"] = veredicto(x, modelo, hist, reac, hoy)
+        t = x["ticker"]
+        x["percentil_modelo"] = modelo.get(t, {}).get("p")
+        x["historial"] = hist.get(t)
+        x["reaccion"] = reac.get(t)
+        o = obj.get(t) or {}
+        x["precio_actual"], x["precio_objetivo"] = o.get("actual"), o.get("media")
+        x["objetivo_rango"] = [o.get("minimo"), o.get("maximo")] if o.get("minimo") else None
+        v, x["motivo"] = veredicto(x, modelo, hist, reac, hoy)
+        dias = (int(np.busday_count(np.datetime64(hoy.isoformat()), np.datetime64(x["fecha"])))
+                if x["fecha"] >= hoy.isoformat() else None)
+        x["fiabilidad"], x["fiabilidad_detalle"] = fiabilidad(x, modelo.get(t), hist.get(t), reac.get(t), o, dias)
+        if v in ("Favorable", "Favorable tras resultados") and x["fiabilidad"] < 6:
+            v = "Vigilar"
+            x["motivo"] += f" La fiabilidad ({x['fiabilidad']}/10) no llega a 6, así que queda en vigilar."
+        x["veredicto"] = ETIQUETAS.get(v, v)
+        x["momento"] = momento(x, hoy)
+        x["linea_compra"], x["linea_evitar"] = lineas_compra(x, hoy)
+        for k in [k for k in x["momento"] if k.startswith("_")]:
+            x["momento"].pop(k)
+        x.pop("_hora", None)
     for x in ip:
         x["veredicto"], x["motivo"] = veredicto_ipo(x, hoy)
     mc = macro()
+    try:
+        acierto, n_fotos, desde = registrar_veredictos(res, hoy)
+    except Exception as e:
+        print(f"  Registro de veredictos fallo ({type(e).__name__}: {e})")
+        acierto, n_fotos, desde = {}, 0, None
     salida = {
         "actualizado": datetime.now(timezone.utc).isoformat(),
         "ventana_habil": VENTANA_HABIL,
         "resultados": res,
         "ipos": ip,
         "ipos_esperadas": ipos_esperadas(),
+        "acierto_vivo": {"desde": desde, "fotos": n_fotos, "horizontes": acierto},
         "macro": mc,
         "aviso_cartera": avisos(res),
     }
