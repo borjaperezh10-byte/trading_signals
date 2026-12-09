@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-09T06:43:19.387376+00:00",
+ "actualizado": "2026-12-09T15:21:55.655915+00:00",
  "solo_paper": true,
- "equity_usd": 100000.0,
- "cash_usd": 100000.0,
+ "equity_usd": 100007.31,
+ "cash_usd": 95024.48,
  "gestionados": [
   "ABNB",
   "AIZ",
@@ -15,83 +15,77 @@
   "TRV",
   "VTRS"
  ],
- "posiciones": [],
- "ordenes_hoy": [
+ "posiciones": [
   {
    "ticker": "ABNB",
-   "lado": "buy",
    "acciones": 1.743667,
-   "id": "45b5c70b-d98d-454f-a135-bde32735e166",
-   "estado": "accepted"
+   "valor_usd": 328.829441,
+   "pyg_usd": 2.240612
   },
   {
    "ticker": "AIZ",
-   "lado": "buy",
    "acciones": 2.108884,
-   "id": "814728ee-95d0-4c37-b294-ced583e59a0b",
-   "estado": "accepted"
+   "valor_usd": 662.769519,
+   "pyg_usd": -2.330317
   },
   {
    "ticker": "ALL",
-   "lado": "buy",
    "acciones": 1.922828,
-   "id": "69225ada-c618-4d7d-a1c3-76d403661ad9",
-   "estado": "accepted"
+   "valor_usd": 512.020254,
+   "pyg_usd": 1.201768
   },
   {
    "ticker": "APA",
-   "lado": "buy",
    "acciones": 7.427868,
-   "id": "740a7970-2b6a-42fe-9a58-67dbb2240fce",
-   "estado": "accepted"
+   "valor_usd": 332.619929,
+   "pyg_usd": 0.401491
   },
   {
    "ticker": "CVX",
-   "lado": "buy",
    "acciones": 2.71011,
-   "id": "f0997067-92be-458a-b52d-b1cf3b32da53",
-   "estado": "accepted"
+   "valor_usd": 576.359094,
+   "pyg_usd": 0.428696
   },
   {
    "ticker": "FDX",
-   "lado": "buy",
    "acciones": 1.647253,
-   "id": "4adc3137-a806-4cdb-829e-681c6e290f99",
-   "estado": "accepted"
+   "valor_usd": 507.040946,
+   "pyg_usd": -0.395341
   },
   {
    "ticker": "OXY",
-   "lado": "buy",
    "acciones": 7.85074,
-   "id": "bc187d70-0bab-4030-af15-3a285968ea3a",
-   "estado": "accepted"
+   "valor_usd": 427.11951,
+   "pyg_usd": 1.214329
   },
   {
    "ticker": "TGT",
-   "lado": "buy",
    "acciones": 2.43634,
-   "id": "7cf7ea5d-d6dc-4842-8e71-7ae7a8c2734f",
-   "estado": "accepted"
+   "valor_usd": 422.656263,
+   "pyg_usd": 0.924535
   },
   {
    "ticker": "TRV",
-   "lado": "buy",
    "acciones": 1.749588,
-   "id": "4ad4db4e-945e-4a20-9a6a-8f0dddefc272",
-   "estado": "accepted"
+   "valor_usd": 711.907357,
+   "pyg_usd": 0.752323
   },
   {
    "ticker": "VTRS",
-   "lado": "buy",
    "acciones": 24.808754,
-   "id": "a9873cf5-13df-4d88-aa5a-ef77d467155d",
-   "estado": "accepted"
+   "valor_usd": 501.508962,
+   "pyg_usd": 2.891088
   }
  ],
+ "ordenes_hoy": [],
  "historico": [
   {
    "fecha": "2026-12-09",
    "valor_gestionado_usd": 0
+  },
+  {
+   "fecha": "2026-12-09",
+   "valor_gestionado_usd": 4982.83
   }
  ]
 }
