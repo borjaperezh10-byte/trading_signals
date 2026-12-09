@@ -217,8 +217,19 @@ def main():
         serie = cierres[t].dropna().iloc[-250:]
         fila["precios"] = [[str(i.date()), round(float(v), 2)] for i, v in serie.items()]
         detalle.append(fila)
+    # Para la pestana Calendario: posicion de cada valor del universo en la nota
+    # del modelo (percentil 0-100) y sus dos argumentos principales a favor y en contra.
+    universo_notas = {}
+    pct = combinada.dropna().rank(pct=True)
+    for t, p in pct.items():
+        fu = {f: (None if pd.isna(notas.at[t, f]) else float(notas.at[t, f])) for f in L.TODAS}
+        favor, contra = argumentos(fu)
+        favor = sorted(favor, key=lambda x: "sombra" in x)[:2]
+        contra = sorted(contra, key=lambda x: "sombra" in x)[:2]
+        universo_notas[t] = {"p": int(round(100 * p)), "favor": favor, "contra": contra}
     h0 = estado["historico"][0]
     estado.update({
+        "universo_notas": universo_notas,
         "actualizado": datetime.now(timezone.utc).isoformat(),
         "fecha_datos": str(fecha.date()),
         "pesos_fuentes": {k: round(v, 3) for k, v in pesos.items()},

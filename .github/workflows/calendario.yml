@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "30 5 * * *"
   workflow_dispatch:
+  push:
+    branches: [calendario-analisis]   # TEMPORAL: prueba en la rama; se quita antes de fusionar
+    paths: [engine/calendario.py]
 
 permissions:
   contents: write
@@ -13,7 +16,7 @@ permissions:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
