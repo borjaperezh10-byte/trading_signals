@@ -6,38 +6,38 @@
       "MDT": {
         "fecha": "2026-11-30",
         "precio": 94.79,
-        "precio_actual": 94.12,
+        "precio_actual": 93.7,
         "acciones": 7.4214,
         "stop": 88.27,
-        "pnl_pct": -0.71,
-        "dias": 5
+        "pnl_pct": -1.15,
+        "dias": 6
       },
       "CAH": {
         "fecha": "2026-12-02",
         "precio": 264.89,
-        "precio_actual": 268.01,
+        "precio_actual": 269.39,
         "acciones": 2.8428,
         "stop": 247.7,
-        "pnl_pct": 1.18,
-        "dias": 4
+        "pnl_pct": 1.7,
+        "dias": 5
       },
       "AIZ": {
         "fecha": "2026-12-02",
         "precio": 316.58,
-        "precio_actual": 314.34,
+        "precio_actual": 314.42,
         "acciones": 3.2314,
         "stop": 301.41,
-        "pnl_pct": -0.71,
-        "dias": 4
+        "pnl_pct": -0.68,
+        "dias": 5
       },
       "HCA": {
         "fecha": "2026-12-02",
         "precio": 460.99,
-        "precio_actual": 475.12,
+        "precio_actual": 466.82,
         "acciones": 1.1966,
         "stop": 420.23,
-        "pnl_pct": 3.07,
-        "dias": 4
+        "pnl_pct": 1.26,
+        "dias": 5
       }
     },
     "cerradas": [
@@ -966,6 +966,10 @@
       {
         "d": "2026-12-07",
         "v": 4878.43
+      },
+      {
+        "d": "2026-12-08",
+        "v": 4869.56
       }
     ],
     "ultimo_rebalanceo": null
@@ -977,10 +981,10 @@
       "SNDK": {
         "fecha": "2026-08-20",
         "precio": 1539.71,
-        "precio_actual": 90.83,
+        "precio_actual": 89.6,
         "acciones": 0.3622,
         "stop": 0,
-        "pnl_pct": -94.1,
+        "pnl_pct": -94.18,
         "dias": 0
       }
     },
@@ -1466,6 +1470,10 @@
       {
         "d": "2026-12-07",
         "v": 3214.67
+      },
+      {
+        "d": "2026-12-08",
+        "v": 3214.22
       }
     ],
     "ultimo_rebalanceo": "2026-11-23"
