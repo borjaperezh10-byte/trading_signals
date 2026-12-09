@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import datos from "../public/data/results.json";
 import VistaMultifuente, { retornoMultifuente } from "./multifuente";
 import { VistaVersiones, VistaFuentes } from "./historial";
 import VistaCalendario from "./calendario";
 import VistaCartera from "./cartera";
+import { datosMF, TablaSenales, DetalleSenal, MiniCalendario } from "./senales";
+import {
+  IconoInicio, IconoCartera, IconoSenales, IconoTendencia, IconoCalendario,
+  IconoHistorial, IconoFuentes, IconoInfo, IconoRayo,
+} from "./iconos";
 import type { Resultados, Cartera } from "../lib/tipos";
 
 const r = datos as unknown as Resultados;
@@ -22,6 +27,7 @@ const acc = (n: number) =>
 
 const signo = (n: number) => (n >= 0 ? "+" : "");
 const clase = (n: number) => (n >= 0 ? "positivo" : "negativo");
+const p2 = (n: number) => n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const fecha = (s: string) =>
   new Date(s).toLocaleDateString("es-ES", { day: "2-digit", month: "short" });
@@ -140,7 +146,7 @@ function BloqueCartera({ c, nota }: { c: Cartera; nota: string }) {
 
       {c.curva.length >= 2 && (
         <div style={{ marginTop: 20 }}>
-          <Curva puntos={c.curva} color={c.retorno_pct >= 0 ? "#5fd3a6" : "#e8705f"} />
+          <Curva puntos={c.curva} color={c.retorno_pct >= 0 ? "#22c55e" : "#f05252"} />
         </div>
       )}
 
@@ -185,142 +191,230 @@ function BloqueCartera({ c, nota }: { c: Cartera; nota: string }) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Estado de la bolsa de Nueva York (abierta / cerrada), según la     */
+/*  hora de Nueva York. No tiene en cuenta festivos.                   */
+/* ------------------------------------------------------------------ */
+
+function useBolsaAbierta(): boolean | null {
+  const [abierta, setAbierta] = useState<boolean | null>(null);
+  useEffect(() => {
+    const calcular = () => {
+      const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+      const dia = ny.getDay();
+      const min = ny.getHours() * 60 + ny.getMinutes();
+      setAbierta(dia >= 1 && dia <= 5 && min >= 570 && min < 960);
+    };
+    calcular();
+    const t = setInterval(calcular, 60000);
+    return () => clearInterval(t);
+  }, []);
+  return abierta;
+}
+
+/* Mini gráfico de línea para las tarjetas KPI */
+function Chispa({ valores, color }: { valores: number[]; color: string }) {
+  if (valores.length < 2) return null;
+  const W = 110, H = 44, P = 3;
+  const min = Math.min(...valores), max = Math.max(...valores), rango = max - min || 1;
+  const x = (i: number) => P + (i / (valores.length - 1)) * (W - 2 * P);
+  const y = (v: number) => H - P - ((v - min) / rango) * (H - 2 * P);
+  const d = valores.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  return (
+    <svg className="kpi-chispa" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+      <path d={d} fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={x(valores.length - 1)} cy={y(valores[valores.length - 1])} r="3" fill={color} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /*  Menú lateral                                                       */
 /*                                                                      */
 /*  Añadir una estrategia nueva el día de mañana = añadir una entrada  */
-/*  aquí (id, etiqueta y retorno para el badge) y una rama en el       */
-/*  switch de renderVista(). Nada más cambia.                          */
+/*  aquí (id, etiqueta, icono y retorno para el badge) y una rama en   */
+/*  el bloque de contenido. Nada más cambia.                           */
 /* ------------------------------------------------------------------ */
 
 type VistaId = "resumen" | "cartera" | "momentum" | "multifuente" | "calendario" | "versiones" | "fuentes";
 
 function Pagina() {
   const [vista, setVista] = useState<VistaId>("resumen");
-  const { regimen, cartera } = r;
+  const [elegida, setElegida] = useState<string | null>(datosMF.ranking[0]?.ticker ?? null);
+  const bolsaAbierta = useBolsaAbierta();
+  const { regimen } = r;
   const momentum = r.cartera_momentum;
+  const mf = datosMF;
+  const retMF = retornoMultifuente();
 
-  const items: { id: VistaId; etiqueta: string; retorno?: number }[] = [
-    { id: "resumen", etiqueta: "Resumen" },
-    { id: "cartera", etiqueta: "Cartera" },
-    ...(momentum ? [{ id: "momentum" as VistaId, etiqueta: "Momentum", retorno: momentum.retorno_pct }] : []),
-    { id: "multifuente", etiqueta: "Multifuente", retorno: retornoMultifuente() },
-    { id: "calendario", etiqueta: "Calendario" },
-    { id: "versiones", etiqueta: "Versiones" },
-    { id: "fuentes", etiqueta: "Fuentes" },
+  const items: { id: VistaId; etiqueta: string; icono: JSX.Element; retorno?: number }[] = [
+    { id: "resumen", etiqueta: "Panel principal", icono: <IconoInicio /> },
+    { id: "multifuente", etiqueta: "Multifuente", icono: <IconoSenales />, retorno: retMF },
+    { id: "cartera", etiqueta: "Mi cartera", icono: <IconoCartera /> },
+    ...(momentum ? [{ id: "momentum" as VistaId, etiqueta: "Momentum", icono: <IconoTendencia />, retorno: momentum.retorno_pct }] : []),
+    { id: "calendario", etiqueta: "Calendario", icono: <IconoCalendario /> },
+    { id: "versiones", etiqueta: "Versiones", icono: <IconoHistorial /> },
+    { id: "fuentes", etiqueta: "Fuentes", icono: <IconoFuentes /> },
   ];
 
+  /* Posición del SPY respecto a su media de 200 sesiones, de −10% a +10%,
+     convertida a la escala 0-100 del medidor */
+  const marcaMedidor = Math.max(2, Math.min(98, 50 + regimen.distancia_pct * 5));
+  const diferenciaSpy = mf.rentabilidad - mf.rentabilidad_spy;
+  const curvaMF = mf.historico.map((h) => h.equity);
+  const favorables = mf.ranking.filter((x) => x.en_cartera && x.nota > 0).length;
+  const nPos = Object.keys(mf.posiciones).length;
+
   return (
-    <main className="envoltura">
-      <header className="cabecera">
-        <div className="marca">
-          <div className="logo">
-            <img src="/marca/nextrade-simbolo.png" alt="" width={52} height={52} />
-            <div>
-              <h1 className="titulo">Nex<span className="titulo-acento">Trade</span></h1>
-              <span className="lema">Trading signals</span>
-            </div>
+    <div className="app">
+      {/* ---------- Barra lateral ---------- */}
+      <aside className="lateral">
+        <div className="lateral-marca">
+          <img src="/marca/nextrade-simbolo.png" alt="" width={40} height={40} />
+          <div>
+            <div className="lateral-nombre">Nex<span className="titulo-acento">Trade</span></div>
+            <div className="lateral-lema">Señales de inversión</div>
           </div>
-          <span className="epigrafe">{r.universo} valores · S&amp;P 500 + Nasdaq 100</span>
         </div>
-
-        <div className="estado">
-          <span className={`punto ${regimen.alcista ? "punto--activo" : "punto--parado"}`} />
-          <span>
-            {regimen.alcista
-              ? "Mercado alcista: el SPY está sobre su media de 200 sesiones"
-              : "Mercado bajista: el SPY está bajo su media de 200 sesiones"}
-          </span>
-        </div>
-
-        <p className="nota" style={{ marginTop: 12 }}>
-          SPY en <span className="dato">{eur(regimen.spy)}</span>, su media de 200 sesiones en{" "}
-          <span className="dato">{eur(regimen.sma200)}</span>{" "}
-          (<span className={`dato ${clase(regimen.distancia_pct)}`}>
-            {signo(regimen.distancia_pct)}{regimen.distancia_pct}%
-          </span>). Datos del {r.fecha_datos}.
-        </p>
-
-        {r.es_demo && (
-          <div className="aviso">
-            <strong>Datos de ejemplo.</strong> Lanza el flujo <em>Señales diarias</em> desde
-            la pestaña Actions de GitHub para sustituirlos por datos reales de mercado.
-          </div>
-        )}
-      </header>
-
-      <div className="layout">
-        {/* ---------- Menú lateral ---------- */}
-        <nav className="menu" aria-label="Estrategias">
+        <nav className="nav" aria-label="Secciones">
           {items.map((it) => (
-            <button
-              key={it.id}
-              className={`menu-item ${vista === it.id ? "menu-item--activo" : ""}`}
-              onClick={() => setVista(it.id)}
-            >
-              <span>{it.etiqueta}</span>
+            <button key={it.id}
+                    className={`nav-item ${vista === it.id ? "nav-item--activo" : ""}`}
+                    aria-current={vista === it.id ? "page" : undefined}
+                    onClick={() => setVista(it.id)}>
+              {it.icono}
+              <span className="nav-texto">{it.etiqueta}</span>
               {it.retorno !== undefined && (
-                <span className={`menu-badge ${clase(it.retorno)}`}>
-                  {signo(it.retorno)}{it.retorno.toFixed(1)}%
+                <span className={`nav-badge ${clase(it.retorno)}`}>
+                  {signo(it.retorno)}{it.retorno.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                 </span>
               )}
             </button>
           ))}
         </nav>
+        <div className="lateral-pie">
+          <strong>Cartera fantasma</strong>
+          Dinero ficticio, precios reales. {r.universo} valores del S&amp;P 500 y Nasdaq 100.
+        </div>
+      </aside>
+
+      <div className="principal">
+        {/* ---------- Cabecera con estado del mercado ---------- */}
+        <header className="barra">
+          <div className="barra-grupo">
+            <span className={`estado ${regimen.alcista ? "estado--verde" : "estado--rojo"}`}
+                  title={`SPY ${eur(regimen.spy)} · media de 200 sesiones ${eur(regimen.sma200)}`}>
+              <span className={`punto ${regimen.alcista ? "punto--activo" : "punto--parado"}`} />
+              <span>
+                {regimen.alcista ? "Mercado alcista" : "Mercado bajista"} · SPY{" "}
+                <span className={clase(regimen.distancia_pct)}>{Math.abs(regimen.distancia_pct).toLocaleString("es-ES")}%</span>
+                {" "}{regimen.distancia_pct >= 0 ? "por encima" : "por debajo"} de su media de 200 sesiones
+              </span>
+            </span>
+            {bolsaAbierta !== null && (
+              <span className="estado">
+                <span className={`punto ${bolsaAbierta ? "punto--activo" : "punto--parado"}`} />
+                Bolsa de Nueva York {bolsaAbierta ? "abierta" : "cerrada"}
+              </span>
+            )}
+          </div>
+          <div className="barra-meta">
+            Datos del <b>{r.fecha_datos}</b><br />
+            Actualizado {new Date(r.generado).toLocaleString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
+          </div>
+        </header>
+
+        <main className="cuerpo">
+          {r.es_demo && (
+            <div className="aviso">
+              <strong>Datos de ejemplo.</strong> Lanza el flujo <em>Señales diarias</em> desde
+              la pestaña Actions de GitHub para sustituirlos por datos reales de mercado.
+            </div>
+          )}
 
         {/* ---------- Contenido ---------- */}
         <div className="contenido">
 
           {vista === "resumen" && (
             <>
-              <section className="seccion" style={{ marginTop: 0 }}>
-                <div className="seccion-cabecera">
-                  <span className="epigrafe">Comparativa</span>
-                  <h2 className="seccion-titulo">Carteras fantasma</h2>
-                  <p className="nota">
-                    Mismo capital de partida ({eur(cartera.capital_inicial)}), dinero
-                    ficticio, precios reales. Pulsa una pestaña para ver el detalle completo.
-                  </p>
-                </div>
-                <div className="duo">
-                  <button className="resumen-card" onClick={() => setVista("multifuente")}>
-                    <span className="panel-titulo"><span>Multifuente</span><span className="etiqueta">mensual</span></span>
-                    <div className={`panel-cifra ${clase(retornoMultifuente() ?? 0)}`}>
-                      {signo(retornoMultifuente() ?? 0)}{(retornoMultifuente() ?? 0).toFixed(2)}%
-                    </div>
-                    <p className="nota">Modelo principal, en sombra</p>
-                  </button>
-                  {momentum && (
-                    <button className="resumen-card" onClick={() => setVista("momentum")}>
-                      <span className="panel-titulo"><span>Momentum</span><span className="etiqueta">mensual</span></span>
-                      <div className={`panel-cifra ${clase(momentum.retorno_pct)}`}>
-                        {signo(momentum.retorno_pct)}{momentum.retorno_pct}%
+              <div className="kpis">
+                <button className="kpi" onClick={() => setVista("multifuente")}>
+                  <span className="kpi-titulo">Cartera fantasma del modelo <IconoInfo /></span>
+                  {mf.es_demo ? (
+                    <span className="kpi-sub" style={{ marginTop: 10 }}>Empieza con la primera ejecución.</span>
+                  ) : (
+                    <div className="kpi-fila">
+                      <div>
+                        <div className={`kpi-cifra ${clase(mf.rentabilidad)}`}>{signo(mf.rentabilidad)}{p2(mf.rentabilidad)}%</div>
+                        <div className="kpi-sub">{eur(mf.equity)} € de {eur(mf.capital_inicial)} €</div>
                       </div>
-                      <p className="nota">{eur(momentum.equity)} · {momentum.posiciones.length} abiertas</p>
-                    </button>
+                      <Chispa valores={curvaMF} color={mf.rentabilidad >= 0 ? "#22c55e" : "#f05252"} />
+                    </div>
                   )}
-                </div>
-              </section>
+                </button>
 
-
-              {r.top_momentum && r.top_momentum.length > 0 && (
-                <section className="seccion">
-                  <div className="seccion-cabecera">
-                    <span className="epigrafe">Ranking de fuerza actual</span>
-                    <p className="nota" style={{ marginTop: 8 }}>
-                      Los valores más fuertes hoy. La cartera de momentum se ajustará
-                      a esta lista en el próximo rebalanceo, no antes.
-                    </p>
+                <div className="kpi">
+                  <span className="kpi-titulo">Frente al SPY <IconoTendencia /></span>
+                  <div className={`kpi-cifra ${clase(diferenciaSpy)}`}>
+                    {signo(diferenciaSpy)}{p2(diferenciaSpy)} puntos
                   </div>
-                  <p className="dato" style={{ lineHeight: 2 }}>
-                    {r.top_momentum.map((t, i) => (
-                      <span key={t}>
-                        <span style={{ color: "var(--apagado)" }}>{i + 1}.</span> {t}
-                        {i < r.top_momentum!.length - 1 ? "   " : ""}
-                      </span>
-                    ))}
-                  </p>
-                </section>
+                  <div className="kpi-sub">
+                    SPY en el mismo periodo: {signo(mf.rentabilidad_spy)}{p2(mf.rentabilidad_spy)}%
+                  </div>
+                </div>
+
+                <div className="kpi">
+                  <span className="kpi-titulo">Posiciones abiertas <IconoRayo /></span>
+                  <div className="kpi-cifra">{nPos}</div>
+                  <span className="kpi-chip">{favorables} con nota favorable · rebalanceo mensual</span>
+                </div>
+
+                <div className="kpi">
+                  <span className="kpi-titulo">Tendencia del mercado <IconoInfo /></span>
+                  <div className={`kpi-cifra ${regimen.alcista ? "positivo" : "negativo"}`}>
+                    {regimen.alcista ? "Alcista" : "Bajista"}
+                  </div>
+                  <div className="medidor" aria-hidden="true">
+                    <span className="medidor-marca" style={{ left: `${marcaMedidor}%` }} />
+                  </div>
+                  <div className="kpi-sub" style={{ marginTop: 8 }}>
+                    SPY {eur(regimen.spy)} · media 200 sesiones {eur(regimen.sma200)}
+                  </div>
+                </div>
+
+                {momentum && (
+                  <button className="kpi" onClick={() => setVista("momentum")}>
+                    <span className="kpi-titulo">Momentum <IconoTendencia /></span>
+                    <div className={`kpi-cifra ${clase(momentum.retorno_pct)}`}>
+                      {signo(momentum.retorno_pct)}{p2(momentum.retorno_pct)}%
+                    </div>
+                    <div className="kpi-sub">{eur(momentum.equity)} € · {momentum.posiciones.length} abiertas</div>
+                  </button>
+                )}
+              </div>
+
+              {mf.ranking.length > 0 ? (
+                <div className="tablero">
+                  <TablaSenales filas={mf.ranking} elegida={elegida} onElegir={setElegida} />
+                  <div className="columna-detalle">
+                    <DetalleSenal x={mf.ranking.find((x) => x.ticker === elegida)} />
+                    <MiniCalendario onVerTodo={() => setVista("calendario")} />
+                  </div>
+                </div>
+              ) : (
+                <div className="tablero">
+                  <section className="seccion">
+                    <div className="vacio"><p>Las señales aparecerán tras la primera ejecución del modelo.</p></div>
+                  </section>
+                  <div className="columna-detalle">
+                    <MiniCalendario onVerTodo={() => setVista("calendario")} />
+                  </div>
+                </div>
               )}
+
+              <p className="nota" style={{ marginTop: 16 }}>
+                El modelo aún no ha superado su criterio (batir al SPY con menos caída):
+                sus señales son para observar, no para operar.
+              </p>
             </>
           )}
 
@@ -369,7 +463,6 @@ function Pagina() {
           {vista === "fuentes" && <VistaFuentes />}
 
         </div>
-      </div>
 
       <footer className="pie">
         <p>
@@ -381,7 +474,9 @@ function Pagina() {
           no anticipan los futuros y operar en bolsa puede acarrear la pérdida del capital.
         </p>
       </footer>
-    </main>
+        </main>
+      </div>
+    </div>
   );
 }
 
