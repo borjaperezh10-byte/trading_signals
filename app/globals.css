@@ -557,3 +557,31 @@ a { color: var(--ambar); }
 /* El layout ya no está limitado a 880px: se ensancha para dar sitio
    al menu + contenido, manteniendo cabecera y pie legibles */
 .envoltura { max-width: 1080px; }
+
+/* --- Pestaña Cartera: formulario ----------------------------------------- */
+.entrada {
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  color: var(--texto);
+  font-family: var(--dato);
+  font-size: 14px;
+  padding: 8px 10px;
+}
+.entrada:focus { outline: none; border-color: var(--ambar); }
+.boton {
+  background: var(--superficie-2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  font-size: 14px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: border-color .12s, color .12s;
+}
+.boton:hover:not(:disabled) { border-color: var(--ambar); color: var(--ambar); }
+.boton:disabled { opacity: .5; cursor: default; }
+.boton--primario { background: var(--ambar); border-color: var(--ambar); color: #12161c; font-weight: 600; }
+.boton--primario:hover:not(:disabled) { color: #12161c; filter: brightness(1.08); }
+.boton--peque { padding: 3px 10px; font-size: 12.5px; }
