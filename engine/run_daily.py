@@ -65,12 +65,49 @@ def guardar(c):
         json.dump(c, f, indent=2, ensure_ascii=False)
 
 
+def ajustar_splits(cart, precios_hoy):
+    """Corrige posiciones abiertas tras un split: Yahoo ajusta los precios
+    historicos pero no el precio de compra guardado. Si el valor ha tenido
+    splits desde la compra, se multiplican las acciones y se divide el precio
+    de compra (y el stop) por el factor, sin cambiar lo invertido."""
+    import yfinance as yf
+    for tk, p in cart.get("posiciones", {}).items():
+        try:
+            sp = yf.Ticker(tk).splits
+        except Exception:
+            continue
+        if sp is None or not len(sp):
+            continue
+        sp.index = pd.to_datetime(sp.index).tz_localize(None)
+        desde = pd.Timestamp(p.get("ajustado_hasta") or p["fecha"])
+        nuevos = sp[sp.index > desde]
+        if not len(nuevos):
+            continue
+        factor = float(nuevos.prod())
+        if factor <= 0 or abs(factor - 1) < 1e-9:
+            continue
+        p["acciones"] = round(p["acciones"] * factor, 6)
+        p["precio"] = round(p["precio"] / factor, 4)
+        if p.get("stop"):
+            p["stop"] = round(p["stop"] / factor, 4)
+        p["ajustado_hasta"] = str(nuevos.index[-1].date())
+        print(f"  Split en {tk}: factor {factor:g}, posicion corregida")
+
+
 def equity_de(cart, precios_hoy):
     """Valora la cartera y actualiza el precio actual de cada posicion."""
     total = cart["cash"]
     for tk, p in cart["posiciones"].items():
         px = precios_hoy.get(tk)
-        px = float(px) if px is not None and pd.notna(px) else p["precio"]
+        previo = p.get("precio_actual") or p["precio"]
+        if px is None or pd.isna(px):
+            print(f"  AVISO {tk}: sin precio hoy, se mantiene el ultimo ({previo})")
+            px = previo
+        elif previo and abs(float(px) / previo - 1) > 0.5:
+            print(f"  AVISO {tk}: salto de precio sospechoso {previo} -> {float(px):.2f}; "
+                  f"se mantiene el ultimo hasta confirmarlo")
+            px = previo
+        px = float(px)
         p["precio_actual"] = round(px, 2)
         p["pnl_pct"] = round((px / p["precio"] - 1) * 100, 2)
         total += px * p["acciones"]
@@ -306,6 +343,8 @@ def main():
     print(f"  Senyales pullback: {len(senales)}")
 
     carteras = cargar()
+    for _c in carteras.values():
+        ajustar_splits(_c, precios_hoy)
 
     eq_pb = gestionar_pullback(carteras["pullback"], datos, senales, fecha, precios_hoy)
     print(f"  Cartera pullback: {eq_pb:,.2f}")

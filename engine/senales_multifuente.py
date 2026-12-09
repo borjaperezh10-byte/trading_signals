@@ -161,6 +161,23 @@ def main():
         "capital_inicial": CAPITAL, "cash": CAPITAL, "posiciones": {},
         "historico": [], "ultimo_rebalanceo": None, "operaciones": []}
     px = cierres.iloc[-1]
+    # Splits: Yahoo ajusta los precios pasados; las acciones guardadas no.
+    aplicados = estado.setdefault("splits_aplicados", {})
+    for t in list(estado["posiciones"]):
+        try:
+            sp = yf.Ticker(t).splits
+        except Exception:
+            continue
+        if sp is None or not len(sp):
+            continue
+        sp.index = pd.to_datetime(sp.index).tz_localize(None)
+        compras = [o["fecha"] for o in estado["operaciones"] if o["ticker"] == t]
+        desde = pd.Timestamp(max([aplicados.get(t, "1900-01-01")] + compras[-1:]))
+        nuevos = sp[sp.index > desde]
+        if len(nuevos):
+            estado["posiciones"][t] *= float(nuevos.prod())
+            aplicados[t] = str(nuevos.index[-1].date())
+            print(f"  Split en {t}: factor {float(nuevos.prod()):g}")
     valor_pos = sum(acc * float(px.get(t, np.nan)) for t, acc in estado["posiciones"].items()
                     if pd.notna(px.get(t, np.nan)))
     equity = estado["cash"] + valor_pos

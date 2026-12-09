@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import datos from "../public/data/results.json";
+import mfDatos from "../public/data/multifuente.json";
 import VistaMultifuente, { retornoMultifuente } from "./multifuente";
 import { VistaVersiones, VistaFuentes } from "./historial";
 import VistaCalendario from "./calendario";
@@ -412,8 +413,9 @@ function Pagina() {
               )}
 
               <p className="nota" style={{ marginTop: 16 }}>
-                El modelo aún no ha superado su criterio (batir al SPY con menos caída):
-                sus señales son para observar, no para operar.
+                {(mfDatos as unknown as { config?: { supera_criterio?: boolean } }).config?.supera_criterio
+                  ? "El modelo supera su criterio en el backtest (batir al SPY con menos caída), pero aún debe confirmarlo en la cartera fantasma durante unos meses: sus señales son para observar y practicar, todavía no para dinero real."
+                  : "El modelo aún no ha superado su criterio (batir al SPY con menos caída): sus señales son para observar, no para operar."}
               </p>
             </>
           )}
