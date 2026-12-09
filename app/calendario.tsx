@@ -190,9 +190,9 @@ export default function VistaCalendario() {
             queda hasta él. No es una predicción nuestra y suele ir por detrás del precio.</div>
           <div><b>Fiabilidad</b>: de 1 a 10, lo sólida que es la idea de compra. Púlsala para ver de qué sale.</div>
         </div>
-        <details className="explicacion-detalle" style={{ marginBottom: 14 }}>
-          <summary className="info-toggle">Cómo se decide «¿Qué hacer?» y la fiabilidad</summary>
-          <div className="explicacion">
+        <details className="ayuda-cal" style={{ marginBottom: 14 }}>
+          <summary className="ver-mas">Cómo se decide «¿Qué hacer?» y la fiabilidad</summary>
+          <div className="panel" style={{ marginTop: 10 }}>
             <p className="nota">Pulsa cada etiqueta para ver el motivo.</p>
             <p className="nota" style={{ marginTop: 8 }}>
               La etiqueta es lo que opina hoy el modelo de la empresa, no una apuesta a sus resultados:
