@@ -464,6 +464,14 @@
    "motivo": "Rentabilidad de ~200 anomalías publicadas sin sesgo de supervivencia, antes y después de 2016: contraste para fijar los pesos de partida.",
    "origen": "Borja",
    "url": "https://www.openassetpricing.com"
+  },
+  {
+   "nombre": "Estrategia Pullback (comprar retrocesos con RSI en tendencia)",
+   "tipo": "Estrategia",
+   "estado": "descartada",
+   "motivo": "Primera estrategia del proyecto. El backtest no le encontró ventaja frente al índice; retirada de la web a petición de Borja.",
+   "origen": "Borja",
+   "url": null
   }
  ]
 }

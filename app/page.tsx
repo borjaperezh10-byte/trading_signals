@@ -4,7 +4,7 @@ import { useState } from "react";
 import datos from "../public/data/results.json";
 import VistaMultifuente, { retornoMultifuente } from "./multifuente";
 import { VistaVersiones, VistaFuentes } from "./historial";
-import type { Resultados, Cartera, Senal, ParametrosPullback } from "../lib/tipos";
+import type { Resultados, Cartera } from "../lib/tipos";
 
 const r = datos as unknown as Resultados;
 
@@ -70,84 +70,6 @@ function Curva({ puntos, color }: { puntos: { d: string; v: number }[]; color: s
   );
 }
 
-/* ------------------------------------------------------------------ */
-/*  Explicación de una señal: por qué esta y por qué esa cantidad      */
-/* ------------------------------------------------------------------ */
-
-function ExplicacionSenal({ s, params }: { s: Senal; params?: ParametrosPullback }) {
-  const f = s.fundamental;
-  const tieneFund = f && (f.sector || f.per || f.cap_b);
-
-  return (
-    <details className="explicacion-detalle">
-      <summary className="info-toggle" aria-label={`Por qué ${s.ticker}`}>i</summary>
-      <div className="explicacion">
-        <div className="explicacion-grupo">
-          <div className="explicacion-titulo">Por qué aparece</div>
-          <div className="criterio">
-            <span className="criterio-check">✓</span>
-            <span className="criterio-texto">
-              Tendencia alcista: precio <b>{eur(s.precio_ref)}</b> por encima de su
-              media de 200 sesiones (<b>{s.sma200 ? eur(s.sma200) : "—"}</b>), y la
-              media de 50 (<b>{s.sma50 ? eur(s.sma50) : "—"}</b>) por encima de la de 200.
-            </span>
-          </div>
-          <div className="criterio">
-            <span className="criterio-check">✓</span>
-            <span className="criterio-texto">
-              Retroceso de corto plazo: RSI(4) en <b>{s.rsi}</b>, por debajo del
-              umbral de {params?.rsi_entrada ?? 25}.
-            </span>
-          </div>
-          <div className="criterio">
-            <span className="criterio-check">✓</span>
-            <span className="criterio-texto">
-              Liquidez suficiente: volumen medio de{" "}
-              <b>{s.vol_dolar_m ? `${s.vol_dolar_m}M $` : "—"}</b> al día.
-            </span>
-          </div>
-          <div className="criterio">
-            <span className="criterio-check">✓</span>
-            <span className="criterio-texto">
-              Fuerza relativa: <b>{signo(s.roc)}{s.roc}%</b> a 6 meses — puesto{" "}
-              <b>{s.ranking ?? "?"}</b> de <b>{s.num_candidatos ?? "?"}</b> valores
-              que cumplían el resto de condiciones hoy.
-            </span>
-          </div>
-        </div>
-
-        <div className="explicacion-grupo">
-          <div className="explicacion-titulo">Por qué esa cantidad</div>
-          <div className="formula">
-{`Riesgo asumido = ${((params?.riesgo_por_op ?? 0.01) * 100).toFixed(0)}% del capital
-Stop = precio − (${params?.atr_multiplo_stop ?? 2.5} × ATR) = ${eur(s.precio_ref)} − (${params?.atr_multiplo_stop ?? 2.5} × ${eur(s.atr)}) = `}<span className="resultado">{eur(s.stop)}</span>{`
-Distancia al stop = `}<span className="resultado">{eur(s.atr * (params?.atr_multiplo_stop ?? 2.5))}</span>{` por acción
-
-Acciones = (riesgo en € ÷ distancia al stop), topado al ${((params?.max_peso_posicion ?? 0.25) * 100).toFixed(0)}% de la cartera
-        → `}<span className="resultado">{acc(s.acciones)} acciones · {eur(s.importe)} $ · riesgo {eur(s.riesgo_eur)} $</span>
-          </div>
-        </div>
-
-        {tieneFund && (
-          <div className="explicacion-grupo" style={{ marginBottom: 0 }}>
-            <div className="explicacion-titulo">
-              Contexto fundamental <span style={{ opacity: 0.7 }}>(no filtra, solo informativo)</span>
-            </div>
-            <div>
-              {f?.sector && <span className="fundamental-chip">Sector <b>{f.sector}</b></span>}
-              {f?.per && <span className="fundamental-chip">PER <b>{f.per}</b></span>}
-              {f?.cap_b && <span className="fundamental-chip">Cap. <b>{f.cap_b} mM$</b></span>}
-              {f?.margen_pct != null && <span className="fundamental-chip">Margen <b>{f.margen_pct}%</b></span>}
-            </div>
-          </div>
-        )}
-      </div>
-    </details>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/*  Bloque de cartera, reutilizable para las dos estrategias           */
 /* ------------------------------------------------------------------ */
 
 function BloqueCartera({ c, nota }: { c: Cartera; nota: string }) {
@@ -268,21 +190,19 @@ function BloqueCartera({ c, nota }: { c: Cartera; nota: string }) {
 /*  switch de renderVista(). Nada más cambia.                          */
 /* ------------------------------------------------------------------ */
 
-type VistaId = "resumen" | "pullback" | "momentum" | "multifuente" | "versiones" | "fuentes" | "sistema";
+type VistaId = "resumen" | "momentum" | "multifuente" | "versiones" | "fuentes";
 
 function Pagina() {
   const [vista, setVista] = useState<VistaId>("resumen");
-  const { regimen, senales, cartera, metricas } = r;
+  const { regimen, cartera } = r;
   const momentum = r.cartera_momentum;
 
   const items: { id: VistaId; etiqueta: string; retorno?: number }[] = [
     { id: "resumen", etiqueta: "Resumen" },
-    { id: "pullback", etiqueta: "Pullback", retorno: cartera.retorno_pct },
     ...(momentum ? [{ id: "momentum" as VistaId, etiqueta: "Momentum", retorno: momentum.retorno_pct }] : []),
     { id: "multifuente", etiqueta: "Multifuente", retorno: retornoMultifuente() },
     { id: "versiones", etiqueta: "Versiones" },
     { id: "fuentes", etiqueta: "Fuentes" },
-    { id: "sistema", etiqueta: "Sistema" },
   ];
 
   return (
@@ -297,8 +217,8 @@ function Pagina() {
           <span className={`punto ${regimen.alcista ? "punto--activo" : "punto--parado"}`} />
           <span>
             {regimen.alcista
-              ? "Mercado alcista — el sistema puede abrir posiciones"
-              : "Mercado bajista — el sistema no abre posiciones nuevas"}
+              ? "Mercado alcista: el SPY está sobre su media de 200 sesiones"
+              : "Mercado bajista: el SPY está bajo su media de 200 sesiones"}
           </span>
         </div>
 
@@ -345,19 +265,19 @@ function Pagina() {
               <section className="seccion" style={{ marginTop: 0 }}>
                 <div className="seccion-cabecera">
                   <span className="epigrafe">Comparativa</span>
-                  <h2 className="seccion-titulo">Las dos estrategias, en paralelo</h2>
+                  <h2 className="seccion-titulo">Carteras fantasma</h2>
                   <p className="nota">
                     Mismo capital de partida ({eur(cartera.capital_inicial)}), dinero
                     ficticio, precios reales. Pulsa una pestaña para ver el detalle completo.
                   </p>
                 </div>
                 <div className="duo">
-                  <button className="resumen-card" onClick={() => setVista("pullback")}>
-                    <span className="panel-titulo"><span>Pullback</span><span className="etiqueta">diaria</span></span>
-                    <div className={`panel-cifra ${clase(cartera.retorno_pct)}`}>
-                      {signo(cartera.retorno_pct)}{cartera.retorno_pct}%
+                  <button className="resumen-card" onClick={() => setVista("multifuente")}>
+                    <span className="panel-titulo"><span>Multifuente</span><span className="etiqueta">mensual</span></span>
+                    <div className={`panel-cifra ${clase(retornoMultifuente() ?? 0)}`}>
+                      {signo(retornoMultifuente() ?? 0)}{(retornoMultifuente() ?? 0).toFixed(2)}%
                     </div>
-                    <p className="nota">{eur(cartera.equity)} · {cartera.posiciones.length} abiertas</p>
+                    <p className="nota">Modelo principal, en sombra</p>
                   </button>
                   {momentum && (
                     <button className="resumen-card" onClick={() => setVista("momentum")}>
@@ -369,54 +289,8 @@ function Pagina() {
                     </button>
                   )}
                 </div>
-                {momentum && (
-                  <p className="nota" style={{ marginTop: 14 }}>
-                    Diferencia:{" "}
-                    <span className={`dato ${clase(momentum.retorno_pct - cartera.retorno_pct)}`}>
-                      {signo(momentum.retorno_pct - cartera.retorno_pct)}
-                      {(momentum.retorno_pct - cartera.retorno_pct).toFixed(2)} puntos
-                    </span>{" "}
-                    a favor de momentum. Con pocas semanas de historial este número
-                    todavía no es informativo.
-                  </p>
-                )}
               </section>
 
-              <section className="seccion">
-                <div className="seccion-cabecera">
-                  <span className="epigrafe">Paso 1</span>
-                  <h2 className="seccion-titulo">Órdenes para mañana (pullback)</h2>
-                  <p className="nota">Cifras listas para copiar en el bróker.</p>
-                </div>
-                {senales.length === 0 ? (
-                  <div className="vacio">
-                    <p>Hoy no hay ninguna orden.</p>
-                    <p>
-                      {regimen.alcista
-                        ? "Ningún valor cumple las condiciones de entrada."
-                        : "El filtro de régimen está activo: no se abren posiciones."}
-                    </p>
-                  </div>
-                ) : (
-                  senales.slice(0, 5).map((s) => (
-                    <article className="orden" key={s.ticker}>
-                      <div className="orden-fila">
-                        <div style={{ display: "flex", alignItems: "baseline" }}>
-                          <span className="orden-ticker">{s.ticker}</span>
-                          <span className="orden-accion">COMPRAR</span>
-                          <ExplicacionSenal s={s} params={r.parametros_pullback} />
-                        </div>
-                        <span className="orden-importe">{eur(s.importe)} $</span>
-                      </div>
-                    </article>
-                  ))
-                )}
-                {senales.length > 5 && (
-                  <button className="ver-mas" onClick={() => setVista("pullback")}>
-                    Ver las {senales.length - 5} señales restantes en la pestaña Pullback →
-                  </button>
-                )}
-              </section>
 
               {r.top_momentum && r.top_momentum.length > 0 && (
                 <section className="seccion">
@@ -438,63 +312,6 @@ function Pagina() {
                 </section>
               )}
             </>
-          )}
-
-          {vista === "pullback" && (
-            <section className="seccion" style={{ marginTop: 0 }}>
-              <div className="seccion-cabecera">
-                <span className="epigrafe">Estrategia diaria</span>
-                <h2 className="seccion-titulo">Pullback en tendencia</h2>
-                <p className="nota">
-                  Compra retrocesos (RSI bajo) en valores sobre su media de 200 sesiones.
-                  Posiciones de días. El backtest histórico no le encontró ventaja frente
-                  al índice — sigue viva para comprobarlo con precios reales.
-                </p>
-              </div>
-
-              <div style={{ marginBottom: 28 }}>
-                <span className="epigrafe">Órdenes para mañana</span>
-                <div style={{ marginTop: 14 }}>
-                  {senales.length === 0 ? (
-                    <div className="vacio">
-                      <p>Hoy no hay ninguna orden.</p>
-                      <p>
-                        {regimen.alcista
-                          ? "Ningún valor cumple las condiciones de entrada."
-                          : "El filtro de régimen está activo: no se abren posiciones."}
-                      </p>
-                    </div>
-                  ) : (
-                    senales.map((s) => (
-                      <article className="orden" key={s.ticker}>
-                        <div className="orden-fila">
-                          <div style={{ display: "flex", alignItems: "baseline" }}>
-                            <span className="orden-ticker">{s.ticker}</span>
-                            <span className="orden-accion">COMPRAR</span>
-                            <ExplicacionSenal s={s} params={r.parametros_pullback} />
-                          </div>
-                          <span className="orden-importe">{eur(s.importe)} $</span>
-                        </div>
-                        <hr className="orden-separador" />
-                        <div className="orden-campos">
-                          <div><span className="campo-etiqueta">Acciones</span><span className="campo-valor">{acc(s.acciones)}</span></div>
-                          <div><span className="campo-etiqueta">Referencia</span><span className="campo-valor">{eur(s.precio_ref)}</span></div>
-                          <div><span className="campo-etiqueta">Stop</span><span className="campo-valor negativo">{eur(s.stop)}</span></div>
-                          <div><span className="campo-etiqueta">Riesgo</span><span className="campo-valor destacado">{eur(s.riesgo_eur)} $</span></div>
-                          <div><span className="campo-etiqueta">RSI(4)</span><span className="campo-valor">{s.rsi}</span></div>
-                          <div><span className="campo-etiqueta">Fuerza 6m</span><span className={`campo-valor ${clase(s.roc)}`}>{signo(s.roc)}{s.roc}%</span></div>
-                        </div>
-                      </article>
-                    ))
-                  )}
-                </div>
-              </div>
-
-              <span className="epigrafe">Cartera fantasma</span>
-              <div style={{ marginTop: 14 }}>
-                <BloqueCartera c={cartera} nota="Dinero ficticio, precios reales." />
-              </div>
-            </section>
           )}
 
           {vista === "momentum" && momentum && (
@@ -539,43 +356,6 @@ function Pagina() {
           {vista === "versiones" && <VistaVersiones />}
           {vista === "fuentes" && <VistaFuentes />}
 
-          {vista === "sistema" && (
-            <section className="seccion" style={{ marginTop: 0 }}>
-              <div className="seccion-cabecera">
-                <span className="epigrafe">Validación</span>
-                <h2 className="seccion-titulo">Salud del sistema</h2>
-                <p className="nota">
-                  Resultado de aplicar las reglas de pullback al histórico desde 2015.
-                  Si el factor de beneficio baja de 1,3 o la caída máxima supera el 20%,
-                  toca revisar las reglas.
-                </p>
-              </div>
-
-              <div className="rejilla">
-                {["CAGR", "Max Drawdown", "Profit factor", "Win rate",
-                  "Ratio R medio", "Nº operaciones", "Sharpe", "Días medios"].map((k) => (
-                  <div className="celda" key={k}>
-                    <span className="campo-etiqueta">{k}</span>
-                    <div className="celda-valor">{String(metricas[k] ?? "—")}</div>
-                  </div>
-                ))}
-              </div>
-
-              <p className="nota" style={{ marginTop: 16 }}>
-                Comprar y mantener el SPY en el mismo periodo:{" "}
-                <span className={`dato ${clase(r.buy_and_hold_spy)}`}>
-                  {signo(r.buy_and_hold_spy)}{r.buy_and_hold_spy}%
-                </span>. Si el sistema no bate esta cifra ajustada por riesgo, el
-                índice es la opción racional.
-              </p>
-
-              {r.curva_backtest.length >= 2 && (
-                <div style={{ marginTop: 24 }}>
-                  <Curva puntos={r.curva_backtest} color="#f2a93b" />
-                </div>
-              )}
-            </section>
-          )}
         </div>
       </div>
 
