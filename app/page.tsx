@@ -8,6 +8,7 @@ import VistaCartera from "./cartera";
 import VistaHoy from "./hoy";
 import VistaRanking from "./ranking";
 import VistaLaboratorio from "./laboratorio";
+import BannerSalud from "./salud";
 import poly from "../public/data/polymarket.json";
 import {
   IconoInicio, IconoCartera, IconoSenales, IconoCalendario, IconoHistorial,
@@ -139,6 +140,8 @@ function Pagina() {
               la pestaña Actions de GitHub para sustituirlos por datos reales de mercado.
             </div>
           )}
+
+          <BannerSalud />
 
         {/* ---------- Contenido ---------- */}
         <div className="contenido">

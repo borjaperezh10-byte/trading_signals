@@ -935,3 +935,5 @@ button.kpi:hover { border-color: var(--borde); }
 /* Calendario: veredicto desplegable */
 .veredicto summary { list-style: none; cursor: pointer; }
 .veredicto summary::-webkit-details-marker { display: none; }
+.aviso--rojo { border-color: var(--coral); background: rgba(240,82,82,.08); }
+.aviso--rojo strong { color: #f87171; }

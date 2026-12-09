@@ -4,6 +4,7 @@ import lab from "../public/data/lab_cartera.json";
 import reg from "../public/data/registro_senales.json";
 import poly from "../public/data/polymarket.json";
 import rob from "../public/data/lab_robustez.json";
+import fug from "../public/data/lab_auditoria_fugas.json";
 import { datosMF as d, NOMBRES } from "./senales";
 
 /* Vista del modelo multifuente en sombra. Lee dos archivos:
@@ -147,6 +148,7 @@ export default function VistaValidacion() {
         </section>
       )}
 
+      <AuditoriaFugas />
       <RegistroSenales />
 
       <section className="seccion">
@@ -162,7 +164,103 @@ export default function VistaValidacion() {
 
 type Apunte = { fecha: string; puesto: number; ticker: string; precio: number;
   resultado: Record<string, { accion: number; spy: number; extra: number }> };
-const R = reg as unknown as { senales: Apunte[]; resumen: Record<string, { n: number; extra_medio?: number; baten_spy_pct?: number }> };
+type PorH = Record<string, number | null>;
+const R = reg as unknown as {
+  senales: Apunte[]; resumen: Record<string, { n: number; extra_medio?: number; baten_spy_pct?: number }>;
+  resumen_lotes?: { lotes: number; maduros?: PorH; integridad_rota?: number | unknown[];
+    alfa_top10?: PorH; "acierto_top10_%"?: PorH; spread_top_menos_bottom?: PorH };
+};
+
+const fmtPct = (v: number | null | undefined) =>
+  v == null ? "—" : `${v >= 0 ? "+" : ""}${v.toLocaleString("es-ES")} %`;
+
+function LotesSellados() {
+  const L = R.resumen_lotes;
+  if (!L || !L.lotes) return null;
+  const rotos = Array.isArray(L.integridad_rota) ? L.integridad_rota.length : (L.integridad_rota ?? 0);
+  return (
+    <div style={{ marginTop: 18 }}>
+      <div className="detalle-bloque-titulo">Lotes semanales sellados ({L.lotes})</div>
+      <p className="nota">Cada semana se guardan los 10 mejores, los puestos 11-20 y los 10 peores con
+        una huella digital (SHA-256) que impide cambiarlos después. Si el modelo sirve, los 10 mejores
+        deben batir al SPY y a los 10 peores.</p>
+      {rotos > 0 && (
+        <div className="aviso aviso--rojo" style={{ marginTop: 8 }}>
+          <strong>{rotos} lote(s) con la huella rota:</strong> alguien o algo los ha modificado.
+        </div>
+      )}
+      <div className="desplazable" style={{ marginTop: 10 }}>
+        <table className="tabla">
+          <thead><tr><th>Horizonte</th><th>Lotes medidos</th><th>10 mejores vs SPY</th><th>Aciertan</th><th>Mejores − peores</th></tr></thead>
+          <tbody>
+            {["5", "20", "60"].map((h) => {
+              const alfa = L.alfa_top10?.[h];
+              const sp = L.spread_top_menos_bottom?.[h];
+              return (
+                <tr key={h}>
+                  <td>{h} sesiones</td>
+                  <td>{L.maduros?.[h] ?? 0}</td>
+                  <td className={alfa == null ? "nota" : alfa >= 0 ? "positivo" : "negativo"}>{fmtPct(alfa)}</td>
+                  <td>{L["acierto_top10_%"]?.[h] != null ? `${L["acierto_top10_%"]![h]} %` : "—"}</td>
+                  <td className={sp == null ? "nota" : sp >= 0 ? "positivo" : "negativo"}>{sp == null ? "—" : `${sp >= 0 ? "+" : ""}${sp.toLocaleString("es-ES")} puntos`}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+type MetT = { cagr?: number; dd?: number; ic?: number };
+const FU = fug as unknown as { matriz?: { veredicto?: string }; test4?: Record<string, Record<string, MetT>> };
+const VARIANTES: Record<string, string> = {
+  A_v43_actual: "v4.3 tal cual",
+  B_solo_sorpresa_yahoo: "Solo sorpresa de resultados (Yahoo)",
+  C_solo_recomendaciones_yahoo: "Solo recomendaciones (Yahoo)",
+  D_tres_fuentes: "Sin resultados y analistas (3 fuentes)",
+  E_sorpresa_sec: "Sorpresa de resultados de la SEC",
+  F_recomendaciones_retraso_1d: "Recomendaciones con 1 día de retraso",
+};
+
+function AuditoriaFugas() {
+  const t4 = FU.test4;
+  if (!t4 && !FU.matriz?.veredicto) return null;
+  const tramos: [string, string][] = [["disenyo", "2016-22"], ["validacion", "2023-26"], ["24m", "24 meses"], ["largo", "2016-26"]];
+  return (
+    <section className="seccion">
+      <div className="seccion-cabecera">
+        <span className="epigrafe">Auditoría de fugas</span>
+        <h2 className="seccion-titulo">¿Está inflado el backtest?</h2>
+        <p className="nota">Se comprueba si los datos de Yahoo (resultados y recomendaciones de
+          analistas) cuelan información del futuro, cambiando esa fuente por alternativas. Cada celda:
+          rentabilidad anual / caída máxima.</p>
+      </div>
+      {FU.matriz?.veredicto && (
+        <div className="aviso" style={{ marginBottom: 14 }}><strong>Veredicto:</strong> {FU.matriz.veredicto}</div>
+      )}
+      {t4 && (
+        <div className="desplazable">
+          <table className="tabla">
+            <thead><tr><th>Variante</th>{tramos.map(([, et]) => <th key={et}>{et}</th>)}</tr></thead>
+            <tbody>
+              {Object.entries(t4).map(([k, v]) => (
+                <tr key={k}>
+                  <td>{VARIANTES[k] ?? k.replace(/^[A-Z]_/, "").replace(/_/g, " ")}</td>
+                  {tramos.map(([t]) => (
+                    <td key={t}>{v[t]?.cagr != null ? `${v[t].cagr}%` : "—"}
+                      {v[t]?.dd != null && <span className="nota"> / {v[t].dd}%</span>}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  );
+}
 
 export function RegistroSenales() {
   const ultimos = [...R.senales].reverse().slice(0, 30);
@@ -192,6 +290,7 @@ export function RegistroSenales() {
           );
         })}
       </div>
+      <LotesSellados />
       {ultimos.length > 0 && (
         <div className="desplazable" style={{ marginTop: 12 }}>
           <table className="tabla">
