@@ -39,7 +39,8 @@ DATOS = os.path.join(DIR, "..", "public", "data")
 SALIDA = os.path.join(DATOS, "calendario.json")
 BASE = "https://finnhub.io/api/v1"
 DIAS_ATRAS, DIAS_ADELANTE = 7, 60
-IPO_ATRAS, IPO_ADELANTE = 60, 90
+IPO_ATRAS, IPO_ADELANTE = 60, 180
+REGISTRO_ATRAS = 120   # registradas en la SEC sin fecha: las de los ultimos 4 meses
 VENTANA_HABIL = 5
 
 # Dia en que la Fed anuncia su decision de tipos (segundo dia de cada reunion).
@@ -149,7 +150,7 @@ def precio_salida(texto):
 
 def ipos():
     hoy = date.today()
-    cal = finnhub("/calendar/ipo", **{"from": (hoy - timedelta(days=IPO_ATRAS)).isoformat(),
+    cal = finnhub("/calendar/ipo", **{"from": (hoy - timedelta(days=REGISTRO_ATRAS)).isoformat(),
                                       "to": (hoy + timedelta(days=IPO_ADELANTE)).isoformat()})
     lista = []
     for e in (cal or {}).get("ipoCalendar", []):
@@ -157,7 +158,15 @@ def ipos():
         if estado == "withdrawn":
             continue
         valor = e.get("totalSharesValue")
-        lista.append({
+        if estado == "priced" and (e.get("date") or "") < (hoy - timedelta(days=IPO_ATRAS)).isoformat():
+            continue
+        if estado == "priced":
+            certeza = "Ya cotiza" if (e.get("date") or "") <= hoy.isoformat() else "Precio fijado"
+        elif estado == "expected":
+            certeza = "Con fecha y precio" if (e.get("date") or "") >= hoy.isoformat() else "Pendiente"
+        else:
+            certeza = "Registrada en la SEC"
+        lista.append({"certeza": certeza,
             "fecha": e.get("date"), "ticker": e.get("symbol") or None, "nombre": e.get("name"),
             "bolsa": e.get("exchange"), "estado": estado,
             "precio_rango": e.get("price"), "precio_salida": precio_salida(e.get("price")),
@@ -182,6 +191,14 @@ def ipos():
             print(f"  Precios de IPOs no disponibles ({type(e).__name__})")
     # las grandes primero dentro de cada fecha
     return sorted(lista, key=lambda x: (x["fecha"] or "", -(x["importe_m"] or 0)))
+
+
+def ipos_esperadas():
+    try:
+        return json.load(open(os.path.join(DIR, "ipos_esperadas.json")))
+    except Exception as e:
+        print(f"  ipos_esperadas.json no leido ({type(e).__name__})")
+        return {"empresas": []}
 
 
 def macro():
@@ -369,6 +386,10 @@ def veredicto_ipo(x, hoy):
         if cambio is not None and cambio > 30:
             texto += f" Ya cotiza un {cambio}% por encima de su precio de salida: buena parte de la euforia está pagada."
         return "Esperar", texto
+    if x.get("certeza") == "Registrada en la SEC":
+        return ("Esperar", "Solo ha presentado los papeles a la SEC: aún no hay fecha ni precio, y muchas"
+                " nunca llegan a salir. Comprar el primer día suele salir caro y después estas empresas"
+                " tienden a rendir menos que el mercado.")
     return ("Esperar", "Comprar el primer día suele salir caro: el salto inicial se lo llevan quienes"
             " compraron en la oferta, y después estas empresas tienden a rendir menos que el mercado.")
 
@@ -418,6 +439,7 @@ def main():
         "ventana_habil": VENTANA_HABIL,
         "resultados": res,
         "ipos": ip,
+        "ipos_esperadas": ipos_esperadas(),
         "macro": mc,
         "aviso_cartera": avisos(res),
     }
