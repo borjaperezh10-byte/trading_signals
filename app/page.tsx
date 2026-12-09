@@ -1,5 +1,6 @@
 "use client";
 
+import { Termino as T } from "./glosario";
 import { useEffect, useState } from "react";
 import datos from "../public/data/results.json";
 import { retornoMultifuente, RadarPolymarket } from "./multifuente";
@@ -102,7 +103,7 @@ function Pagina() {
           ))}
         </nav>
         <div className="lateral-pie">
-          <strong>Cartera fantasma</strong>
+          <strong><T id="cartera_fantasma">Cartera fantasma</T></strong>
           Dinero ficticio, precios reales. {r.universo} valores del S&amp;P 500 y Nasdaq 100.
         </div>
       </aside>
@@ -115,9 +116,9 @@ function Pagina() {
                   title={`SPY ${eur(regimen.spy)} · media de 200 sesiones ${eur(regimen.sma200)}`}>
               <span className={`punto ${regimen.alcista ? "punto--activo" : "punto--parado"}`} />
               <span>
-                {regimen.alcista ? "Mercado alcista" : "Mercado bajista"} · SPY{" "}
+                <T id={regimen.alcista ? "alcista" : "bajista"}>{regimen.alcista ? "Mercado alcista" : "Mercado bajista"}</T> · <T id="spy">SPY</T>{" "}
                 <span className={clase(regimen.distancia_pct)}>{Math.abs(regimen.distancia_pct).toLocaleString("es-ES")}%</span>
-                {" "}{regimen.distancia_pct >= 0 ? "por encima" : "por debajo"} de su media de 200 sesiones
+                {" "}{regimen.distancia_pct >= 0 ? "por encima" : "por debajo"} de su <T id="media200">media de 200 sesiones</T>
               </span>
             </span>
             {bolsaAbierta !== null && (

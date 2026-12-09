@@ -202,6 +202,12 @@ def main():
         if len(nuevos):
             estado["posiciones"][t] *= float(nuevos.prod())
             aplicados[t] = str(nuevos.index[-1].date())
+            # las operaciones antiguas NO se tocan; se apunta el split para que
+            # quien calcule rentabilidades multiplique acciones (y divida precios)
+            # de las operaciones anteriores a esa fecha por el factor
+            for f_sp, fac in nuevos.items():
+                estado.setdefault("ajustes_split", []).append(
+                    {"ticker": t, "fecha": str(f_sp.date()), "factor": float(fac)})
             print(f"  Split en {t}: factor {float(nuevos.prod()):g}")
     valor_pos = sum(acc * float(px.get(t, np.nan)) for t, acc in estado["posiciones"].items()
                     if pd.notna(px.get(t, np.nan)))
@@ -274,6 +280,7 @@ def main():
         "rentabilidad": round(100 * (equity / estado["capital_inicial"] - 1), 2),
         "rentabilidad_spy": round(100 * (spy / h0["spy"] - 1), 2),
         "ranking": detalle,
+        "precios_posiciones": {t: round(float(px[t]), 4) for t in estado["posiciones"] if pd.notna(px.get(t, np.nan))},
     })
     with open(RUTA, "w") as f:
         json.dump(estado, f, indent=1, ensure_ascii=False, default=str)

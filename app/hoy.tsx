@@ -1,5 +1,6 @@
 "use client";
 
+import { Termino as T } from "./glosario";
 import { useState } from "react";
 import alp from "../public/data/alpaca_paper.json";
 import {
@@ -133,7 +134,7 @@ export default function VistaHoy({ regimen, onIr }: { regimen: Regimen; onIr: (v
     <>
       <div className="kpis">
         <div className="kpi">
-          <span className="kpi-titulo">Cartera del modelo <IconoInfo /></span>
+          <span className="kpi-titulo"><T id="cartera_fantasma">Cartera del modelo</T> <IconoInfo /></span>
           {mf.es_demo ? (
             <span className="kpi-sub" style={{ marginTop: 10 }}>Empieza con la primera ejecución.</span>
           ) : (
@@ -148,7 +149,7 @@ export default function VistaHoy({ regimen, onIr }: { regimen: Regimen; onIr: (v
         </div>
 
         <div className="kpi">
-          <span className="kpi-titulo">Frente al SPY <IconoTendencia /></span>
+          <span className="kpi-titulo"><span>Frente al <T id="spy">SPY</T></span> <IconoTendencia /></span>
           <div className={`kpi-cifra ${cls(diferenciaSpy)}`}>{signo(diferenciaSpy)}{p2(diferenciaSpy)} puntos</div>
           <div className="kpi-sub">SPY en el mismo periodo: {signo(mf.rentabilidad_spy)}{p2(mf.rentabilidad_spy)}%</div>
         </div>
@@ -162,7 +163,7 @@ export default function VistaHoy({ regimen, onIr }: { regimen: Regimen; onIr: (v
         </div>
 
         <div className="kpi">
-          <span className="kpi-titulo">Próximo rebalanceo <IconoCalendario /></span>
+          <span className="kpi-titulo"><T id="rebalanceo">Próximo rebalanceo</T> <IconoCalendario /></span>
           <div className="kpi-cifra">{diasRebal} {diasRebal === 1 ? "día" : "días"}</div>
           <div className="kpi-sub">
             Hábiles, hasta el {rebal.toLocaleDateString("es-ES", { weekday: "short", day: "2-digit", month: "short" })}
@@ -170,7 +171,7 @@ export default function VistaHoy({ regimen, onIr }: { regimen: Regimen; onIr: (v
         </div>
 
         <div className="kpi">
-          <span className="kpi-titulo">Tendencia del mercado <IconoInfo /></span>
+          <span className="kpi-titulo"><T id="media200">Tendencia del mercado</T> <IconoInfo /></span>
           <div className={`kpi-cifra ${regimen.alcista ? "positivo" : "negativo"}`}>
             {regimen.alcista ? "Alcista" : "Bajista"}
           </div>
@@ -195,7 +196,7 @@ export default function VistaHoy({ regimen, onIr }: { regimen: Regimen; onIr: (v
         <div style={{ display: "flex", flexDirection: "column", gap: 20, minWidth: 0 }}>
           <section className="seccion" style={{ marginTop: 0 }}>
             <div className="caja-cabecera">
-              <span className="caja-titulo">Modelo frente al SPY</span>
+              <span className="caja-titulo">Modelo frente al <T id="spy">SPY</T></span>
               <span className="nota">Rentabilidad acumulada desde el inicio de la cartera fantasma</span>
             </div>
             <CurvaComparada series={series} />
@@ -209,7 +210,7 @@ export default function VistaHoy({ regimen, onIr }: { regimen: Regimen; onIr: (v
             <div className="desplazable">
               <table className="tabla">
                 <thead>
-                  <tr><th>Acción</th><th>Puesto</th><th>Señal</th><th>Peso</th><th>Por qué está</th><th>Resultados</th></tr>
+                  <tr><th>Acción</th><th><T id="puesto">Puesto</T></th><th><T id="senal">Señal</T></th><th><T id="peso">Peso</T></th><th>Por qué está</th><th>Resultados</th></tr>
                 </thead>
                 <tbody>
                   {posiciones.map((t) => {
@@ -238,8 +239,8 @@ export default function VistaHoy({ regimen, onIr }: { regimen: Regimen; onIr: (v
               </table>
             </div>
             <p className="nota" style={{ marginTop: 12 }}>
-              Puesto en el ranking de hoy. El modelo conserva un valor mientras siga entre los
-              {" "}{2 * (mf.config?.n ?? 10)} primeros (regla de retención), para no rotar de más.
+              El modelo conserva un valor mientras siga entre los {2 * (mf.config?.n ?? 10)} primeros
+              (<T id="retencion">regla de retención</T>).
             </p>
           </section>
 

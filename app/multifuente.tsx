@@ -1,5 +1,6 @@
 "use client";
 
+import { Termino as T } from "./glosario";
 import lab from "../public/data/lab_cartera.json";
 import reg from "../public/data/registro_senales.json";
 import poly from "../public/data/polymarket.json";
@@ -75,7 +76,7 @@ export default function VistaValidacion() {
           </div>
           <div className="desplazable">
             <table className="tabla">
-              <thead><tr><th>Periodo</th><th>Modelo anual</th><th>Caída</th><th>SPY anual</th><th>Caída SPY</th></tr></thead>
+              <thead><tr><th>Periodo</th><th><T id="cagr">Modelo anual</T></th><th><T id="caida">Caída</T></th><th><T id="spy">SPY</T> anual</th><th>Caída SPY</th></tr></thead>
               <tbody>
                 <tr><td>2023-2026</td><td>{val.cagr}%</td><td>{val.dd}%</td><td>{spyVal.cagr}%</td><td>{spyVal.dd}%</td></tr>
                 {m24 && spy24 && (
@@ -91,12 +92,11 @@ export default function VistaValidacion() {
         <div className="seccion-cabecera">
           <span className="epigrafe">Fuentes</span>
           <h2 className="seccion-titulo">Peso actual y acierto histórico</h2>
-          <p className="nota">IC: correlación entre la nota de hoy y la rentabilidad del mes
-            siguiente (2016-2026). Por encima de 0,02 de forma estable ya es útil.</p>
+          <p className="nota">Medido de 2016 a 2026. Las fuentes en <T id="sombra">sombra</T> tienen peso 0 %.</p>
         </div>
         <div className="desplazable">
           <table className="tabla">
-            <thead><tr><th>Fuente</th><th>Peso</th><th>IC</th><th>t</th></tr></thead>
+            <thead><tr><th><T id="fuente">Fuente</T></th><th><T id="peso">Peso</T></th><th><T id="ic">IC</T></th><th><T id="t">t</T></th></tr></thead>
             <tbody>
               {Object.keys(NOMBRES).map((f) => (
                 <tr key={f}>
@@ -117,12 +117,11 @@ export default function VistaValidacion() {
             <span className="epigrafe">Robustez</span>
             <h2 className="seccion-titulo">¿Aporta el ranking o es suerte?</h2>
             <p className="nota">Se comparan 300 carteras al azar construidas con las mismas reglas.
-              Percentil 90 = el modelo lo hizo mejor que 9 de cada 10 carteras al azar.
               {RB.config?.etiqueta ? ` Configuración medida: ${RB.config.etiqueta}.` : ""}</p>
           </div>
           <div className="desplazable">
             <table className="tabla">
-              <thead><tr><th>Tramo</th><th>Modelo anual</th><th>Caída</th><th>Azar (mediana)</th><th>Azar 10-90 %</th><th>Percentil</th></tr></thead>
+              <thead><tr><th>Tramo</th><th><T id="cagr">Modelo anual</T></th><th><T id="caida">Caída</T></th><th>Azar (mediana)</th><th>Azar 10-90 %</th><th><T id="percentil">Percentil</T></th></tr></thead>
               <tbody>
                 {TRAMOS.filter(([k]) => azar[k]).map(([k, et]) => {
                   const z = azar[k];
@@ -137,12 +136,12 @@ export default function VistaValidacion() {
           </div>
           {RB.dsr && (
             <p className="nota" style={{ marginTop: 12 }}>
-              <strong>Sharpe deflactado</strong> (corrige la suerte de haber probado unas
+              <strong><T id="dsr">Sharpe deflactado</T></strong> (tras probar unas
               {" "}{RB.dsr.ensayos_declarados ?? "—"} configuraciones):{" "}
               {[["validacion", "validación"], ["largo", "2016-2026"]].map(([k, et]) => {
                 const x = RB.dsr?.[k] as { "dsr_%"?: number; aprueba_95?: boolean } | undefined;
                 return x?.["dsr_%"] != null ? `${et} ${x["dsr_%"]} %${x.aprueba_95 ? " (aprueba)" : " (no llega al 95 %)"}` : null;
-              }).filter(Boolean).join(" · ")}. Por encima del 95 % se considera que la ventaja no es casualidad.
+              }).filter(Boolean).join(" · ")}.
             </p>
           )}
         </section>
@@ -180,7 +179,7 @@ function LotesSellados() {
   const rotos = Array.isArray(L.integridad_rota) ? L.integridad_rota.length : (L.integridad_rota ?? 0);
   return (
     <div style={{ marginTop: 18 }}>
-      <div className="detalle-bloque-titulo">Lotes semanales sellados ({L.lotes})</div>
+      <div className="detalle-bloque-titulo"><T id="lote_sellado">Lotes semanales sellados</T> ({L.lotes})</div>
       <p className="nota">Cada semana se guardan los 10 mejores, los puestos 11-20 y los 10 peores con
         una huella digital (SHA-256) que impide cambiarlos después. Si el modelo sirve, los 10 mejores
         deben batir al SPY y a los 10 peores.</p>
@@ -191,7 +190,7 @@ function LotesSellados() {
       )}
       <div className="desplazable" style={{ marginTop: 10 }}>
         <table className="tabla">
-          <thead><tr><th>Horizonte</th><th>Lotes medidos</th><th>10 mejores vs SPY</th><th>Aciertan</th><th>Mejores − peores</th></tr></thead>
+          <thead><tr><th>Horizonte</th><th>Lotes medidos</th><th><T id="alfa">10 mejores vs SPY</T></th><th>Aciertan</th><th>Mejores − peores</th></tr></thead>
           <tbody>
             {["5", "20", "60"].map((h) => {
               const alfa = L.alfa_top10?.[h];
@@ -232,7 +231,7 @@ function AuditoriaFugas() {
     <section className="seccion">
       <div className="seccion-cabecera">
         <span className="epigrafe">Auditoría de fugas</span>
-        <h2 className="seccion-titulo">¿Está inflado el backtest?</h2>
+        <h2 className="seccion-titulo">¿Está inflado el <T id="backtest">backtest</T>?</h2>
         <p className="nota">Se comprueba si los datos de Yahoo (resultados y recomendaciones de
           analistas) cuelan información del futuro, cambiando esa fuente por alternativas. Cada celda:
           rentabilidad anual / caída máxima.</p>
@@ -268,7 +267,7 @@ export function RegistroSenales() {
     <section className="seccion">
       <div className="seccion-cabecera">
         <span className="epigrafe">Auditoría</span>
-        <h2 className="seccion-titulo">Registro de señales</h2>
+        <h2 className="seccion-titulo"><T id="registro">Registro de señales</T></h2>
         <p className="nota">Cada día se apuntan las 10 mejores notas con su precio de cierre, sin
           poder cambiarlas después. A los 5, 20 y 60 días se mide cuánto ganaron o perdieron frente
           al SPY. Es la prueba real del modelo, fuera de cualquier backtest.</p>
@@ -323,7 +322,7 @@ export function RadarPolymarket() {
     <section className="seccion">
       <div className="seccion-cabecera">
         <span className="epigrafe">Contexto macro (sombra)</span>
-        <h2 className="seccion-titulo">Radar Polymarket</h2>
+        <h2 className="seccion-titulo">Radar <T id="polymarket">Polymarket</T></h2>
         <p className="nota">Probabilidades de los mercados de predicción sobre la Fed, tipos,
           aranceles o recesión. Lo que importa es el salto: si una probabilidad se mueve 15 puntos o
           más en un día, es información nueva. No influye en la cartera; se está midiendo.</p>

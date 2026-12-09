@@ -1,5 +1,6 @@
 "use client";
 
+import { Termino as T } from "./glosario";
 import { Fragment, useState } from "react";
 import ver from "../public/data/versiones.json";
 import fu from "../public/data/fuentes.json";
@@ -57,11 +58,11 @@ export function VistaVersiones() {
         <h2 className="seccion-titulo">Versiones del modelo</h2>
         <p className="nota">Cada versión recalculada con los datos actuales (incluidas las empresas
           deslistadas) en los últimos 1, 2, 5 y 10 años{hayW ? ` hasta ${W.fin}` : ""}, frente al SPY:
-          rentabilidad anual / caída máxima, y debajo la diferencia con el SPY. Pulsa una versión
+          <T id="cagr">rentabilidad anual</T> / <T id="caida">caída máxima</T>, y debajo la diferencia con el <T id="spy">SPY</T>. Pulsa una versión
           para ver qué cambia y su veredicto.</p>
         <p className="nota">Los últimos 1 y 2 años son datos que ninguna versión usó para elegir su
           configuración. Los de 5 y 10 años incluyen el periodo de diseño (2016-2022), así que ahí
-          los modelos parten con ventaja. Criterio para darlo por bueno: ganar más que el SPY con
+          los modelos parten con ventaja (<T id="sobreajuste">riesgo de sobreajuste</T>). Criterio para darlo por bueno: ganar más que el SPY con
           menos caída.</p>
       </div>
       <div className="desplazable">
@@ -154,7 +155,7 @@ export function VistaFuentes() {
                           {new URL(f.url).hostname.replace("www.", "")}</a>
                       : <span className="nota">—</span>}</td>
                     <td>{f.tipo}</td>
-                    <td><span className={color(f.estado)}>{f.estado}</span></td>
+                    <td><T id={f.estado === "activa" ? "activa" : f.estado === "sombra" ? "sombra" : f.estado === "descartada" ? "descartada" : "-"}><span className={color(f.estado)}>{f.estado}</span></T></td>
                     <td>{f.peso ?? "—"}</td>
                   </tr>
                   {abiertaEsta && (

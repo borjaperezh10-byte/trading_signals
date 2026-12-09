@@ -1,5 +1,6 @@
 "use client";
 
+import { Termino as T } from "./glosario";
 import { useMemo, useState } from "react";
 import mf from "../public/data/multifuente.json";
 import cal from "../public/data/calendario.json";
@@ -173,7 +174,7 @@ export function TablaSenales({ filas, elegida, onElegir, titulo = "Señales del 
         <table className="tabla">
           <thead>
             <tr>
-              <th>Acción</th><th>Señal</th><th>Nota</th><th>Precio</th>
+              <th>Acción</th><th><T id="senal">Señal</T></th><th><T id="nota">Nota</T></th><th>Precio</th>
               <th>1 mes</th><th>1 año</th><th>Resultados</th><th>Estado</th>
             </tr>
           </thead>
@@ -208,9 +209,7 @@ export function TablaSenales({ filas, elegida, onElegir, titulo = "Señales del 
           </tbody>
         </table>
       </div>
-      <p className="nota" style={{ marginTop: 12 }}>
-        Nota de −1 a +1 combinando las fuentes del modelo. Pulsa una fila para ver su análisis.
-      </p>
+      <p className="nota" style={{ marginTop: 12 }}>Pulsa una fila para ver su análisis.</p>
     </section>
   );
 }
@@ -286,9 +285,9 @@ export function DetalleSenal({ x }: { x: Fila | undefined }) {
       {x.precios && x.precios.length > 1 && <GraficoPrecio precios={x.precios} />}
 
       <div className="datos-par">
-        <div><span className="campo-etiqueta">Nota del modelo</span>
+        <div><span className="campo-etiqueta"><T id="nota">Nota del modelo</T></span>
           <span className="campo-valor" style={{ color: colorNota(x.nota) }}>{num2(x.nota)}</span></div>
-        <div><span className="campo-etiqueta">Peso en la cartera fantasma</span>
+        <div><span className="campo-etiqueta"><T id="peso">Peso en la cartera fantasma</T></span>
           <span className="campo-valor">{x.peso_objetivo ? `${(100 * x.peso_objetivo).toFixed(1).replace(".", ",")}%` : "No está"}</span></div>
         <div><span className="campo-etiqueta">Próximos resultados</span>
           <span className="campo-valor">{x.proximos_resultados ? diaCorto(x.proximos_resultados) : "Sin fecha"}</span></div>
@@ -308,12 +307,12 @@ export function DetalleSenal({ x }: { x: Fila | undefined }) {
       </div>
 
       <div className="detalle-bloque">
-        <div className="detalle-bloque-titulo">Puntuación de cada fuente</div>
-        <p className="nota">De −1 (en contra) a +1 (a favor).</p>
+        <div className="detalle-bloque-titulo"><T id="fuente">Puntuación de cada fuente</T></div>
+        <p className="nota">De −1 (en contra) a +1 (a favor). Las marcadas «sombra» aún no cuentan en la nota.</p>
         <div style={{ marginTop: 8 }}>
           {fuentes.map(([f, v]) => (
             <div className="fuente-fila" key={f}>
-              <span>{NOMBRES[f] ?? f}</span>
+              <span>{["tendencia", "calidad", "resultados", "valoracion"].includes(f) ? <T id={f}>{NOMBRES[f]}</T> : f in NOMBRES ? <T id="sombra">{NOMBRES[f]}</T> : f}</span>
               <span className="fuente-barra">
                 <span style={{
                   left: v >= 0 ? "50%" : `${50 + v * 50}%`, width: `${Math.abs(v) * 50}%`,
