@@ -227,6 +227,55 @@ def recomendaciones_con_retraso(yh, tickers, fecha, dias_habiles):
     return L.nota(pd.Series(rat, dtype=float)).reindex(tickers)
 
 
+def fiscal(tramos, sc, ctx, bench, tipos=(0.19, 0.21)):
+    """Aproximacion: con ~65 % de rotacion mensual casi todo lo ganado se
+    realiza cada ano, asi que el modelo tributa cada 31-dic por la ganancia
+    neta del ano (con perdidas compensables 4 anos). Un fondo indexado
+    (traspasable) solo tributa al vender, al final. Los dividendos sufren lo
+    mismo en ambos (retencion 15 % en EE. UU., deducible en Espana), asi que
+    se dejan fuera de la comparacion."""
+    out = {}
+    for tr in ("validacion", "largo"):
+        r = C.simular(tramos[tr], ctx["cierres_ff"], ctx["rets"], sc, CARCASA["n"], CARCASA["reparto"],
+                      CARCASA["tope"], None, ctx["sectores"], retener=CARCASA["retener"], banda=CARCASA["banda"])
+        curva = r[0]
+        sp = bench.reindex(curva.index).ffill()
+        sp = sp / sp.iloc[0]
+        anos = (curva.index[-1] - curva.index[0]).days / 365.25
+        fila = {"anos": round(anos, 1)}
+        for tipo in tipos:
+            valor, perdidas = 1.0, []
+            fin_ano = curva.groupby(curva.index.year).last()
+            ini = 1.0
+            previo = curva.iloc[0]
+            for y, v in fin_ano.items():
+                g = valor * (v / previo - 1)
+                valor += g
+                if g > 0:
+                    comp = min(g, sum(p for _, p in perdidas))
+                    resto = comp
+                    nuevas = []
+                    for yy, p in perdidas:
+                        usa = min(p, resto)
+                        resto -= usa
+                        if p - usa > 0 and y - yy < 4:
+                            nuevas.append((yy, p - usa))
+                    perdidas = nuevas
+                    valor -= tipo * (g - comp)
+                else:
+                    perdidas = [(yy, p) for yy, p in perdidas if y - yy < 4] + [(y, -g)]
+                previo = v
+            spy_final = 1 + (sp.iloc[-1] - 1) * (1 - tipo) if sp.iloc[-1] > 1 else sp.iloc[-1]
+            fila[f"tipo_{int(tipo * 100)}"] = {
+                "modelo_cagr_neto": round(100 * (valor ** (1 / anos) - 1), 1),
+                "fondo_spy_cagr_neto_vendiendo_al_final": round(100 * (spy_final ** (1 / anos) - 1), 1)}
+        fila["modelo_cagr_bruto"] = round(100 * (curva.iloc[-1] ** (1 / anos) - 1), 1)
+        fila["spy_cagr_bruto"] = round(100 * (sp.iloc[-1] ** (1 / anos) - 1), 1)
+        out[tr] = fila
+        print(f"  {tr}: {fila}")
+    return out
+
+
 # ---------------------------------------------------------------------------
 
 def main():
@@ -437,6 +486,10 @@ def main():
     t6 = {tr: correr(tramos[tr], base, ctx_l) for tr in ("disenyo", "validacion", "24m", "largo")}
     print("  v4.3 con precios limpios: " + " | ".join(f"{k}: {m['cagr']}%/{m['dd']}%" for k, m in t6.items()))
     out["test6_picos"] = {"lista": lista_out, "v43_precios_limpios": t6}
+
+    # ---------------- Test 7: impuestos para un residente en Espana ----------------
+    print("\n=== TEST 7: DESPUES DE IMPUESTOS (residente en Espana) ===")
+    out["test7_fiscal"] = fiscal(tramos, base, ctx, bench)
 
     # ---------------- Matriz de decision ----------------
     A, B, Cc = t4["A_v43_actual"], t4["B_solo_sorpresa_yahoo"], t4["C_solo_recomendaciones_yahoo"]

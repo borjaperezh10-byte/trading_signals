@@ -92,7 +92,7 @@ def contraste_french():
 
 
 EULER = 0.5772156649015329
-ENSAYOS_DECLARADOS = 350   # configuraciones probadas en 9 versiones (cuenta de la auditoria)
+ENSAYOS_DECLARADOS = 360   # ~350 en 9 versiones + 6 de la ablacion de "resultados" + 4 del PEAD con volumen
 
 
 def mensual(curva):
