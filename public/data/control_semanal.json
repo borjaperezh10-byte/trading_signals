@@ -1,0 +1,72 @@
+{
+ "semanas": [
+  {
+   "semana": "2026-S50",
+   "fecha": "2026-12-10",
+   "lotes": 1,
+   "lotes_rotos": [],
+   "diferencia_pesos_%": 0.11,
+   "ok": true,
+   "problemas": [],
+   "avisos": [
+    "En cartera pero fuera de los 20 primeros del último lote: ['FDX'] (se venderán en el próximo rebalanceo)"
+   ]
+  }
+ ],
+ "actualizado": "2026-12-10T10:00:13.288253+00:00",
+ "ultimo": {
+  "semana": "2026-S50",
+  "fecha": "2026-12-10",
+  "lotes": 1,
+  "lotes_rotos": [],
+  "diferencia_pesos_%": 0.11,
+  "ok": true,
+  "problemas": [],
+  "avisos": [
+   "En cartera pero fuera de los 20 primeros del último lote: ['FDX'] (se venderán en el próximo rebalanceo)"
+  ]
+ },
+ "pesos": {
+  "ABNB": {
+   "fantasma_%": 6.65,
+   "alpaca_%": 6.65
+  },
+  "AIZ": {
+   "fantasma_%": 13.28,
+   "alpaca_%": 13.3
+  },
+  "ALL": {
+   "fantasma_%": 10.25,
+   "alpaca_%": 10.26
+  },
+  "APA": {
+   "fantasma_%": 6.71,
+   "alpaca_%": 6.71
+  },
+  "CVX": {
+   "fantasma_%": 11.57,
+   "alpaca_%": 11.54
+  },
+  "FDX": {
+   "fantasma_%": 10.17,
+   "alpaca_%": 10.18
+  },
+  "OXY": {
+   "fantasma_%": 8.59,
+   "alpaca_%": 8.51
+  },
+  "TGT": {
+   "fantasma_%": 8.42,
+   "alpaca_%": 8.45
+  },
+  "TRV": {
+   "fantasma_%": 14.29,
+   "alpaca_%": 14.3
+  },
+  "VTRS": {
+   "fantasma_%": 10.07,
+   "alpaca_%": 10.1
+  }
+ },
+ "umbral_%": 0.5
+}
