@@ -89,3 +89,27 @@ Protocolo: fases en orden (1 datos, 2 azar y DSR, 3 PEAD ciego, 4 fiscal). En 20
 | 3. PEAD + RVOL (8-K) | Mejora Calmar 16-22 y ≥ 98 % del Calmar en 23-26 | Empate ±2 % | Gana 16-22 y pierde > 1,5 pt de CAGR o caída en 23-26 | Empate: adoptar PEAD. Si empeora: rechazar |
 | 4. Neto de IRPF frente a indexado UCITS | Ventaja ≥ +1,5 %/año (o igual con 5 pt menos de caída) | 0 a +1,4 %/año | Pierde tras IRPF sin bajar la caída ≥ 5 pt | No operar acciones sueltas en cuenta tributable; seguir en paper o subir retención |
 | 5. Dinero real (5.000 € en IBKR) | Fases 1-4 + 6 rebalanceos en vivo con top 10 > 10 peores y 0 fallos graves | 3-5 meses en vivo positivos | < 6 meses en vivo o diferencia fantasma/Alpaca > 0,5 % | Nada de dinero real antes del rebalanceo de junio de 2027 |
+
+## Modelos aspirantes y búsqueda de fuentes (fijado el 10-dic-2026)
+
+Para no esperar a junio de 2027 de brazos cruzados, sin tocar la v4.3:
+
+- **Aspirantes en vivo** (`engine/aspirantes.py`, paso del workflow diario
+  multifuente, datos en `public/data/aspirantes.json`): *v4.3 sin Calidad*
+  (3 fuentes al 33 %) y *v4.2* (mismo ranking, reparto a partes iguales).
+  Cartera ficticia de 5.000 € cada uno, mismos costes y reglas que la v4.3.
+  Configuración congelada hasta el 7-jun-2027 con huella SHA-256 (si cambia,
+  el script se para). Cuentan como ensayos: 363 → 365.
+- **Regla de junio** (fijada antes de ver datos): sigue la v4.3 salvo que un
+  aspirante, desde el mismo día, gane ≥3 puntos más, no tenga más caída
+  máxima y tenga mejor IC medio en vivo. Seis meses dan poca potencia
+  estadística (error del IC medio ≈ ±0,035), así que los aspirantes siguen
+  corriendo para una comparación con más datos hacia diciembre de 2027.
+- **IC en vivo del ranking completo** (~500 valores, 20 sesiones) a partir de
+  las fotos mensuales selladas. **Alarma** si queda por debajo de −0,05 tres
+  meses seguidos (por azar, con un modelo sin valor, ~2 % de probabilidad).
+- **Búsqueda semanal de fuentes**: solo anomalías publicadas con evidencia
+  después de su publicación y datos gratuitos; máximo 2 fuentes nuevas al
+  mes, siempre en sombra; cada una cuenta como ensayo y el paso a activa
+  exige corrección por comparaciones múltiples (FDR) entre todas las fuentes
+  en sombra.

@@ -51,6 +51,12 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python senales_multifuente.py
+      - name: Modelos aspirantes (congelados, no tocan la v4.3)
+        working-directory: engine
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python aspirantes.py
       - name: Radar Polymarket (sombra)
         if: always()
         working-directory: engine
@@ -71,7 +77,7 @@ jobs:
           git add public/data/salud_pipeline.json 2>/dev/null || true
           git add public/data/multifuente.json
           git add public/data/macro.json 2>/dev/null || true
-          for f in public/data/registro_senales.json public/data/polymarket.json data/polymarket_historial.jsonl public/data/fotos_ranking public/data/fotos_fuentes public/data/ranking_completo.json; do [ -e "$f" ] && git add "$f"; done; true
+          for f in public/data/registro_senales.json public/data/polymarket.json data/polymarket_historial.jsonl public/data/fotos_ranking public/data/fotos_fuentes public/data/ranking_completo.json public/data/aspirantes.json public/data/fotos_aspirantes; do [ -e "$f" ] && git add "$f"; done; true
           if git diff --staged --quiet; then
             echo "Sin cambios"
           else
