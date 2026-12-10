@@ -21,6 +21,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Nombres de secretos disponibles (solo nombres, nunca valores)
+        env:
+          TODOS: ${{ toJSON(secrets) }}
+        run: python -c "import json,os; print(sorted(json.loads(os.environ['TODOS']).keys()))"
       - name: Preguntar
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
