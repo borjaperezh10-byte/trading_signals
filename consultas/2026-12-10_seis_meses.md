@@ -16,3 +16,4 @@ Eres un revisor cuantitativo independiente. Te pido una opinión crítica y conc
 5. ¿Qué señales de alarma concretas, durante estos 6 meses, deberían hacer que se adelante la revisión o se descarte el modelo?
 
 Responde con un plan concreto y breve (máximo ~900 palabras), con una recomendación clara en cada punto.
+
