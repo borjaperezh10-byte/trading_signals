@@ -60,11 +60,15 @@ def main():
     avisos = [f"En cartera pero fuera de los {n} primeros del último lote: {fuera} (se venderán en el próximo rebalanceo)"] if fuera else []
     hoy = datetime.now(timezone.utc)
     semana = f"{hoy.isocalendar()[0]}-S{hoy.isocalendar()[1]:02d}"
-    previo = json.load(open(SALIDA)) if os.path.exists(SALIDA) else {"semanas": []}
-    fila = {"semana": semana, "fecha": hoy.date().isoformat(), "lotes": len(lotes), "lotes_rotos": rotos,
-            "diferencia_pesos_%": dif, "ok": not problemas, "problemas": problemas, "avisos": avisos}
-    previo["semanas"] = [s for s in previo["semanas"] if s["semana"] != semana] + [fila]
-    previo.update({"actualizado": hoy.isoformat(), "ultimo": fila, "pesos": pesos, "umbral_%": UMBRAL})
+    previo = json.load(open(SALIDA)) if os.path.exists(SALIDA) else {"historico": []}
+    fila = {"semana": semana, "fecha": hoy.date().isoformat(), "lotes": len(lotes), "lotes_rotos": len(rotos),
+            "lotes_rotos_ids": rotos, "diferencia_pesos_%": dif, "umbral_%": UMBRAL,
+            "ok": not problemas, "problemas": problemas, "avisos": avisos}
+    hist = [s for s in previo.get("historico", previo.get("semanas", [])) if s["semana"] != semana] + [fila]
+    previo.pop("semanas", None)
+    lista = [{"ticker": t, **v} for t, v in pesos.items()]
+    previo.update({"actualizado": hoy.isoformat(), "ultimo": {**fila, "pesos": lista},
+                   "historico": hist, "umbral_%": UMBRAL})
     with open(SALIDA, "w") as f:
         json.dump(previo, f, indent=1, ensure_ascii=False)
     print(f"Control: {'OK' if fila['ok'] else 'AVISOS'} | lotes {len(lotes)} | diferencia de pesos {dif} %")
