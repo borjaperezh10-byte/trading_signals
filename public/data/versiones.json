@@ -174,7 +174,7 @@
     "dd": -34.8
    },
    "veredicto": "Cumple el criterio en 2023-2026 y en los últimos 24 meses: gana algo más que el SPY con bastante menos caída. En 2016-2026 gana más pero cae un punto más. Falta confirmarlo con la cartera fantasma. Frente a la v4.2: gana menos en 2, 5 y 10 años, pero gana más en el último año y cae mucho menos (−11,6 % frente a −18,5 % en 2 años). Es la única que bate al SPY con menos caída en 1, 2 y 5 años, que es tu criterio, así que se mantiene la 4.3. Si la cartera fantasma no lo confirma, la alternativa es volver a la 4.2. Auditoría del 9-dic-2026: resiste las pruebas de datos, azar y Deflated Sharpe; se congela sin cambios hasta junio de 2027.",
-   "ensayos_acumulados": 360,
+   "ensayos_acumulados": 363,
    "auditoria": {
     "fecha": "2026-12-09",
     "resultado": "Se mantiene la v4.3 sin cambios (no hizo falta sanear datos, así que no hay v4.3.1). Congelada hasta el 7-jun-2027.",
@@ -223,6 +223,11 @@
       "fase": "5 Dinero real",
       "estado": "NO TODAVÍA",
       "detalle": "Nada antes del rebalanceo de junio de 2027: hacen falta 6 rebalanceos en vivo."
+     },
+     {
+      "fase": "Tope por sector 20 % / por industria (laboratorio, 9-dic)",
+      "estado": "RECHAZADO",
+      "detalle": "Validación 2023-26: tope 20 % 17,8 %/−13,2 %; 30 % + 1 por industria 19,6 %/−13,3 %; 20 % + industria 19,7 %/−13,2 %, frente a v4.3 20,3 %/−12,0 %. Mejoran 24m pero empeoran validación y largo plazo. Se mantiene el 30 %. +3 ensayos (363)."
      }
     ]
    }
