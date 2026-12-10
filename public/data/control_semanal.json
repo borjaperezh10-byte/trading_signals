@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-10T11:33:38.738726+00:00",
+ "actualizado": "2026-12-10T11:36:39.343097+00:00",
  "ultimo": {
   "semana": "2026-S50",
   "fecha": "2026-12-10",
   "lotes": 1,
   "lotes_rotos": 0,
   "lotes_rotos_ids": [],
-  "diferencia_pesos_%": 0.2,
+  "diferencia_pesos_%": 0.23,
   "umbral_%": 0.5,
   "ok": true,
   "problemas": [],
@@ -32,7 +32,7 @@
    {
     "ticker": "APA",
     "fantasma_%": 6.71,
-    "alpaca_%": 6.72
+    "alpaca_%": 6.73
    },
    {
     "ticker": "CVX",
@@ -42,12 +42,12 @@
    {
     "ticker": "FDX",
     "fantasma_%": 10.17,
-    "alpaca_%": 10.2
+    "alpaca_%": 10.21
    },
    {
     "ticker": "OXY",
     "fantasma_%": 8.59,
-    "alpaca_%": 8.59
+    "alpaca_%": 8.55
    },
    {
     "ticker": "TGT",
@@ -116,7 +116,7 @@
    "lotes": 1,
    "lotes_rotos": 0,
    "lotes_rotos_ids": [],
-   "diferencia_pesos_%": 0.2,
+   "diferencia_pesos_%": 0.23,
    "umbral_%": 0.5,
    "ok": true,
    "problemas": [],

@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-10T11:33:38.250149+00:00",
+ "actualizado": "2026-12-10T11:36:38.746443+00:00",
  "solo_paper": true,
- "equity_usd": 99983.73,
+ "equity_usd": 99981.91,
  "cash_usd": 95024.47,
  "gestionados": [
   "ABNB",
@@ -55,8 +55,8 @@
   {
    "ticker": "OXY",
    "acciones": 7.85074,
-   "valor_usd": 425.755051,
-   "pyg_usd": -0.15013
+   "valor_usd": 423.93996,
+   "pyg_usd": -1.965221
   },
   {
    "ticker": "TGT",
@@ -94,6 +94,10 @@
   {
    "fecha": "2026-12-10",
    "valor_gestionado_usd": 4959.26
+  },
+  {
+   "fecha": "2026-12-10",
+   "valor_gestionado_usd": 4957.44
   }
  ]
 }
