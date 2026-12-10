@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-10T10:00:12.681748+00:00",
+ "actualizado": "2026-12-10T11:33:38.250149+00:00",
  "solo_paper": true,
- "equity_usd": 99992.63,
+ "equity_usd": 99983.73,
  "cash_usd": 95024.47,
  "gestionados": [
   "ABNB",
@@ -43,8 +43,8 @@
   {
    "ticker": "CVX",
    "acciones": 2.71011,
-   "valor_usd": 573.215366,
-   "pyg_usd": -2.715032
+   "valor_usd": 573.05276,
+   "pyg_usd": -2.877638
   },
   {
    "ticker": "FDX",
@@ -55,14 +55,14 @@
   {
    "ticker": "OXY",
    "acciones": 7.85074,
-   "valor_usd": 422.919364,
-   "pyg_usd": -2.985817
+   "valor_usd": 425.755051,
+   "pyg_usd": -0.15013
   },
   {
    "ticker": "TGT",
    "acciones": 2.43634,
-   "valor_usd": 419.659565,
-   "pyg_usd": -2.072163
+   "valor_usd": 408.08695,
+   "pyg_usd": -13.644778
   },
   {
    "ticker": "TRV",
@@ -90,6 +90,10 @@
   {
    "fecha": "2026-12-10",
    "valor_gestionado_usd": 4968.16
+  },
+  {
+   "fecha": "2026-12-10",
+   "valor_gestionado_usd": 4959.26
   }
  ]
 }
