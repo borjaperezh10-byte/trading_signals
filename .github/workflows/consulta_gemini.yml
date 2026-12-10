@@ -21,10 +21,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Nombres de secretos disponibles (solo nombres, nunca valores)
+      - name: Comprobar que hay secretos (solo si están vacíos o no)
         env:
-          TODOS: ${{ toJSON(secrets) }}
-        run: python -c "import json,os; print(sorted(json.loads(os.environ['TODOS']).keys()))"
+          T: ${{ secrets.TIINGO_API_KEY }}
+          G: ${{ secrets.GEMINI_API_KEY }}
+          G2: ${{ secrets.GEMINI_KEY }}
+          G3: ${{ secrets.GOOGLE_API_KEY }}
+        run: |
+          for v in T G G2 G3; do if [ -n "${!v}" ]; then echo "$v presente"; else echo "$v vacio"; fi; done
       - name: Preguntar
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
