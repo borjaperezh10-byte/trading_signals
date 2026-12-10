@@ -335,20 +335,20 @@
    "nombre": "OpenBB",
    "url": "https://github.com/openbq-org/OpenBB",
    "tipo": "Repositorio",
-   "estado": "pendiente",
-   "peso": "—",
+   "estado": "descartada",
+   "peso": 0,
    "aporta": "Capa única de acceso a muchos proveedores de datos.",
-   "motivo": "Útil pero no prioritaria.",
+   "motivo": "Solo es otra forma de leer los datos de la SEC, que ya leemos directamente; no genera señales.",
    "origen": "Borja"
   },
   {
    "nombre": "edgartools",
    "url": "https://github.com/dgunning/edgartools",
    "tipo": "Repositorio",
-   "estado": "pendiente",
-   "peso": "—",
+   "estado": "descartada",
+   "peso": 0,
    "aporta": "Acceso cómodo a datos de la SEC.",
-   "motivo": "Ya leemos la SEC directamente.",
+   "motivo": "Solo es otra forma de leer los datos de la SEC, que ya leemos directamente; no genera señales.",
    "origen": "Claude"
   },
   {
