@@ -22,13 +22,20 @@ print("Clave OK. Modelos con generateContent:", len(nombres))
 malos = ("tts", "image", "nano", "lyria", "customtools", "embedding", "live", "audio", "lite", "gemma", "robotics", "computer")
 utiles = [n for n in nombres if not any(m in n for m in malos)]
 print("Utiles:", utiles)
-orden = [n for n in utiles if "pro" in n] + [n for n in utiles if "flash" in n and "pro" not in n]
+import re, time
+def ver(n):
+    m = re.search(r"gemini-(\d+(?:\.\d+)?)-flash$", n)
+    return float(m.group(1)) if m else 0
+flash = sorted([n for n in utiles if ver(n) > 0], key=ver, reverse=True)
+orden = flash[:4] + ["models/gemini-flash-latest"]
 print("Candidatos:", orden[:8])
 
 pregunta = open(sys.argv[1], encoding="utf-8").read()
 salida = sys.argv[2]
 ultimo = None
-for modelo in orden[:12]:
+intentos = [(m, k) for k in range(4) for m in orden]
+for modelo, k in intentos:
+    if k: time.sleep(20)
     try:
         r = pedir(f"{base}/{modelo}:generateContent", {"contents": [{"role": "user", "parts": [{"text": pregunta}]}]})
         texto = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
