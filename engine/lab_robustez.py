@@ -92,7 +92,7 @@ def contraste_french():
 
 
 EULER = 0.5772156649015329
-ENSAYOS_DECLARADOS = 360   # ~350 en 9 versiones + 6 de la ablacion de "resultados" + 4 del PEAD con volumen
+ENSAYOS_DECLARADOS = 363   # ~350 en 9 versiones + 6 de la ablacion de "resultados" + 4 del PEAD con volumen
 
 
 def mensual(curva):
