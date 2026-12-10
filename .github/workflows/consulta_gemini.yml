@@ -1,0 +1,35 @@
+name: Consulta a Gemini
+
+# Se lanza al subir a la rama consulta-gemini (o a mano). Envía cada
+# consultas/*.md sin respuesta a la API de Gemini y deja la respuesta como
+# artefacto. No toca el modelo ni los datos.
+on:
+  push:
+    branches: [consulta-gemini]
+    paths: ["consultas/**", "engine/consulta_gemini.py", ".github/workflows/consulta_gemini.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Preguntar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p respuestas
+          for f in consultas/*.md; do
+            python engine/consulta_gemini.py "$f" "respuestas/$(basename "$f" .md)_gemini.md"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: respuestas-gemini
+          path: respuestas/
