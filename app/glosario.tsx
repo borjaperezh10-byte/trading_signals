@@ -64,6 +64,8 @@ export const GLOSARIO: Record<string, string> = {
   ic: "Coeficiente de información: cuánto se parece el orden de las notas de hoy al orden de rentabilidades del mes siguiente. Un 0,02 estable ya es útil en bolsa.",
   t: "Estadístico t: lo seguro que es el IC. Por encima de 2, es poco probable que sea casualidad.",
   percentil: "Comparación con 300 carteras elegidas al azar con las mismas reglas. Percentil 90 = el modelo lo hizo mejor que 9 de cada 10.",
+  aspirante: "Modelo alternativo que corre en vivo junto a la v4.3, con su propia cartera ficticia. Se fijó antes de ver los datos para poder compararlo sin trampas.",
+  ensayo: "Cada configuración del modelo que se ha probado. Cuantas más se prueban, más fácil es que alguna salga bien por suerte, así que se cuentan todas.",
   rotacion: "Qué parte de la cartera se cambia cada año. Más rotación = más comisiones.",
   alfa: "Lo que ganó una acción por encima (o por debajo) del SPY en el mismo periodo.",
   validacion: "Años (2023-2026) que el modelo no vio al diseñarse. Sirve de examen: si solo funciona en los años de diseño, está sobreajustado.",
