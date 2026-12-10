@@ -71,7 +71,7 @@ jobs:
           git add public/data/salud_pipeline.json 2>/dev/null || true
           git add public/data/multifuente.json
           git add public/data/macro.json 2>/dev/null || true
-          git add public/data/registro_senales.json public/data/polymarket.json data/polymarket_historial.jsonl public/data/fotos_ranking public/data/fotos_fuentes public/data/ranking_completo.json 2>/dev/null || true
+          for f in public/data/registro_senales.json public/data/polymarket.json data/polymarket_historial.jsonl public/data/fotos_ranking public/data/fotos_fuentes public/data/ranking_completo.json; do [ -e "$f" ] && git add "$f"; done; true
           if git diff --staged --quiet; then
             echo "Sin cambios"
           else
