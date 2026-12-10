@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   consulta:
@@ -35,8 +35,15 @@ jobs:
         run: |
           mkdir -p respuestas
           for f in consultas/*.md; do
+            [ -f "respuestas/$(basename "$f" .md)_gemini.md" ] && continue
             python engine/consulta_gemini.py "$f" "respuestas/$(basename "$f" .md)_gemini.md"
           done
+      - name: Guardar respuestas en la rama
+        run: |
+          git config user.name  "motor-swing"
+          git config user.email "actions@github.com"
+          git add respuestas/
+          git diff --cached --quiet || (git commit -m "Respuesta de Gemini [skip ci]" && git push)
       - uses: actions/upload-artifact@v4
         with:
           name: respuestas-gemini
