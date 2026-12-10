@@ -1,0 +1,25 @@
+name: Diagnostico Yahoo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r engine/requirements.txt
+      - run: |
+          python - <<'PY'
+          import yfinance as yf, datetime
+          print("yfinance", yf.__version__, "utc", datetime.datetime.utcnow())
+          for kw in [dict(period="5d"), dict(period="420d"), dict(start="2026-12-01")]:
+              d = yf.download(["SPY","AAPL"], auto_adjust=True, progress=False, **kw)
+              print(kw, d["Close"].tail(3))
+          print(yf.Ticker("SPY").history(period="5d", interval="1d").tail(3))
+          print(yf.Ticker("SPY").history(period="1d", interval="1h").tail(3))
+          PY
