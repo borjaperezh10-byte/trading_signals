@@ -19,16 +19,16 @@ except urllib.error.HTTPError as e:
     sys.exit(f"Clave rechazada: HTTP {e.code} {e.read()[:300]!r}")
 nombres = [m["name"] for m in modelos if "generateContent" in m.get("supportedGenerationMethods", [])]
 print("Clave OK. Modelos con generateContent:", len(nombres))
-preferidos = [n for n in nombres if "pro" in n and "preview" not in n and "tts" not in n and "image" not in n]
-preferidos += [n for n in nombres if "pro" in n and "tts" not in n and "image" not in n]
-preferidos += [n for n in nombres if "flash" in n]
-orden = sorted(set(preferidos), key=lambda n: (preferidos.index(n)))
+malos = ("tts", "image", "nano", "lyria", "customtools", "embedding", "live", "audio", "lite", "gemma", "robotics", "computer")
+utiles = [n for n in nombres if not any(m in n for m in malos)]
+print("Utiles:", utiles)
+orden = [n for n in utiles if "pro" in n] + [n for n in utiles if "flash" in n and "pro" not in n]
 print("Candidatos:", orden[:8])
 
 pregunta = open(sys.argv[1], encoding="utf-8").read()
 salida = sys.argv[2]
 ultimo = None
-for modelo in orden[:6]:
+for modelo in orden[:12]:
     try:
         r = pedir(f"{base}/{modelo}:generateContent", {"contents": [{"role": "user", "parts": [{"text": pregunta}]}]})
         texto = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
@@ -37,6 +37,7 @@ for modelo in orden[:6]:
         break
     except Exception as e:
         ultimo = e
-        print("Fallo con", modelo, type(e).__name__, getattr(e, "code", ""))
+        cuerpo = e.read()[:200] if hasattr(e, "read") else b""
+        print("Fallo con", modelo, type(e).__name__, getattr(e, "code", ""), cuerpo)
 else:
     sys.exit(f"Ningún modelo respondió: {ultimo}")
