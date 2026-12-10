@@ -76,7 +76,7 @@ jobs:
             echo "Sin cambios"
           else
             git commit -m "Multifuente $(date -u +%Y-%m-%d)"
-            git pull --rebase
+            git pull --rebase --autostash
             git push
           fi
 
@@ -116,6 +116,6 @@ jobs:
             echo "Sin cambios"
           else
             git commit -m "Alpaca paper $(date -u +%Y-%m-%d)"
-            git pull --rebase
+            git pull --rebase --autostash
             git push
           fi
