@@ -1,5 +1,96 @@
 {
- "senales": [],
+ "senales": [
+  {
+   "fecha": "2026-12-09",
+   "puesto": 1,
+   "ticker": "APA",
+   "nota": 0.619,
+   "precio": 44.89,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 2,
+   "ticker": "CVX",
+   "nota": 0.523,
+   "precio": 212.37,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 3,
+   "ticker": "OXY",
+   "nota": 0.516,
+   "precio": 54.4,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 4,
+   "ticker": "TGT",
+   "nota": 0.508,
+   "precio": 171.77,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 5,
+   "ticker": "EOG",
+   "nota": 0.504,
+   "precio": 150.11,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 6,
+   "ticker": "ABNB",
+   "nota": 0.502,
+   "precio": 189.58,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 7,
+   "ticker": "ALL",
+   "nota": 0.469,
+   "precio": 265.14,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 8,
+   "ticker": "VTRS",
+   "nota": 0.467,
+   "precio": 20.19,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 9,
+   "ticker": "TRV",
+   "nota": 0.431,
+   "precio": 406.16,
+   "spy": 724.75,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-09",
+   "puesto": 10,
+   "ticker": "WST",
+   "nota": 0.406,
+   "precio": 360.39,
+   "spy": 724.75,
+   "resultado": {}
+  }
+ ],
  "resumen": {
   "5": {
    "n": 0
@@ -11,7 +102,7 @@
    "n": 0
   }
  },
- "actualizado": "2026-12-09T15:21:32.991462+00:00",
+ "actualizado": "2026-12-10T11:35:58.073727+00:00",
  "deciles": {},
  "lotes": [
   {
@@ -364,5 +455,29 @@
    "nota_origen": "Sembrado desde el commit 84baedb (ejecucion del 9-dic 06:43 UTC con cierres del 8-dic). Sin los 10 peores: ese dia solo se guardaba el top 30.",
    "sha256": "708ef2c12f3a9d30ed25db13920583387612ba019e4be98f9b7d0671fd163a72"
   }
- ]
+ ],
+ "resumen_lotes": {
+  "lotes": 1,
+  "maduros": {
+   "5": 0,
+   "20": 0,
+   "60": 0
+  },
+  "integridad_rota": 0,
+  "alfa_top10": {
+   "5": null,
+   "20": null,
+   "60": null
+  },
+  "acierto_top10_%": {
+   "5": null,
+   "20": null,
+   "60": null
+  },
+  "spread_top_menos_bottom": {
+   "5": null,
+   "20": null,
+   "60": null
+  }
+ }
 }
