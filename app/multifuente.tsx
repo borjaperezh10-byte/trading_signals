@@ -7,6 +7,7 @@ import poly from "../public/data/polymarket.json";
 import rob from "../public/data/lab_robustez.json";
 import fug from "../public/data/lab_auditoria_fugas.json";
 import pead from "../public/data/lab_pead_rvol.json";
+import { LabTopeSector, ControlSemanal } from "./tope-control";
 import { datosMF as d, NOMBRES } from "./senales";
 
 /* Vista del modelo multifuente en sombra. Lee dos archivos:
@@ -150,7 +151,9 @@ export default function VistaValidacion() {
 
       <AuditoriaFugas />
       <LabPead />
+      <LabTopeSector />
       <VistaFiscal />
+      <ControlSemanal />
       <RegistroSenales />
 
       <section className="seccion">
