@@ -27,15 +27,18 @@ def ver(n):
     m = re.search(r"gemini-(\d+(?:\.\d+)?)-flash$", n)
     return float(m.group(1)) if m else 0
 flash = sorted([n for n in utiles if ver(n) > 0], key=ver, reverse=True)
-orden = flash[:4] + ["models/gemini-flash-latest"]
+lite = [n for n in nombres if re.search(r"gemini-\d+(\.\d+)?-flash-lite$", n)]
+lite = sorted(lite, key=lambda n: float(re.search(r"gemini-(\d+(?:\.\d+)?)", n).group(1)), reverse=True)
+orden = flash[:3] + lite[:2] + ["models/gemini-flash-latest"]
+print("Orden:", orden)
 print("Candidatos:", orden[:8])
 
 pregunta = open(sys.argv[1], encoding="utf-8").read()
 salida = sys.argv[2]
 ultimo = None
-intentos = [(m, k) for k in range(4) for m in orden]
+intentos = [(m, k) for k in range(8) for m in orden]
 for modelo, k in intentos:
-    if k: time.sleep(20)
+    if k: time.sleep(30)
     try:
         r = pedir(f"{base}/{modelo}:generateContent", {"contents": [{"role": "user", "parts": [{"text": pregunta}]}]})
         texto = "".join(p.get("text", "") for p in r["candidates"][0]["content"]["parts"])
