@@ -57,9 +57,22 @@ export function LabTopeSector() {
 }
 
 type Semana = { semana?: string; fecha?: string; lotes?: number; lotes_rotos?: number;
-  "diferencia_pesos_%"?: number | null; ok?: boolean; problemas?: string[]; avisos?: string[] };
+  "diferencia_pesos_%"?: number | null; ok?: boolean; problemas?: unknown[]; avisos?: unknown[];
+  pesos?: { ticker?: string; "fantasma_%"?: number; "alpaca_%"?: number }[] };
+type PesoObj = { "fantasma_%"?: number; "alpaca_%"?: number; fantasma?: number; alpaca?: number };
 type Control = { actualizado?: string; "umbral_%"?: number; ultimo?: Semana;
-  pesos?: Record<string, { fantasma: number; alpaca: number }>; semanas?: Semana[] };
+  pesos?: Record<string, PesoObj>; historico?: Semana[]; semanas?: Semana[] };
+
+const num = (v: unknown): number | null => (typeof v === "number" && isFinite(v) ? v : null);
+
+function filasPesos(c: Control | null): { t: string; f: number | null; a: number | null }[] {
+  const lista = c?.ultimo?.pesos;
+  if (Array.isArray(lista) && lista.length > 0)
+    return lista.map((p) => ({ t: String(p.ticker ?? "?"), f: num(p["fantasma_%"]), a: num(p["alpaca_%"]) }));
+  if (c?.pesos && typeof c.pesos === "object")
+    return Object.entries(c.pesos).map(([t, p]) => ({ t, f: num(p?.["fantasma_%"] ?? p?.fantasma), a: num(p?.["alpaca_%"] ?? p?.alpaca) }));
+  return [];
+}
 
 export function ControlSemanal() {
   const [c, setC] = useState<Control | null>(null);
@@ -69,7 +82,10 @@ export function ControlSemanal() {
   }, []);
   const u = c?.ultimo;
   const umbral = c?.["umbral_%"] ?? 0.5;
-  const pct = (v: number) => `${(Math.abs(v) < 1.0001 ? v * 100 : v).toLocaleString("es-ES", { maximumFractionDigits: 2 })} %`;
+  const pct = (v: number | null) => (v == null ? "—" : `${v.toLocaleString("es-ES", { maximumFractionDigits: 2 })} %`);
+  const filas = filasPesos(c).sort((x, y) => x.t.localeCompare(y.t));
+  const semanas = Array.isArray(c?.historico) ? c!.historico! : Array.isArray(c?.semanas) ? c!.semanas! : [];
+  const texto = (x: unknown) => (typeof x === "string" ? x : JSON.stringify(x));
 
   return (
     <section className="seccion">
@@ -85,30 +101,30 @@ export function ControlSemanal() {
         <>
           <div className={`aviso ${u.ok ? "" : "aviso--rojo"}`} style={{ marginBottom: 14 }}>
             <strong>{u.ok ? "Todo en orden" : "Hay problemas"}</strong> · semana {u.semana ?? u.fecha}:
-            diferencia de pesos {u["diferencia_pesos_%"] != null ? `${u["diferencia_pesos_%"]!.toLocaleString("es-ES")} %` : "—"},
+            diferencia de pesos {pct(num(u["diferencia_pesos_%"]))},
             {" "}{u.lotes ?? 0} {(u.lotes ?? 0) === 1 ? "lote revisado" : "lotes revisados"}, {u.lotes_rotos ?? 0} con la huella rota.
-            {(u.problemas ?? []).length > 0 && <ul style={{ margin: "6px 0 0 18px" }}>{u.problemas!.map((p) => <li key={p}>{p}</li>)}</ul>}
-            {(u.avisos ?? []).length > 0 && <ul style={{ margin: "6px 0 0 18px", color: "var(--texto-medio)" }}>{u.avisos!.map((p) => <li key={p}>{p}</li>)}</ul>}
+            {(u.problemas ?? []).length > 0 && <ul style={{ margin: "6px 0 0 18px" }}>{u.problemas!.map((p, i) => <li key={i}>{texto(p)}</li>)}</ul>}
+            {(u.avisos ?? []).length > 0 && <ul style={{ margin: "6px 0 0 18px", color: "var(--texto-medio)" }}>{u.avisos!.map((p, i) => <li key={i}>{texto(p)}</li>)}</ul>}
           </div>
-          {c?.pesos && Object.keys(c.pesos).length > 0 && (
+          {filas.length > 0 && (
             <div className="desplazable">
               <table className="tabla">
                 <thead><tr><th>Valor</th><th>Peso fantasma</th><th>Peso Alpaca</th><th>Diferencia</th></tr></thead>
                 <tbody>
-                  {Object.entries(c.pesos).sort().map(([t, p]) => {
-                    const d = p.alpaca - p.fantasma;
+                  {filas.map(({ t, f, a }) => {
+                    const d = f != null && a != null ? Math.round((a - f) * 100) / 100 : null;
                     return (
-                      <tr key={t}><td style={{ fontWeight: 600 }}>{t}</td><td>{pct(p.fantasma)}</td><td>{pct(p.alpaca)}</td>
-                        <td className={Math.abs(Math.abs(d) < 1.0001 ? d * 100 : d) > umbral ? "negativo" : "nota"}>{pct(d)}</td></tr>
+                      <tr key={t}><td style={{ fontWeight: 600 }}>{t}</td><td>{pct(f)}</td><td>{pct(a)}</td>
+                        <td className={d != null && Math.abs(d) > umbral ? "negativo" : "nota"}>{pct(d)}</td></tr>
                     );
                   })}
                 </tbody>
               </table>
             </div>
           )}
-          {(c?.semanas ?? []).length > 1 && (
+          {semanas.length > 1 && (
             <p className="nota" style={{ marginTop: 10 }}>
-              Semanas anteriores: {c!.semanas!.slice(-8).map((s) => `${s.semana ?? s.fecha} ${s.ok ? "✓" : "✗"}`).join(" · ")}
+              Semanas anteriores: {semanas.slice(-8).map((s) => `${s.semana ?? s.fecha} ${s.ok ? "✓" : "✗"}`).join(" · ")}
             </p>
           )}
         </>
