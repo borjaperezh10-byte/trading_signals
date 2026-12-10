@@ -338,7 +338,7 @@
    "estado": "descartada",
    "peso": 0,
    "aporta": "Capa única de acceso a muchos proveedores de datos.",
-   "motivo": "Solo es otra forma de leer los datos de la SEC, que ya leemos directamente; no genera señales.",
+   "motivo": "Solo es otra forma de leer los datos de la SEC, que ya leemos directamente; no genera señales. Queda localizada por si hace falta, por ejemplo como alternativa si falla la lectura directa de la SEC.",
    "origen": "Borja"
   },
   {
@@ -348,7 +348,7 @@
    "estado": "descartada",
    "peso": 0,
    "aporta": "Acceso cómodo a datos de la SEC.",
-   "motivo": "Solo es otra forma de leer los datos de la SEC, que ya leemos directamente; no genera señales.",
+   "motivo": "Solo es otra forma de leer los datos de la SEC, que ya leemos directamente; no genera señales. Queda localizada por si hace falta, por ejemplo como alternativa si falla la lectura directa de la SEC.",
    "origen": "Claude"
   },
   {
