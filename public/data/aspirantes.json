@@ -1,0 +1,347 @@
+{
+ "registrado": "2026-12-10",
+ "congelados_hasta": "2027-06-07",
+ "ensayos_tras_registro": 365,
+ "regla_junio": "En junio de 2027 sigue la v4.3 salvo que un aspirante, medido desde el mismo dia, (1) gane al menos 3 puntos mas de rentabilidad acumulada, (2) no tenga mas caida maxima, y (3) tenga un IC medio en vivo del ranking (20 sesiones) mayor que el de la v4.3. Si se cumplen las tres, se propone el cambio a Borja; si no, los aspirantes siguen corriendo para una comparacion con mas datos hacia diciembre de 2027.",
+ "alarma_ic": {
+  "umbral": -0.05,
+  "meses_seguidos": 3
+ },
+ "aspirantes": {
+  "v43_sin_calidad": {
+   "capital_inicial": 5000.0,
+   "cash": 7.506749999999386,
+   "posiciones": {
+    "AIZ": 2.041200266962412,
+    "ALL": 1.9017476519048684,
+    "APA": 7.334302466268235,
+    "ED": 5.88496031836286,
+    "EOG": 2.9816318775620436,
+    "OXY": 7.825633389209894,
+    "TGT": 2.488202468593859,
+    "TRV": 1.6878340987103704,
+    "VTRS": 24.071996579724267,
+    "VZ": 9.597260955237783
+   },
+   "historico": [
+    {
+     "fecha": "2026-12-10",
+     "equity": 4994.01,
+     "spy": 703.5
+    }
+   ],
+   "ultimo_rebalanceo": "2026-12",
+   "operaciones": [
+    {
+     "fecha": "2026-12-10",
+     "ticker": "AIZ",
+     "accion": "compra",
+     "acciones": 2.0412,
+     "precio": 305.79,
+     "importe": 624.18
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "ALL",
+     "accion": "compra",
+     "acciones": 1.9017,
+     "precio": 260.53,
+     "importe": 495.46
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "APA",
+     "accion": "compra",
+     "acciones": 7.3343,
+     "precio": 43.58,
+     "importe": 319.63
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "ED",
+     "accion": "compra",
+     "acciones": 5.885,
+     "precio": 118.77,
+     "importe": 698.96
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "EOG",
+     "accion": "compra",
+     "acciones": 2.9816,
+     "precio": 147.93,
+     "importe": 441.07
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "OXY",
+     "accion": "compra",
+     "acciones": 7.8256,
+     "precio": 52.58,
+     "importe": 411.47
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "TGT",
+     "accion": "compra",
+     "acciones": 2.4882,
+     "precio": 164.99,
+     "importe": 410.53
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "TRV",
+     "accion": "compra",
+     "acciones": 1.6878,
+     "precio": 390.8,
+     "importe": 659.61
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "VTRS",
+     "accion": "compra",
+     "acciones": 24.072,
+     "precio": 19.31,
+     "importe": 464.83
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "VZ",
+     "accion": "compra",
+     "acciones": 9.5973,
+     "precio": 48.01,
+     "importe": 460.76
+    }
+   ],
+   "inicio": "2026-12-10",
+   "config": {
+    "nombre": "v4.3 sin Calidad",
+    "motivo": "La fuente Calidad tiene IC negativo desde 2023. Mismas reglas que la v4.3 con las otras 3 fuentes al 33 %.",
+    "pesos": {
+     "tendencia": 0.3333333333333333,
+     "calidad": 0.0,
+     "resultados": 0.3333333333333333,
+     "valoracion": 0.3333333333333333
+    },
+    "n": 10,
+    "reparto": "inv_vol",
+    "tope": 0.3,
+    "retener": 2
+   },
+   "sha256": "6eef06752f7b33f7ab4b55f4d1327259fb5a75c88ac6faf589ba7e49a785ac84",
+   "splits_aplicados": {},
+   "pesos_objetivo": {
+    "ALL": 0.0994,
+    "APA": 0.0641,
+    "TGT": 0.0823,
+    "TRV": 0.1323,
+    "AIZ": 0.1252,
+    "VTRS": 0.0932,
+    "EOG": 0.0885,
+    "OXY": 0.0825,
+    "VZ": 0.0924,
+    "ED": 0.1402
+   },
+   "equity": 4994.01,
+   "rentabilidad": -0.12,
+   "rentabilidad_spy": 0.0,
+   "caida_maxima": 0.0,
+   "precios_posiciones": {
+    "AIZ": 305.79,
+    "ALL": 260.53,
+    "APA": 43.58,
+    "ED": 118.77,
+    "EOG": 147.93,
+    "OXY": 52.58,
+    "TGT": 164.99,
+    "TRV": 390.8,
+    "VTRS": 19.31,
+    "VZ": 48.01
+   }
+  },
+  "v42": {
+   "capital_inicial": 5000.0,
+   "cash": 7.506749999999499,
+   "posiciones": {
+    "ABNB": 2.709023633174979,
+    "ALL": 1.9139830435512422,
+    "APA": 11.44217482902139,
+    "CNC": 8.062247571576613,
+    "CVX": 2.3736195528073725,
+    "OXY": 9.483643640831684,
+    "TGT": 3.022304281459402,
+    "TRV": 1.2759724042370395,
+    "VTRS": 25.82340827504857,
+    "WST": 1.3661269188759673
+   },
+   "historico": [
+    {
+     "fecha": "2026-12-10",
+     "equity": 4994.01,
+     "spy": 703.5
+    }
+   ],
+   "ultimo_rebalanceo": "2026-12",
+   "operaciones": [
+    {
+     "fecha": "2026-12-10",
+     "ticker": "ABNB",
+     "accion": "compra",
+     "acciones": 2.709,
+     "precio": 184.07,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "ALL",
+     "accion": "compra",
+     "acciones": 1.914,
+     "precio": 260.53,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "APA",
+     "accion": "compra",
+     "acciones": 11.4422,
+     "precio": 43.58,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "CNC",
+     "accion": "compra",
+     "acciones": 8.0622,
+     "precio": 61.85,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "CVX",
+     "accion": "compra",
+     "acciones": 2.3736,
+     "precio": 210.08,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "OXY",
+     "accion": "compra",
+     "acciones": 9.4836,
+     "precio": 52.58,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "TGT",
+     "accion": "compra",
+     "acciones": 3.0223,
+     "precio": 164.99,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "TRV",
+     "accion": "compra",
+     "acciones": 1.276,
+     "precio": 390.8,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "VTRS",
+     "accion": "compra",
+     "acciones": 25.8234,
+     "precio": 19.31,
+     "importe": 498.65
+    },
+    {
+     "fecha": "2026-12-10",
+     "ticker": "WST",
+     "accion": "compra",
+     "acciones": 1.3661,
+     "precio": 365.01,
+     "importe": 498.65
+    }
+   ],
+   "inicio": "2026-12-10",
+   "config": {
+    "nombre": "v4.2 (reparto a partes iguales)",
+    "motivo": "Mas rentabilidad historica a 2-10 años pero mas caida. Mismo ranking que la v4.3; cada valor pesa lo mismo en lugar de repartir por volatilidad.",
+    "pesos": {
+     "tendencia": 0.25,
+     "calidad": 0.25,
+     "resultados": 0.25,
+     "valoracion": 0.25
+    },
+    "n": 10,
+    "reparto": "igual",
+    "tope": 0.3,
+    "retener": 2
+   },
+   "sha256": "6e79ddac18c9a26b7cb61400fb564e649466efb98889d712e08d3963092cb687",
+   "splits_aplicados": {},
+   "pesos_objetivo": {
+    "APA": 0.1,
+    "OXY": 0.1,
+    "TGT": 0.1,
+    "CVX": 0.1,
+    "ALL": 0.1,
+    "ABNB": 0.1,
+    "VTRS": 0.1,
+    "TRV": 0.1,
+    "CNC": 0.1,
+    "WST": 0.1
+   },
+   "equity": 4994.01,
+   "rentabilidad": -0.12,
+   "rentabilidad_spy": 0.0,
+   "caida_maxima": 0.0,
+   "precios_posiciones": {
+    "ABNB": 184.07,
+    "ALL": 260.53,
+    "APA": 43.58,
+    "CNC": 61.85,
+    "CVX": 210.08,
+    "OXY": 52.58,
+    "TGT": 164.99,
+    "TRV": 390.8,
+    "VTRS": 19.31,
+    "WST": 365.01
+   }
+  }
+ },
+ "v43_desde_inicio": {
+  "inicio": "2026-12-10",
+  "rentabilidad": 0.0,
+  "caida_maxima": 0.0
+ },
+ "ic_vivo_20s": {
+  "v43": {
+   "meses": 0,
+   "serie": {},
+   "media": null,
+   "t": null,
+   "alarma": false,
+   "racha_bajo_umbral": 0
+  },
+  "v43_sin_calidad": {
+   "meses": 0,
+   "serie": {},
+   "media": null,
+   "t": null,
+   "alarma": false,
+   "racha_bajo_umbral": 0
+  },
+  "v42": {
+   "meses": 0,
+   "serie": {},
+   "media": null,
+   "t": null,
+   "alarma": false,
+   "racha_bajo_umbral": 0
+  }
+ },
+ "actualizado": "2026-12-11T11:12:43.256656+00:00",
+ "fecha_datos": "2026-12-10"
+}

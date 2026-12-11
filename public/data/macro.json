@@ -1,29 +1,29 @@
 {
- "actualizado": "2026-12-10T11:36:01.625437+00:00",
+ "actualizado": "2026-12-11T11:12:45.431997+00:00",
  "series": {
   "BAA10Y": {
    "nombre": "Diferencial de crédito Baa - bono 10 años (pp)",
-   "valor": 1.55,
-   "fecha": "2026-12-08",
-   "hace_3m": 1.57
+   "valor": 1.57,
+   "fecha": "2026-12-09",
+   "hace_3m": 1.55
   },
   "T10Y2Y": {
    "nombre": "Pendiente de la curva 10 años - 2 años (pp)",
-   "valor": 0.14,
-   "fecha": "2026-12-09",
-   "hace_3m": 0.4
+   "valor": 0.15,
+   "fecha": "2026-12-10",
+   "hace_3m": 0.39
   },
   "DFF": {
    "nombre": "Tipo de interés de la Fed (%)",
    "valor": 3.89,
-   "fecha": "2026-12-08",
+   "fecha": "2026-12-09",
    "hace_3m": 3.88
   },
   "VIXCLS": {
    "nombre": "VIX (volatilidad esperada del S&P 500)",
-   "valor": 21.83,
-   "fecha": "2026-12-08",
-   "hace_3m": 15.84
+   "valor": 20.73,
+   "fecha": "2026-12-09",
+   "hace_3m": 17.1
   }
  },
  "estres_credito": false,
