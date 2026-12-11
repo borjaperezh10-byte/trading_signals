@@ -1,68 +1,70 @@
 {
- "actualizado": "2026-12-10T11:36:39.343097+00:00",
+ "actualizado": "2026-12-11T11:13:20.422413+00:00",
  "ultimo": {
   "semana": "2026-S50",
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-11",
   "lotes": 1,
   "lotes_rotos": 0,
   "lotes_rotos_ids": [],
-  "diferencia_pesos_%": 0.23,
+  "diferencia_pesos_%": 0.61,
   "umbral_%": 0.5,
-  "ok": true,
-  "problemas": [],
+  "ok": false,
+  "problemas": [
+   "Diferencia de pesos fantasma/Alpaca 0.61 % (límite 0.5 %)"
+  ],
   "avisos": [
    "En cartera pero fuera de los 20 primeros del último lote: ['FDX'] (se venderán en el próximo rebalanceo)"
   ],
   "pesos": [
    {
     "ticker": "ABNB",
-    "fantasma_%": 6.65,
-    "alpaca_%": 6.66
+    "fantasma_%": 6.64,
+    "alpaca_%": 6.87
    },
    {
     "ticker": "AIZ",
-    "fantasma_%": 13.28,
-    "alpaca_%": 13.32
+    "fantasma_%": 13.35,
+    "alpaca_%": 13.44
    },
    {
     "ticker": "ALL",
-    "fantasma_%": 10.25,
-    "alpaca_%": 10.28
+    "fantasma_%": 10.37,
+    "alpaca_%": 10.44
    },
    {
     "ticker": "APA",
-    "fantasma_%": 6.71,
-    "alpaca_%": 6.73
+    "fantasma_%": 6.7,
+    "alpaca_%": 6.5
    },
    {
     "ticker": "CVX",
-    "fantasma_%": 11.57,
-    "alpaca_%": 11.56
+    "fantasma_%": 11.78,
+    "alpaca_%": 11.58
    },
    {
     "ticker": "FDX",
-    "fantasma_%": 10.17,
-    "alpaca_%": 10.21
+    "fantasma_%": 10.23,
+    "alpaca_%": 10.28
    },
    {
     "ticker": "OXY",
-    "fantasma_%": 8.59,
-    "alpaca_%": 8.55
+    "fantasma_%": 8.54,
+    "alpaca_%": 8.33
    },
    {
     "ticker": "TGT",
-    "fantasma_%": 8.42,
-    "alpaca_%": 8.23
+    "fantasma_%": 8.32,
+    "alpaca_%": 8.35
    },
    {
     "ticker": "TRV",
-    "fantasma_%": 14.29,
-    "alpaca_%": 14.33
+    "fantasma_%": 14.15,
+    "alpaca_%": 14.18
    },
    {
     "ticker": "VTRS",
-    "fantasma_%": 10.07,
-    "alpaca_%": 10.12
+    "fantasma_%": 9.92,
+    "alpaca_%": 10.03
    }
   ]
  },
@@ -112,14 +114,16 @@
  "historico": [
   {
    "semana": "2026-S50",
-   "fecha": "2026-12-10",
+   "fecha": "2026-12-11",
    "lotes": 1,
    "lotes_rotos": 0,
    "lotes_rotos_ids": [],
-   "diferencia_pesos_%": 0.23,
+   "diferencia_pesos_%": 0.61,
    "umbral_%": 0.5,
-   "ok": true,
-   "problemas": [],
+   "ok": false,
+   "problemas": [
+    "Diferencia de pesos fantasma/Alpaca 0.61 % (límite 0.5 %)"
+   ],
    "avisos": [
     "En cartera pero fuera de los 20 primeros del último lote: ['FDX'] (se venderán en el próximo rebalanceo)"
    ]
