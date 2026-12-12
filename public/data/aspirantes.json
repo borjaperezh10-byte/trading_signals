@@ -28,6 +28,11 @@
      "fecha": "2026-12-10",
      "equity": 4994.01,
      "spy": 703.5
+    },
+    {
+     "fecha": "2026-12-11",
+     "equity": 4858.06,
+     "spy": 705.29
     }
    ],
    "ultimo_rebalanceo": "2026-12",
@@ -142,21 +147,21 @@
     "VZ": 0.0924,
     "ED": 0.1402
    },
-   "equity": 4994.01,
-   "rentabilidad": -0.12,
-   "rentabilidad_spy": 0.0,
-   "caida_maxima": 0.0,
+   "equity": 4858.06,
+   "rentabilidad": -2.84,
+   "rentabilidad_spy": 0.25,
+   "caida_maxima": -2.72,
    "precios_posiciones": {
-    "AIZ": 305.79,
-    "ALL": 260.53,
-    "APA": 43.58,
-    "ED": 118.77,
-    "EOG": 147.93,
-    "OXY": 52.58,
-    "TGT": 164.99,
-    "TRV": 390.8,
-    "VTRS": 19.31,
-    "VZ": 48.01
+    "AIZ": 300.1,
+    "ALL": 251.04,
+    "APA": 39.98,
+    "ED": 116.56,
+    "EOG": 140.0,
+    "OXY": 50.11,
+    "TGT": 164.3,
+    "TRV": 379.68,
+    "VTRS": 19.2,
+    "VZ": 47.93
    }
   },
   "v42": {
@@ -179,6 +184,11 @@
      "fecha": "2026-12-10",
      "equity": 4994.01,
      "spy": 703.5
+    },
+    {
+     "fecha": "2026-12-11",
+     "equity": 4873.89,
+     "spy": 705.29
     }
    ],
    "ultimo_rebalanceo": "2026-12",
@@ -293,28 +303,28 @@
     "CNC": 0.1,
     "WST": 0.1
    },
-   "equity": 4994.01,
-   "rentabilidad": -0.12,
-   "rentabilidad_spy": 0.0,
-   "caida_maxima": 0.0,
+   "equity": 4873.89,
+   "rentabilidad": -2.52,
+   "rentabilidad_spy": 0.25,
+   "caida_maxima": -2.41,
    "precios_posiciones": {
-    "ABNB": 184.07,
-    "ALL": 260.53,
-    "APA": 43.58,
-    "CNC": 61.85,
-    "CVX": 210.08,
-    "OXY": 52.58,
-    "TGT": 164.99,
-    "TRV": 390.8,
-    "VTRS": 19.31,
-    "WST": 365.01
+    "ABNB": 189.61,
+    "ALL": 251.04,
+    "APA": 39.98,
+    "CNC": 60.89,
+    "CVX": 198.47,
+    "OXY": 50.11,
+    "TGT": 164.3,
+    "TRV": 379.68,
+    "VTRS": 19.2,
+    "WST": 366.52
    }
   }
  },
  "v43_desde_inicio": {
   "inicio": "2026-12-10",
-  "rentabilidad": 0.0,
-  "caida_maxima": 0.0
+  "rentabilidad": -2.61,
+  "caida_maxima": -2.61
  },
  "ic_vivo_20s": {
   "v43": {
@@ -342,6 +352,6 @@
    "racha_bajo_umbral": 0
   }
  },
- "actualizado": "2026-12-11T11:12:43.256656+00:00",
- "fecha_datos": "2026-12-10"
+ "actualizado": "2026-12-12T11:32:25.631515+00:00",
+ "fecha_datos": "2026-12-11"
 }

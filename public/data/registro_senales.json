@@ -179,6 +179,96 @@
    "precio": 61.85,
    "spy": 703.5,
    "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 1,
+   "ticker": "CVX",
+   "nota": 0.525,
+   "precio": 198.47,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 2,
+   "ticker": "OXY",
+   "nota": 0.519,
+   "precio": 50.11,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 3,
+   "ticker": "TGT",
+   "nota": 0.514,
+   "precio": 164.3,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 4,
+   "ticker": "ALL",
+   "nota": 0.483,
+   "precio": 251.04,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 5,
+   "ticker": "VTRS",
+   "nota": 0.467,
+   "precio": 19.2,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 6,
+   "ticker": "ABNB",
+   "nota": 0.455,
+   "precio": 189.61,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 7,
+   "ticker": "TRV",
+   "nota": 0.436,
+   "precio": 379.68,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 8,
+   "ticker": "COP",
+   "nota": 0.406,
+   "precio": 128.37,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 9,
+   "ticker": "WST",
+   "nota": 0.404,
+   "precio": 366.52,
+   "spy": 705.29,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-11",
+   "puesto": 10,
+   "ticker": "CNC",
+   "nota": 0.4,
+   "precio": 60.89,
+   "spy": 705.29,
+   "resultado": {}
   }
  ],
  "resumen": {
@@ -192,7 +282,7 @@
    "n": 0
   }
  },
- "actualizado": "2026-12-11T11:12:27.677642+00:00",
+ "actualizado": "2026-12-12T11:32:06.525594+00:00",
  "deciles": {},
  "lotes": [
   {
