@@ -92,7 +92,7 @@ def contraste_french():
 
 
 EULER = 0.5772156649015329
-ENSAYOS_DECLARADOS = 365   # +2 aspirantes en vivo (10-dic-2026); ~350 en 9 versiones + 6 de la ablacion de "resultados" + 4 del PEAD con volumen
+ENSAYOS_DECLARADOS = 366   # +1 emision neta de acciones en sombra (busqueda semanal 14-dic-2026); +2 aspirantes en vivo (10-dic-2026); ~350 en 9 versiones + 6 de la ablacion de "resultados" + 4 del PEAD con volumen
 
 
 def mensual(curva):
