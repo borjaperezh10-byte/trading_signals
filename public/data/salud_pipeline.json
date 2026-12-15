@@ -1,12 +1,14 @@
 {
- "actualizado": "2026-12-12T11:32:01.969721+00:00",
- "datos_hasta": "2026-12-11",
- "ultima_sesion_cerrada": "2026-12-11",
- "bolsa_abierta": false,
- "ok": true,
- "revisados": 22,
- "contrastados_alpaca": 22,
- "criticos": [],
+ "actualizado": "2026-12-15T15:47:24.291299+00:00",
+ "datos_hasta": "2026-12-15",
+ "ultima_sesion_cerrada": "2026-12-14",
+ "bolsa_abierta": true,
+ "ok": false,
+ "revisados": 23,
+ "contrastados_alpaca": 0,
+ "criticos": [
+  "La bolsa sigue abierta: el ultimo precio es intradia, no un cierre."
+ ],
  "avisos": [
   "Efectivo negativo en la cartera fantasma (-7.50 EUR): las comisiones se pagaron sin colchon; el proximo rebalanceo deja margen."
  ]
