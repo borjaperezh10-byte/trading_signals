@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-15T15:47:24.291299+00:00",
+ "actualizado": "2026-12-16T09:41:11.523398+00:00",
  "datos_hasta": "2026-12-15",
- "ultima_sesion_cerrada": "2026-12-14",
- "bolsa_abierta": true,
+ "ultima_sesion_cerrada": "2026-12-15",
+ "bolsa_abierta": false,
  "ok": false,
- "revisados": 23,
- "contrastados_alpaca": 0,
+ "revisados": 12,
+ "contrastados_alpaca": 12,
  "criticos": [
-  "La bolsa sigue abierta: el ultimo precio es intradia, no un cierre."
+  "APA: Yahoo 39.61 frente a Alpaca 38.07 (4.0% de diferencia; posible split sin ajustar o ticker equivocado)."
  ],
  "avisos": [
   "Efectivo negativo en la cartera fantasma (-7.50 EUR): las comisiones se pagaron sin colchon; el proximo rebalanceo deja margen."
