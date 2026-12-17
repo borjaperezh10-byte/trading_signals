@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T02:00:31.152658+00:00",
+ "actualizado": "2026-12-17T12:02:53.694231+00:00",
  "fecha": "2026-12-17",
  "desfasado": false,
  "eventos": [
@@ -8,267 +8,58 @@
    "evento": "Fed Decision in January?",
    "slug": "fed-decision-in-january-20260729233815502",
    "cierre": "2027-01-28T04:59:00Z",
-   "volumen_24h": 814638,
-   "liquidez": 3159015,
+   "volumen_24h": 788796,
+   "liquidez": 2545987,
    "multiple": true,
    "favorito": {
     "opcion": "25 bps increase",
     "prob": 78.5,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 238967,
+    "delta_24h_pp": 2.0,
+    "volumen_24h": 168651,
     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
    },
    "mas_movida": {
-    "opcion": "No change",
-    "prob": 20.5,
-    "delta_24h_pp": 1.0,
-    "volumen_24h": 260870,
-    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
+    "opcion": "25 bps increase",
+    "prob": 78.5,
+    "delta_24h_pp": 2.0,
+    "volumen_24h": 168651,
+    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
    },
    "opciones": [
     {
      "opcion": "25 bps increase",
      "prob": 78.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 238967,
+     "delta_24h_pp": 2.0,
+     "volumen_24h": 168651,
      "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
     },
     {
      "opcion": "No change",
-     "prob": 20.5,
-     "delta_24h_pp": 1.0,
-     "volumen_24h": 260870,
+     "prob": 19.5,
+     "delta_24h_pp": -2.0,
+     "volumen_24h": 284354,
      "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
     },
     {
      "opcion": "50+ bps increase",
      "prob": 1.2,
-     "delta_24h_pp": -0.3,
-     "volumen_24h": 46131,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 59174,
      "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
     },
     {
      "opcion": "50+ bps decrease",
      "prob": 0.8,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 70279,
+     "delta_24h_pp": 0.1,
+     "volumen_24h": 68337,
      "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
     },
     {
      "opcion": "25 bps decrease",
      "prob": 0.4,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 198390,
+     "volumen_24h": 208278,
      "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
-  {
-   "categoria": "fed_tipos",
-   "evento": "How many Fed rate cuts in 2027?",
-   "slug": "how-many-fed-rate-cuts-in-2027",
-   "cierre": "2028-01-01T04:59:00Z",
-   "volumen_24h": 31227,
-   "liquidez": 676653,
-   "multiple": true,
-   "favorito": {
-    "opcion": "0",
-    "prob": 60.0,
-    "delta_24h_pp": -4.5,
-    "volumen_24h": 25029,
-    "slug": "will-no-fed-rate-cuts-happen-in-2027"
-   },
-   "mas_movida": {
-    "opcion": "0",
-    "prob": 60.0,
-    "delta_24h_pp": -4.5,
-    "volumen_24h": 25029,
-    "slug": "will-no-fed-rate-cuts-happen-in-2027"
-   },
-   "opciones": [
-    {
-     "opcion": "0",
-     "prob": 60.0,
-     "delta_24h_pp": -4.5,
-     "volumen_24h": 25029,
-     "slug": "will-no-fed-rate-cuts-happen-in-2027"
-    },
-    {
-     "opcion": "1",
-     "prob": 16.0,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 1254,
-     "slug": "will-1-fed-rate-cut-happen-in-2027"
-    },
-    {
-     "opcion": "2",
-     "prob": 12.8,
-     "delta_24h_pp": 0.1,
-     "volumen_24h": 275,
-     "slug": "will-2-fed-rate-cuts-happen-in-2027"
-    },
-    {
-     "opcion": "3",
-     "prob": 6.5,
-     "delta_24h_pp": -1.5,
-     "volumen_24h": 2680,
-     "slug": "will-3-fed-rate-cuts-happen-in-2027"
-    },
-    {
-     "opcion": "4",
-     "prob": 3.4,
-     "delta_24h_pp": 1.4,
-     "volumen_24h": 255,
-     "slug": "will-4-fed-rate-cuts-happen-in-2027"
-    },
-    {
-     "opcion": "5",
-     "prob": 1.9,
-     "delta_24h_pp": 0.2,
-     "volumen_24h": 255,
-     "slug": "will-5-fed-rate-cuts-happen-in-2027"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
-  {
-   "categoria": "fed_tipos",
-   "evento": "NVIDIA VP Kimberly Powell announced resignation or removal by...?",
-   "slug": "nvidia-vp-kimberly-powell-announced-resignation-or-removal-byptptpt",
-   "cierre": "2027-04-01T03:59:00Z",
-   "volumen_24h": 22843,
-   "liquidez": 155275,
-   "multiple": true,
-   "favorito": {
-    "opcion": "March 31, 2027",
-    "prob": 60.0,
-    "delta_24h_pp": 2.5,
-    "volumen_24h": 10,
-    "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027"
-   },
-   "mas_movida": {
-    "opcion": "March 31, 2027",
-    "prob": 60.0,
-    "delta_24h_pp": 2.5,
-    "volumen_24h": 10,
-    "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027"
-   },
-   "opciones": [
-    {
-     "opcion": "March 31, 2027",
-     "prob": 60.0,
-     "delta_24h_pp": 2.5,
-     "volumen_24h": 10,
-     "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027"
-    },
-    {
-     "opcion": "January 31, 2027",
-     "prob": 54.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 10,
-     "slug": "kimberly-powell-announced-resignation-or-removal-by-january-31-2027"
-    },
-    {
-     "opcion": "December 31, 2026",
-     "prob": 5.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 22823,
-     "slug": "kimberly-powell-announced-resignation-or-removal-by-december-31-2026"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
-  {
-   "categoria": "fed_tipos",
-   "evento": "Fed Decision in March?",
-   "slug": "fed-decision-in-march-2027",
-   "cierre": "2027-03-18T03:59:00Z",
-   "volumen_24h": 22155,
-   "liquidez": 769762,
-   "multiple": true,
-   "favorito": {
-    "opcion": "25 bps increase",
-    "prob": 56.5,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 2908,
-    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
-   },
-   "mas_movida": {
-    "opcion": "No change",
-    "prob": 37.5,
-    "delta_24h_pp": -0.5,
-    "volumen_24h": 1867,
-    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-march-2027-meeting"
-   },
-   "opciones": [
-    {
-     "opcion": "25 bps increase",
-     "prob": 56.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 2908,
-     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
-    },
-    {
-     "opcion": "No change",
-     "prob": 37.5,
-     "delta_24h_pp": -0.5,
-     "volumen_24h": 1867,
-     "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-march-2027-meeting"
-    },
-    {
-     "opcion": "25 bps decrease",
-     "prob": 3.8,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 8552,
-     "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-march-2027-meeting"
-    },
-    {
-     "opcion": "50+ bps decrease",
-     "prob": 1.7,
-     "delta_24h_pp": 0.1,
-     "volumen_24h": 2417,
-     "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-march-2027-meeting"
-    },
-    {
-     "opcion": "50+ bps increase",
-     "prob": 0.8,
-     "delta_24h_pp": 0.1,
-     "volumen_24h": 6411,
-     "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-march-2027-meeting"
     }
    ],
    "shock": false,
@@ -289,58 +80,195 @@
    "evento": "ECB Interest Rates: December 2026",
    "slug": "ecb-interest-rates-december-2026",
    "cierre": "2026-12-17T11:59:00Z",
-   "volumen_24h": 20603,
-   "liquidez": 137973,
+   "volumen_24h": 87546,
+   "liquidez": 67451,
    "multiple": true,
    "favorito": {
     "opcion": "25 bps increase",
-    "prob": 99.8,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 2521,
+    "prob": 99.6,
+    "delta_24h_pp": -0.2,
+    "volumen_24h": 47304,
     "slug": "will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting"
    },
    "mas_movida": {
-    "opcion": "No change",
-    "prob": 0.2,
+    "opcion": "25 bps increase",
+    "prob": 99.6,
     "delta_24h_pp": -0.2,
-    "volumen_24h": 5711,
-    "slug": "will-the-ecb-announce-no-change-at-the-december-2026-meeting"
+    "volumen_24h": 47304,
+    "slug": "will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting"
    },
    "opciones": [
     {
      "opcion": "25 bps increase",
-     "prob": 99.8,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 2521,
+     "prob": 99.6,
+     "delta_24h_pp": -0.2,
+     "volumen_24h": 47304,
      "slug": "will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting"
     },
     {
      "opcion": "No change",
-     "prob": 0.2,
-     "delta_24h_pp": -0.2,
-     "volumen_24h": 5711,
+     "prob": 0.4,
+     "delta_24h_pp": 0.1,
+     "volumen_24h": 16728,
      "slug": "will-the-ecb-announce-no-change-at-the-december-2026-meeting"
     },
     {
      "opcion": "50+ bps decrease",
      "prob": 0.1,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 0,
+     "volumen_24h": 2000,
      "slug": "will-the-ecb-announce-a-50-bps-decrease-at-the-december-2026-meeting"
     },
     {
      "opcion": "25 bps decrease",
      "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 10300,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 17395,
      "slug": "will-the-ecb-announce-a-25-bps-decrease-at-the-december-2026-meeting"
     },
     {
      "opcion": "50+ bps increase",
      "prob": 0.1,
      "delta_24h_pp": -0.1,
-     "volumen_24h": 2071,
+     "volumen_24h": 4119,
      "slug": "will-the-ecb-announce-a-50-bps-increase-at-the-december-2026-meeting"
+    }
+   ],
+   "shock": false,
+   "sectores_sensibles": [
+    "Financial Services",
+    "Real Estate",
+    "Utilities",
+    "Technology"
+   ],
+   "valores_cartera_afectados": [
+    "AIZ",
+    "ALL",
+    "TRV"
+   ]
+  },
+  {
+   "categoria": "fed_tipos",
+   "evento": "How many Fed rate cuts in 2026?",
+   "slug": "how-many-fed-rate-cuts-in-2026",
+   "cierre": "2027-01-01T04:59:00Z",
+   "volumen_24h": 33903,
+   "liquidez": 3140378,
+   "multiple": true,
+   "favorito": {
+    "opcion": "0 (0 bps)",
+    "prob": 99.7,
+    "delta_24h_pp": 0.0,
+    "volumen_24h": 20759,
+    "slug": "will-no-fed-rate-cuts-happen-in-2026"
+   },
+   "mas_movida": {
+    "opcion": "2 (50 bps)",
+    "prob": 0.1,
+    "delta_24h_pp": -0.1,
+    "volumen_24h": 0,
+    "slug": "will-2-fed-rate-cuts-happen-in-2026"
+   },
+   "opciones": [
+    {
+     "opcion": "0 (0 bps)",
+     "prob": 99.7,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 20759,
+     "slug": "will-no-fed-rate-cuts-happen-in-2026"
+    },
+    {
+     "opcion": "1 (25 bps)",
+     "prob": 0.1,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 12753,
+     "slug": "will-1-fed-rate-cut-happen-in-2026"
+    },
+    {
+     "opcion": "2 (50 bps)",
+     "prob": 0.1,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 0,
+     "slug": "will-2-fed-rate-cuts-happen-in-2026"
+    },
+    {
+     "opcion": "3 (75 bps)",
+     "prob": 0.1,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 11,
+     "slug": "will-3-fed-rate-cuts-happen-in-2026"
+    },
+    {
+     "opcion": "4 (100 bps)",
+     "prob": 0.1,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 95,
+     "slug": "will-4-fed-rate-cuts-happen-in-2026"
+    },
+    {
+     "opcion": "5 (125 bps)",
+     "prob": 0.1,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 10,
+     "slug": "will-5-fed-rate-cuts-happen-in-2026"
+    }
+   ],
+   "shock": false,
+   "sectores_sensibles": [
+    "Financial Services",
+    "Real Estate",
+    "Utilities",
+    "Technology"
+   ],
+   "valores_cartera_afectados": [
+    "AIZ",
+    "ALL",
+    "TRV"
+   ]
+  },
+  {
+   "categoria": "fed_tipos",
+   "evento": "NVIDIA VP Kimberly Powell announced resignation or removal by...?",
+   "slug": "nvidia-vp-kimberly-powell-announced-resignation-or-removal-byptptpt",
+   "cierre": "2027-04-01T03:59:00Z",
+   "volumen_24h": 23584,
+   "liquidez": 147116,
+   "multiple": true,
+   "favorito": {
+    "opcion": "March 31, 2027",
+    "prob": 61.0,
+    "delta_24h_pp": 5.0,
+    "volumen_24h": 10,
+    "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027"
+   },
+   "mas_movida": {
+    "opcion": "January 31, 2027",
+    "prob": 28.5,
+    "delta_24h_pp": -28.0,
+    "volumen_24h": 10,
+    "slug": "kimberly-powell-announced-resignation-or-removal-by-january-31-2027"
+   },
+   "opciones": [
+    {
+     "opcion": "March 31, 2027",
+     "prob": 61.0,
+     "delta_24h_pp": 5.0,
+     "volumen_24h": 10,
+     "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027"
+    },
+    {
+     "opcion": "January 31, 2027",
+     "prob": 28.5,
+     "delta_24h_pp": -28.0,
+     "volumen_24h": 10,
+     "slug": "kimberly-powell-announced-resignation-or-removal-by-january-31-2027"
+    },
+    {
+     "opcion": "December 31, 2026",
+     "prob": 6.5,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 23564,
+     "slug": "kimberly-powell-announced-resignation-or-removal-by-december-31-2026"
     }
    ],
    "shock": false,
@@ -361,64 +289,64 @@
    "evento": "Fed decisions December 2026 to March 2027?",
    "slug": "fed-decisions-dec-mar",
    "cierre": "2027-03-17T23:59:00Z",
-   "volumen_24h": 14532,
-   "liquidez": 274618,
+   "volumen_24h": 16742,
+   "liquidez": 261308,
    "multiple": true,
    "favorito": {
-    "opcion": "Hike-Hike-Pause",
-    "prob": 36.5,
-    "delta_24h_pp": -2.0,
-    "volumen_24h": 1640,
-    "slug": "will-the-fed-hikehikepause-in-the-next-three-decisions-decjanmar-2027"
+    "opcion": "Hike-Hike-Hike",
+    "prob": 38.5,
+    "delta_24h_pp": 3.0,
+    "volumen_24h": 9307,
+    "slug": "will-the-fed-hikehikehike-in-the-next-three-decisions-decjanmar-2027"
    },
    "mas_movida": {
     "opcion": "Hike-Hike-Hike",
-    "prob": 33.0,
-    "delta_24h_pp": -2.5,
-    "volumen_24h": 6744,
+    "prob": 38.5,
+    "delta_24h_pp": 3.0,
+    "volumen_24h": 9307,
     "slug": "will-the-fed-hikehikehike-in-the-next-three-decisions-decjanmar-2027"
    },
    "opciones": [
     {
-     "opcion": "Hike-Hike-Pause",
-     "prob": 36.5,
-     "delta_24h_pp": -2.0,
-     "volumen_24h": 1640,
-     "slug": "will-the-fed-hikehikepause-in-the-next-three-decisions-decjanmar-2027"
-    },
-    {
      "opcion": "Hike-Hike-Hike",
-     "prob": 33.0,
-     "delta_24h_pp": -2.5,
-     "volumen_24h": 6744,
+     "prob": 38.5,
+     "delta_24h_pp": 3.0,
+     "volumen_24h": 9307,
      "slug": "will-the-fed-hikehikehike-in-the-next-three-decisions-decjanmar-2027"
     },
     {
+     "opcion": "Hike-Hike-Pause",
+     "prob": 36.0,
+     "delta_24h_pp": -1.5,
+     "volumen_24h": 1714,
+     "slug": "will-the-fed-hikehikepause-in-the-next-three-decisions-decjanmar-2027"
+    },
+    {
      "opcion": "Hike-Pause-Hike",
-     "prob": 19.0,
-     "delta_24h_pp": 2.5,
-     "volumen_24h": 3953,
+     "prob": 18.0,
+     "delta_24h_pp": 2.0,
+     "volumen_24h": 3719,
      "slug": "will-the-fed-hikepausehike-in-the-next-three-decisions-decjanmar-2027"
     },
     {
      "opcion": "Hike-Pause-Pause",
      "prob": 5.5,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 544,
+     "volumen_24h": 489,
      "slug": "will-the-fed-hikepausepause-in-the-next-three-decisions-decjanmar-2027"
     },
     {
      "opcion": "Other",
-     "prob": 4.6,
-     "delta_24h_pp": 0.2,
-     "volumen_24h": 859,
+     "prob": 3.6,
+     "delta_24h_pp": -1.4,
+     "volumen_24h": 833,
      "slug": "will-the-fed-decide-differently-in-the-next-three-decisions-decjanmar-2027"
     },
     {
      "opcion": "Hike-Pause-Cut",
-     "prob": 0.7,
-     "delta_24h_pp": -0.5,
-     "volumen_24h": 792,
+     "prob": 1.0,
+     "delta_24h_pp": -1.2,
+     "volumen_24h": 679,
      "slug": "will-the-fed-hikepausecut-in-the-next-three-decisions-decjanmar-2027"
     }
    ],
@@ -437,119 +365,61 @@
   },
   {
    "categoria": "fed_tipos",
-   "evento": "How many Fed rate hikes in 2027?",
-   "slug": "how-many-fed-rate-hikes-in-2027",
-   "cierre": "2028-01-01T04:59:00Z",
-   "volumen_24h": 11498,
-   "liquidez": 460947,
+   "evento": "Fed Decision in March?",
+   "slug": "fed-decision-in-march-2027",
+   "cierre": "2027-03-18T03:59:00Z",
+   "volumen_24h": 14508,
+   "liquidez": 745914,
    "multiple": true,
    "favorito": {
-    "opcion": "2",
-    "prob": 40.5,
-    "delta_24h_pp": -1.5,
-    "volumen_24h": 2237,
-    "slug": "will-2-fed-rate-hikes-happen-in-2027"
+    "opcion": "25 bps increase",
+    "prob": 56.5,
+    "delta_24h_pp": 1.0,
+    "volumen_24h": 2055,
+    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
    },
    "mas_movida": {
-    "opcion": "1",
-    "prob": 28.0,
-    "delta_24h_pp": 4.5,
-    "volumen_24h": 2113,
-    "slug": "will-1-fed-rate-hike-happen-in-2027"
+    "opcion": "25 bps increase",
+    "prob": 56.5,
+    "delta_24h_pp": 1.0,
+    "volumen_24h": 2055,
+    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
    },
    "opciones": [
     {
-     "opcion": "2",
-     "prob": 40.5,
-     "delta_24h_pp": -1.5,
-     "volumen_24h": 2237,
-     "slug": "will-2-fed-rate-hikes-happen-in-2027"
+     "opcion": "25 bps increase",
+     "prob": 56.5,
+     "delta_24h_pp": 1.0,
+     "volumen_24h": 2055,
+     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
     },
     {
-     "opcion": "1",
-     "prob": 28.0,
-     "delta_24h_pp": 4.5,
-     "volumen_24h": 2113,
-     "slug": "will-1-fed-rate-hike-happen-in-2027"
-    },
-    {
-     "opcion": "3",
-     "prob": 21.5,
-     "delta_24h_pp": -1.0,
-     "volumen_24h": 2533,
-     "slug": "will-3-fed-rate-hikes-happen-in-2027"
-    },
-    {
-     "opcion": "0",
-     "prob": 7.0,
-     "delta_24h_pp": -2.5,
-     "volumen_24h": 671,
-     "slug": "will-no-fed-rate-hikes-happen-in-2027"
-    },
-    {
-     "opcion": "4",
-     "prob": 5.1,
-     "delta_24h_pp": 1.6,
-     "volumen_24h": 1866,
-     "slug": "will-4-fed-rate-hikes-happen-in-2027"
-    },
-    {
-     "opcion": "5",
-     "prob": 1.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 482,
-     "slug": "will-5-fed-rate-hikes-happen-in-2027"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
-  {
-   "categoria": "fed_tipos",
-   "evento": "Next ECB President?",
-   "slug": "next-ecb-president",
-   "cierre": "2027-02-08T04:59:00Z",
-   "volumen_24h": 8817,
-   "liquidez": 15848,
-   "multiple": true,
-   "favorito": {
-    "opcion": "Pablo Hernández de Cos",
-    "prob": 100.0,
-    "delta_24h_pp": 0.5,
-    "volumen_24h": 4865,
-    "slug": "will-pablo-hernandez-de-cos-be-the-next-president-of-the-european-central-bank"
-   },
-   "mas_movida": {
-    "opcion": "Pablo Hernández de Cos",
-    "prob": 100.0,
-    "delta_24h_pp": 0.5,
-    "volumen_24h": 4865,
-    "slug": "will-pablo-hernandez-de-cos-be-the-next-president-of-the-european-central-bank"
-   },
-   "opciones": [
-    {
-     "opcion": "Pablo Hernández de Cos",
-     "prob": 100.0,
+     "opcion": "No change",
+     "prob": 38.5,
      "delta_24h_pp": 0.5,
-     "volumen_24h": 4865,
-     "slug": "will-pablo-hernandez-de-cos-be-the-next-president-of-the-european-central-bank"
+     "volumen_24h": 1197,
+     "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-march-2027-meeting"
     },
     {
-     "opcion": "Nadia Calviño",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 0,
-     "slug": "will-nadia-calvino-be-the-next-president-of-the-european-central-bank"
+     "opcion": "25 bps decrease",
+     "prob": 3.6,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 4683,
+     "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-march-2027-meeting"
+    },
+    {
+     "opcion": "50+ bps decrease",
+     "prob": 1.8,
+     "delta_24h_pp": -0.3,
+     "volumen_24h": 675,
+     "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-march-2027-meeting"
+    },
+    {
+     "opcion": "50+ bps increase",
+     "prob": 0.8,
+     "delta_24h_pp": 0.1,
+     "volumen_24h": 5897,
+     "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-march-2027-meeting"
     }
    ],
    "shock": false,
@@ -570,64 +440,64 @@
    "evento": "China Annual Inflation 2026",
    "slug": "china-annual-inflation-2026",
    "cierre": "2027-01-11T04:59:00Z",
-   "volumen_24h": 7968,
-   "liquidez": 69868,
+   "volumen_24h": 12788,
+   "liquidez": 90211,
    "multiple": true,
    "favorito": {
     "opcion": "0.1 – 0.5%",
-    "prob": 51.2,
-    "delta_24h_pp": 0.3,
-    "volumen_24h": 1056,
+    "prob": 51.8,
+    "delta_24h_pp": 0.5,
+    "volumen_24h": 2402,
     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5"
    },
    "mas_movida": {
     "opcion": "0.6 – 1.0%",
-    "prob": 47.0,
-    "delta_24h_pp": 0.5,
-    "volumen_24h": 1541,
+    "prob": 47.5,
+    "delta_24h_pp": 2.0,
+    "volumen_24h": 3381,
     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt6-and-1pt0"
    },
    "opciones": [
     {
      "opcion": "0.1 – 0.5%",
-     "prob": 51.2,
-     "delta_24h_pp": 0.3,
-     "volumen_24h": 1056,
+     "prob": 51.8,
+     "delta_24h_pp": 0.5,
+     "volumen_24h": 2402,
      "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5"
     },
     {
      "opcion": "0.6 – 1.0%",
-     "prob": 47.0,
-     "delta_24h_pp": 0.5,
-     "volumen_24h": 1541,
+     "prob": 47.5,
+     "delta_24h_pp": 2.0,
+     "volumen_24h": 3381,
      "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt6-and-1pt0"
     },
     {
      "opcion": "-0.4 – 0.0%",
-     "prob": 0.4,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 1308,
+     "prob": 0.5,
+     "delta_24h_pp": 0.1,
+     "volumen_24h": 2120,
      "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt4-and-0pt0"
     },
     {
      "opcion": "<-1.0%",
      "prob": 0.1,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 1471,
+     "volumen_24h": 2062,
      "slug": "will-chinas-annual-inflation-in-2026-be-less-than-1pt0"
     },
     {
      "opcion": "-0.9 – -0.5%",
      "prob": 0.1,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 1228,
+     "volumen_24h": 1222,
      "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt9-and-0pt5"
     },
     {
      "opcion": "1.1 – 1.5%",
      "prob": 0.1,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 308,
+     "volumen_24h": 288,
      "slug": "will-chinas-annual-inflation-in-2026-be-between-1pt1-and-1pt5"
     }
    ],
@@ -646,6 +516,85 @@
     "OXY",
     "TGT"
    ]
+  },
+  {
+   "categoria": "fed_tipos",
+   "evento": "How many Fed rate cuts in 2027?",
+   "slug": "how-many-fed-rate-cuts-in-2027",
+   "cierre": "2028-01-01T04:59:00Z",
+   "volumen_24h": 10208,
+   "liquidez": 696297,
+   "multiple": true,
+   "favorito": {
+    "opcion": "0",
+    "prob": 61.5,
+    "delta_24h_pp": -1.0,
+    "volumen_24h": 6468,
+    "slug": "will-no-fed-rate-cuts-happen-in-2027"
+   },
+   "mas_movida": {
+    "opcion": "0",
+    "prob": 61.5,
+    "delta_24h_pp": -1.0,
+    "volumen_24h": 6468,
+    "slug": "will-no-fed-rate-cuts-happen-in-2027"
+   },
+   "opciones": [
+    {
+     "opcion": "0",
+     "prob": 61.5,
+     "delta_24h_pp": -1.0,
+     "volumen_24h": 6468,
+     "slug": "will-no-fed-rate-cuts-happen-in-2027"
+    },
+    {
+     "opcion": "1",
+     "prob": 16.0,
+     "delta_24h_pp": 0.5,
+     "volumen_24h": 278,
+     "slug": "will-1-fed-rate-cut-happen-in-2027"
+    },
+    {
+     "opcion": "2",
+     "prob": 12.6,
+     "delta_24h_pp": -0.2,
+     "volumen_24h": 135,
+     "slug": "will-2-fed-rate-cuts-happen-in-2027"
+    },
+    {
+     "opcion": "3",
+     "prob": 7.0,
+     "delta_24h_pp": -1.0,
+     "volumen_24h": 2540,
+     "slug": "will-3-fed-rate-cuts-happen-in-2027"
+    },
+    {
+     "opcion": "4",
+     "prob": 3.5,
+     "delta_24h_pp": 0.9,
+     "volumen_24h": 115,
+     "slug": "will-4-fed-rate-cuts-happen-in-2027"
+    },
+    {
+     "opcion": "5",
+     "prob": 1.5,
+     "delta_24h_pp": -0.2,
+     "volumen_24h": 115,
+     "slug": "will-5-fed-rate-cuts-happen-in-2027"
+    }
+   ],
+   "shock": false,
+   "sectores_sensibles": [
+    "Financial Services",
+    "Real Estate",
+    "Utilities",
+    "Technology"
+   ],
+   "valores_cartera_afectados": [
+    "AIZ",
+    "ALL",
+    "TRV"
+   ]
   }
  ],
  "shocks": [],
@@ -655,91 +604,81 @@
    "id": "fed-decision-in-january-20260729233815502",
    "pregunta": "Fed Decision in January? — 25 bps increase",
    "prob": 0.785,
-   "cambio": 0.01,
-   "volumen_24h": 814638,
+   "cambio": 0.02,
+   "volumen_24h": 788796,
    "cierre": "2027-01-28T04:59:00Z",
    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
    "categoria": "fed_tipos"
   },
   {
-   "id": "how-many-fed-rate-cuts-in-2027",
-   "pregunta": "How many Fed rate cuts in 2027? — 0",
-   "prob": 0.6,
-   "cambio": -0.045,
-   "volumen_24h": 31227,
-   "cierre": "2028-01-01T04:59:00Z",
-   "slug": "will-no-fed-rate-cuts-happen-in-2027",
+   "id": "ecb-interest-rates-december-2026",
+   "pregunta": "ECB Interest Rates: December 2026 — 25 bps increase",
+   "prob": 0.996,
+   "cambio": -0.002,
+   "volumen_24h": 87546,
+   "cierre": "2026-12-17T11:59:00Z",
+   "slug": "will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting",
+   "categoria": "fed_tipos"
+  },
+  {
+   "id": "how-many-fed-rate-cuts-in-2026",
+   "pregunta": "How many Fed rate cuts in 2026? — 0 (0 bps)",
+   "prob": 0.997,
+   "cambio": -0.001,
+   "volumen_24h": 33903,
+   "cierre": "2027-01-01T04:59:00Z",
+   "slug": "will-no-fed-rate-cuts-happen-in-2026",
    "categoria": "fed_tipos"
   },
   {
    "id": "nvidia-vp-kimberly-powell-announced-resignation-or-removal-byptptpt",
    "pregunta": "NVIDIA VP Kimberly Powell announced resignation or removal by...? — March 31, 2027",
-   "prob": 0.6,
-   "cambio": 0.025,
-   "volumen_24h": 22843,
+   "prob": 0.61,
+   "cambio": -0.28,
+   "volumen_24h": 23584,
    "cierre": "2027-04-01T03:59:00Z",
    "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027",
+   "categoria": "fed_tipos"
+  },
+  {
+   "id": "fed-decisions-dec-mar",
+   "pregunta": "Fed decisions December 2026 to March 2027? — Hike-Hike-Hike",
+   "prob": 0.385,
+   "cambio": 0.03,
+   "volumen_24h": 16742,
+   "cierre": "2027-03-17T23:59:00Z",
+   "slug": "will-the-fed-hikehikehike-in-the-next-three-decisions-decjanmar-2027",
    "categoria": "fed_tipos"
   },
   {
    "id": "fed-decision-in-march-2027",
    "pregunta": "Fed Decision in March? — 25 bps increase",
    "prob": 0.565,
-   "cambio": -0.005,
-   "volumen_24h": 22155,
+   "cambio": 0.01,
+   "volumen_24h": 14508,
    "cierre": "2027-03-18T03:59:00Z",
    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting",
    "categoria": "fed_tipos"
   },
   {
-   "id": "ecb-interest-rates-december-2026",
-   "pregunta": "ECB Interest Rates: December 2026 — 25 bps increase",
-   "prob": 0.998,
-   "cambio": -0.002,
-   "volumen_24h": 20603,
-   "cierre": "2026-12-17T11:59:00Z",
-   "slug": "will-the-ecb-announce-a-25-bps-increase-at-the-december-2026-meeting",
-   "categoria": "fed_tipos"
-  },
-  {
-   "id": "fed-decisions-dec-mar",
-   "pregunta": "Fed decisions December 2026 to March 2027? — Hike-Hike-Pause",
-   "prob": 0.365,
-   "cambio": -0.025,
-   "volumen_24h": 14532,
-   "cierre": "2027-03-17T23:59:00Z",
-   "slug": "will-the-fed-hikehikepause-in-the-next-three-decisions-decjanmar-2027",
-   "categoria": "fed_tipos"
-  },
-  {
-   "id": "how-many-fed-rate-hikes-in-2027",
-   "pregunta": "How many Fed rate hikes in 2027? — 2",
-   "prob": 0.405,
-   "cambio": 0.045,
-   "volumen_24h": 11498,
-   "cierre": "2028-01-01T04:59:00Z",
-   "slug": "will-2-fed-rate-hikes-happen-in-2027",
-   "categoria": "fed_tipos"
-  },
-  {
-   "id": "next-ecb-president",
-   "pregunta": "Next ECB President? — Pablo Hernández de Cos",
-   "prob": 1.0,
-   "cambio": 0.005,
-   "volumen_24h": 8817,
-   "cierre": "2027-02-08T04:59:00Z",
-   "slug": "will-pablo-hernandez-de-cos-be-the-next-president-of-the-european-central-bank",
-   "categoria": "fed_tipos"
-  },
-  {
    "id": "china-annual-inflation-2026",
    "pregunta": "China Annual Inflation 2026 — 0.1 – 0.5%",
-   "prob": 0.512,
-   "cambio": 0.005,
-   "volumen_24h": 7968,
+   "prob": 0.518,
+   "cambio": 0.02,
+   "volumen_24h": 12788,
    "cierre": "2027-01-11T04:59:00Z",
    "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5",
    "categoria": "inflacion_pib"
+  },
+  {
+   "id": "how-many-fed-rate-cuts-in-2027",
+   "pregunta": "How many Fed rate cuts in 2027? — 0",
+   "prob": 0.615,
+   "cambio": -0.01,
+   "volumen_24h": 10208,
+   "cierre": "2028-01-01T04:59:00Z",
+   "slug": "will-no-fed-rate-cuts-happen-in-2027",
+   "categoria": "fed_tipos"
   }
  ],
  "saltos": []
