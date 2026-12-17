@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-16T09:41:11.523398+00:00",
+ "actualizado": "2026-12-17T02:00:29.706238+00:00",
  "datos_hasta": "2026-12-15",
- "ultima_sesion_cerrada": "2026-12-15",
+ "ultima_sesion_cerrada": "2026-12-16",
  "bolsa_abierta": false,
  "ok": false,
- "revisados": 12,
- "contrastados_alpaca": 12,
+ "revisados": 23,
+ "contrastados_alpaca": 0,
  "criticos": [
-  "APA: Yahoo 39.61 frente a Alpaca 38.07 (4.0% de diferencia; posible split sin ajustar o ticker equivocado)."
+  "Datos viejos: Yahoo llega a 2026-12-15 y la ultima sesion cerrada es 2026-12-16."
  ],
  "avisos": [
   "Efectivo negativo en la cartera fantasma (-7.50 EUR): las comisiones se pagaron sin colchon; el proximo rebalanceo deja margen."
