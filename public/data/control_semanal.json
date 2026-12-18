@@ -1,8 +1,8 @@
 {
- "actualizado": "2026-12-12T11:32:59.501034+00:00",
+ "actualizado": "2026-12-18T11:20:00.846706+00:00",
  "ultimo": {
-  "semana": "2026-S50",
-  "fecha": "2026-12-12",
+  "semana": "2026-S51",
+  "fecha": "2026-12-18",
   "lotes": 1,
   "lotes_rotos": 0,
   "lotes_rotos_ids": [],
@@ -113,6 +113,20 @@
   {
    "semana": "2026-S50",
    "fecha": "2026-12-12",
+   "lotes": 1,
+   "lotes_rotos": 0,
+   "lotes_rotos_ids": [],
+   "diferencia_pesos_%": 0.0,
+   "umbral_%": 0.5,
+   "ok": true,
+   "problemas": [],
+   "avisos": [
+    "En cartera pero fuera de los 20 primeros del último lote: ['FDX'] (se venderán en el próximo rebalanceo)"
+   ]
+  },
+  {
+   "semana": "2026-S51",
+   "fecha": "2026-12-18",
    "lotes": 1,
    "lotes_rotos": 0,
    "lotes_rotos_ids": [],

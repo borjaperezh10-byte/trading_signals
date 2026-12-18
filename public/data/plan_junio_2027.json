@@ -103,8 +103,8 @@
    "texto": "Pesos y reglas sin tocar"
   },
   "integridad": {
-   "ok": true,
-   "texto": "Lotes sellados: 1, 0 con la huella rota; último cortafuegos: OK"
+   "ok": false,
+   "texto": "Lotes sellados: 1, 0 con la huella rota; último cortafuegos: BLOQUEADO"
   },
   "fidelidad": {
    "valor": 0.0,
@@ -125,5 +125,5 @@
    "texto": "Top 10 frente al SPY a 20 sesiones: sin datos todavía; frente a los 10 peores: sin datos todavía"
   }
  },
- "estado_actualizado": "2026-12-12T11:32:59.509080+00:00"
+ "estado_actualizado": "2026-12-18T11:20:00.853618+00:00"
 }
