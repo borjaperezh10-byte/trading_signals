@@ -1,0 +1,298 @@
+{
+ "nota": "Llamadas extraídas del correo diario de Zumitow (hector@zumitow.com). Fuente en SOMBRA: peso 0, no entra en el modelo v4.3 (congelado hasta 2027-06-07). Lo mantiene la tarea programada diaria de Claude (lee Gmail) y lo evalúa engine/zumitow_sombra.py.",
+ "reglas_extraccion": [
+  "Solo piezas con la etiqueta 'Esta noticia es: Alcista/Bajista/Neutral' (Muy Alcista cuenta como Alcista). 'Para empezar', breves, 'Los más movidos', resultados y El Dato no llevan etiqueta y no cuentan.",
+  "Ticker: el valor de EE. UU. (bolsa o ADR) que nombra la línea 'En pocas palabras' o al que el '¿Por qué te interesa?' atribuye el efecto. Si la pieza es de mercado o macro sin valor concreto: SPY (una sola llamada de mercado por correo; si hay varias, prevalece la del bloque Análisis). Banca de EE. UU. en conjunto: KBE. Bono basura: HYG.",
+  "Se excluyen: patrocinios ('Esto es un patrocinio', siempre Muy Alcista), piezas de cripto sin acción cotizada en EE. UU., valores no cotizados en EE. UU. y el recuadro '¿Qué dicen los analistas?' (es el consenso de analistas, no la opinión de Zumitow; ya lo medimos con Finnhub).",
+  "Neutral se guarda con direccion 0 y no entra en el acierto.",
+  "Punto en el tiempo: la entrada es la apertura de la primera sesión de EE. UU. que empieza después de la hora del correo (UTC). Salida: cierre de la sesión 5, 20 y 60 contando la de entrada."
+ ],
+ "fuera_de_alcance": [
+  "Correo 2026-12-08 y 2026-12-12: no están en Gmail (ni en la papelera)."
+ ],
+ "cartera_zumitera": {
+  "nota": "Cartera de 100 € por semana votada por los lectores, gestionada en Trade Republic. Se registra aparte: no es la opinión del autor.",
+  "compras": [
+   {
+    "ticker": "NET",
+    "fecha": "2026-12-07",
+    "precio": 375.9,
+    "correo": "2026-12-13T15:03:17Z"
+   }
+  ],
+  "estado_publicado": [
+   {
+    "correo": "2026-12-13T15:03:17Z",
+    "rentabilidad_media": -9.79,
+    "posiciones": 27,
+    "en_verde": 9
+   }
+  ]
+ },
+ "llamadas": [
+  {
+   "ticker": "JPM",
+   "direccion": -1,
+   "seccion": "Banca",
+   "titular": "Cuchillo de doble filo",
+   "correo": "2026-12-07T08:01:30Z",
+   "url": "https://zumitow.beehiiv.com/p/huevos-en-varias-cestas"
+  },
+  {
+   "ticker": "AAPL",
+   "direccion": 0,
+   "seccion": "Tech",
+   "titular": "Peaje con o sin IA",
+   "correo": "2026-12-07T08:01:30Z",
+   "url": "https://zumitow.beehiiv.com/p/huevos-en-varias-cestas"
+  },
+  {
+   "ticker": "SPY",
+   "direccion": -1,
+   "seccion": "Análisis",
+   "titular": "Techo a la vista / El dip no es sexy",
+   "correo": "2026-12-09T08:02:46Z",
+   "url": "https://zumitow.beehiiv.com/p/el-dip-no-es-sexy"
+  },
+  {
+   "ticker": "PFE",
+   "direccion": -1,
+   "seccion": "Pharma",
+   "titular": "Se viene frenazo",
+   "correo": "2026-12-09T08:02:46Z",
+   "url": "https://zumitow.beehiiv.com/p/el-dip-no-es-sexy"
+  },
+  {
+   "ticker": "BMY",
+   "direccion": -1,
+   "seccion": "Pharma",
+   "titular": "Se viene frenazo",
+   "correo": "2026-12-09T08:02:46Z",
+   "url": "https://zumitow.beehiiv.com/p/el-dip-no-es-sexy"
+  },
+  {
+   "ticker": "BLK",
+   "direccion": 1,
+   "seccion": "Cryptoland",
+   "titular": "La hucha huele a BTC",
+   "correo": "2026-12-09T08:02:46Z",
+   "url": "https://zumitow.beehiiv.com/p/el-dip-no-es-sexy"
+  },
+  {
+   "ticker": "COIN",
+   "direccion": 1,
+   "seccion": "Cryptoland",
+   "titular": "La hucha huele a BTC",
+   "correo": "2026-12-09T08:02:46Z",
+   "url": "https://zumitow.beehiiv.com/p/el-dip-no-es-sexy"
+  },
+  {
+   "ticker": "JPM",
+   "direccion": 1,
+   "seccion": "Banca",
+   "titular": "Al bando de la IA",
+   "correo": "2026-12-10T08:02:56Z",
+   "url": "https://zumitow.beehiiv.com/p/se-esperan-un-golpe"
+  },
+  {
+   "ticker": "CRM",
+   "direccion": 1,
+   "seccion": "Análisis",
+   "titular": "Salen los muertos",
+   "correo": "2026-12-10T08:02:56Z",
+   "url": "https://zumitow.beehiiv.com/p/se-esperan-un-golpe"
+  },
+  {
+   "ticker": "UBER",
+   "direccion": 1,
+   "seccion": "Análisis",
+   "titular": "Salen los muertos",
+   "correo": "2026-12-10T08:02:56Z",
+   "url": "https://zumitow.beehiiv.com/p/se-esperan-un-golpe"
+  },
+  {
+   "ticker": "LMT",
+   "direccion": 1,
+   "seccion": "Defensa",
+   "titular": "Sí al dividendo",
+   "correo": "2026-12-10T08:02:56Z",
+   "url": "https://zumitow.beehiiv.com/p/se-esperan-un-golpe"
+  },
+  {
+   "ticker": "COIN",
+   "direccion": 0,
+   "seccion": "Cryptoland",
+   "titular": "Paso adelante",
+   "correo": "2026-12-10T08:02:56Z",
+   "url": "https://zumitow.beehiiv.com/p/se-esperan-un-golpe"
+  },
+  {
+   "ticker": "ASML",
+   "direccion": -1,
+   "seccion": "Tech",
+   "titular": "Te voy a **********",
+   "correo": "2026-12-11T08:01:32Z",
+   "url": "https://zumitow.beehiiv.com/p/te-voy-a"
+  },
+  {
+   "ticker": "LRCX",
+   "direccion": -1,
+   "seccion": "Tech",
+   "titular": "Te voy a **********",
+   "correo": "2026-12-11T08:01:32Z",
+   "url": "https://zumitow.beehiiv.com/p/te-voy-a"
+  },
+  {
+   "ticker": "AMAT",
+   "direccion": -1,
+   "seccion": "Tech",
+   "titular": "Te voy a **********",
+   "correo": "2026-12-11T08:01:32Z",
+   "url": "https://zumitow.beehiiv.com/p/te-voy-a"
+  },
+  {
+   "ticker": "KBE",
+   "direccion": -1,
+   "seccion": "Banca",
+   "titular": "Se ponen interesante",
+   "correo": "2026-12-11T08:01:32Z",
+   "url": "https://zumitow.beehiiv.com/p/te-voy-a"
+  },
+  {
+   "ticker": "UBER",
+   "direccion": -1,
+   "seccion": "Tech",
+   "titular": "Todo queda en casa",
+   "correo": "2026-12-13T15:03:17Z",
+   "url": "https://zumitow.beehiiv.com/p/se-alquila"
+  },
+  {
+   "ticker": "XOM",
+   "direccion": 1,
+   "seccion": "Energía",
+   "titular": "Olvídate del petróleo",
+   "correo": "2026-12-14T08:02:42Z",
+   "url": "https://zumitow.beehiiv.com/p/ni-burbuja-ni-prisa"
+  },
+  {
+   "ticker": "AAPL",
+   "direccion": 1,
+   "seccion": "Tech",
+   "titular": "La casa por la ventana",
+   "correo": "2026-12-14T08:02:42Z",
+   "url": "https://zumitow.beehiiv.com/p/ni-burbuja-ni-prisa"
+  },
+  {
+   "ticker": "SPY",
+   "direccion": -1,
+   "seccion": "Análisis",
+   "titular": "Falta capitular",
+   "correo": "2026-12-14T08:02:42Z",
+   "url": "https://zumitow.beehiiv.com/p/ni-burbuja-ni-prisa"
+  },
+  {
+   "ticker": "MSFT",
+   "direccion": 1,
+   "seccion": "Tech",
+   "titular": "A comer sushi",
+   "correo": "2026-12-15T08:02:22Z",
+   "url": "https://zumitow.beehiiv.com/p/llega-ese-d-a"
+  },
+  {
+   "ticker": "CMG",
+   "direccion": -1,
+   "seccion": "Retail",
+   "titular": "Malditas planchas",
+   "correo": "2026-12-15T08:02:22Z",
+   "url": "https://zumitow.beehiiv.com/p/llega-ese-d-a"
+  },
+  {
+   "ticker": "BAC",
+   "direccion": -1,
+   "seccion": "Banca",
+   "titular": "No era lo que esperaba",
+   "correo": "2026-12-15T08:02:22Z",
+   "url": "https://zumitow.beehiiv.com/p/llega-ese-d-a"
+  },
+  {
+   "ticker": "MARA",
+   "direccion": 0,
+   "seccion": "Cryptoland",
+   "titular": "Bloque lleno",
+   "correo": "2026-12-15T08:02:22Z",
+   "url": "https://zumitow.beehiiv.com/p/llega-ese-d-a"
+  },
+  {
+   "ticker": "SPY",
+   "direccion": -1,
+   "seccion": "Análisis",
+   "titular": "Sequísimos",
+   "correo": "2026-12-16T08:02:57Z",
+   "url": "https://zumitow.beehiiv.com/p/sequ-simos"
+  },
+  {
+   "ticker": "RYAAY",
+   "direccion": -1,
+   "seccion": "Aerolíneas",
+   "titular": "Lío en el aire",
+   "correo": "2026-12-16T08:02:57Z",
+   "url": "https://zumitow.beehiiv.com/p/sequ-simos"
+  },
+  {
+   "ticker": "MU",
+   "direccion": -1,
+   "seccion": "Tech",
+   "titular": "Dos telediarios",
+   "correo": "2026-12-16T08:02:57Z",
+   "url": "https://zumitow.beehiiv.com/p/sequ-simos"
+  },
+  {
+   "ticker": "SPY",
+   "direccion": -1,
+   "seccion": "Análisis/Macro",
+   "titular": "Lo tienen claro / Se calienta la cosa",
+   "correo": "2026-12-17T08:05:44Z",
+   "url": "https://zumitow.beehiiv.com/p/lo-tienen-claro"
+  },
+  {
+   "ticker": "HYG",
+   "direccion": -1,
+   "seccion": "Análisis",
+   "titular": "Ay, la basura",
+   "correo": "2026-12-17T08:05:44Z",
+   "url": "https://zumitow.beehiiv.com/p/lo-tienen-claro"
+  },
+  {
+   "ticker": "SPY",
+   "direccion": 1,
+   "seccion": "Análisis",
+   "titular": "Va a entrar dinero",
+   "correo": "2026-12-18T08:01:31Z",
+   "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero"
+  },
+  {
+   "ticker": "GS",
+   "direccion": 1,
+   "seccion": "Private Equity",
+   "titular": "Cola en la puerta",
+   "correo": "2026-12-18T08:01:31Z",
+   "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero"
+  },
+  {
+   "ticker": "MS",
+   "direccion": 1,
+   "seccion": "Private Equity",
+   "titular": "Cola en la puerta",
+   "correo": "2026-12-18T08:01:31Z",
+   "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero"
+  },
+  {
+   "ticker": "ACN",
+   "direccion": 0,
+   "seccion": "Tech",
+   "titular": "Firma, pero no convence",
+   "correo": "2026-12-18T08:01:31Z",
+   "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero"
+  }
+ ]
+}

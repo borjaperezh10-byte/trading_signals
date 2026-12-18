@@ -163,22 +163,22 @@
   },
   {
    "nombre": "Correo diario de Zumitow",
-   "url": null,
+   "url": "https://zumitow.beehiiv.com",
    "tipo": "Analista",
    "estado": "sombra",
    "peso": "0 % (sombra)",
-   "aporta": "Noticias del día etiquetadas como alcistas o bajistas y precios objetivo.",
-   "motivo": "Pocos correos archivados; hace falta acumular al menos 30 llamadas en 6 meses.",
+   "aporta": "Cada correo etiqueta sus noticias como alcistas, bajistas o neutrales. Guardamos cada etiqueta sobre un valor de EE. UU. (o SPY si habla del mercado) y medimos si acierta frente a SPY a 5, 20 y 60 sesiones, desde la apertura siguiente al correo.",
+   "motivo": "En sombra desde el 18-dic-2026: 29 llamadas con dirección en los 9 correos guardados (7-18 dic), aún sin 20 sesiones cerradas. No son recomendaciones de compra: son el tono de cada noticia, a veces contradictorio (UBER alcista el 10-dic y bajista el 13-dic). El precio objetivo que incluye es el consenso de analistas, que ya medimos con Finnhub. Regla fijada de antemano: con 30 llamadas cerradas a 20 sesiones, pasa a candidata si acierta al menos el 55 % (p<0,10) con exceso positivo; se descarta si acierta el 50 % o menos. Resultados en zumitow_sombra.json.",
    "origen": "Borja"
   },
   {
    "nombre": "Grupos de Telegram",
    "url": null,
    "tipo": "Analista",
-   "estado": "sombra",
-   "peso": "0 % (sombra)",
+   "estado": "descartada",
+   "peso": "0 %",
    "aporta": "Llamadas de compra y venta de los grupos que sigue Borja.",
-   "motivo": "Pendiente de exportar los chats para medir sus llamadas.",
+   "motivo": "Borja decidió no seguirla (18-dic-2026).",
    "origen": "Borja"
   },
   {
