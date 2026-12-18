@@ -638,7 +638,7 @@
    "estado": "sombra",
    "peso": "0 %",
    "aporta": "Favorece las empresas que reducen su número de acciones (recompran) y penaliza las que lo aumentan (amplían capital o pagan mucho en acciones). Se calcula con la variación a 12 meses de las acciones en circulación que la empresa declara a la SEC, en la fecha en que lo presenta.",
-   "motivo": "Anomalía publicada (Daniel y Titman 2006; Pontiff y Woodgate 2008) y replicada en Open Source Asset Pricing. Chen y Welch (2026) la sitúan entre las pocas que siguen dando algo en acciones grandes después de 2005, aunque poco tras ajustar por selección, y MSCI (2025) ve que las empresas que diluyen poco baten a las que diluyen mucho en EE. UU. Datos gratis de la SEC. No está en calidad ni en valoración. Pendiente: añadir el cálculo diario en sombra.",
+   "motivo": "Anomalía publicada (Daniel y Titman 2006; Pontiff y Woodgate 2008) y replicada en Open Source Asset Pricing. Chen y Welch (2026) la sitúan entre las pocas que siguen dando algo en acciones grandes después de 2005, aunque poco tras ajustar por selección, y MSCI (2025) ve que las empresas que diluyen poco baten a las que diluyen mucho en EE. UU. Datos gratis de la SEC. No está en calidad ni en valoración. Cálculo diario en sombra desde el 18-dic-2026 (emision_neta_sombra.json): ajusta splits, suma clases de acciones, descarta cambios de más del 50 % sin split y contrasta con las acciones medias diluidas; IC a 20 y 60 sesiones.",
    "origen": "búsqueda semanal 2026-12-14"
   }
  ]

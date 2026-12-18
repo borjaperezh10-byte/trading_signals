@@ -1,0 +1,61 @@
+name: Alerta de salud
+
+# A las 13:00 UTC (martes a sabado), despues de los intentos de la manana del
+# proceso diario: si la ultima sesion cerrada no esta procesada con salud ok, o
+# algun workflow en sombra fallo en su ultima ejecucion, abre (o comenta) un
+# issue "Alerta de salud NexTrade", que GitHub envia por correo. Lo cierra solo
+# cuando todo vuelve a estar bien.
+on:
+  schedule:
+    - cron: "0 13 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests pandas
+      - name: Ultimas ejecuciones en sombra
+        id: runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo 'lista<<FIN'
+            for w in multifuente.yml finnhub.yml kronos.yml zumitow.yml emision_neta.yml calendario.yml; do
+              c=$(gh run list -R "$GITHUB_REPOSITORY" --workflow "$w" --limit 1 --json conclusion --jq '.[0].conclusion' 2>/dev/null || true)
+              echo "$w|$c"
+            done
+            echo FIN
+          } >> "$GITHUB_OUTPUT"
+      - name: Revisar salud
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ULTIMOS_RUNS: ${{ steps.runs.outputs.lista }}
+        run: python engine/alerta_salud.py
+      - name: Abrir, comentar o cerrar el aviso
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="Alerta de salud NexTrade"
+          num=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty')
+          if [ "$(cat alerta.txt)" = "si" ]; then
+            if [ -n "$num" ]; then
+              gh issue comment "$num" -R "$GITHUB_REPOSITORY" --body-file alerta.md
+            else
+              gh issue create -R "$GITHUB_REPOSITORY" --title "$TITULO" --body-file alerta.md
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" -R "$GITHUB_REPOSITORY" --comment "Resuelto: el control de las 13:00 UTC ha salido bien."
+          fi
