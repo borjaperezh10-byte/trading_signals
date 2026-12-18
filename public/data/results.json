@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-17T01:52:46.938112+00:00",
-  "fecha_datos": "2026-12-15",
+  "generado": "2026-12-18T00:53:35.903679+00:00",
+  "fecha_datos": "2026-12-17",
   "es_demo": false,
   "regimen": {
     "alcista": false,
-    "spy": 688.57,
-    "sma200": 733.36,
-    "distancia_pct": -6.11
+    "spy": 719.14,
+    "sma200": 733.66,
+    "distancia_pct": -1.98
   },
   "senales": [],
   "parametros_pullback": {
@@ -18,20 +18,20 @@
     "max_dias_posicion": 15
   },
   "cartera": {
-    "equity": 4815.31,
+    "equity": 4816.62,
     "cash": 4065.13,
     "capital_inicial": 5000.0,
-    "retorno_pct": -3.69,
+    "retorno_pct": -3.67,
     "posiciones": [
       {
         "ticker": "CAH",
         "fecha": "2026-12-02",
         "precio": 264.89,
-        "precio_actual": 263.89,
+        "precio_actual": 264.35,
         "acciones": 2.8428,
         "stop": 247.7,
-        "pnl_pct": -0.38,
-        "dias": 11
+        "pnl_pct": -0.2,
+        "dias": 12
       }
     ],
     "cerradas": [
@@ -616,6 +616,10 @@
       {
         "d": "2026-12-15",
         "v": 4815.31
+      },
+      {
+        "d": "2026-12-17",
+        "v": 4816.62
       }
     ],
     "ultimo_rebalanceo": null
@@ -1136,12 +1140,16 @@
       {
         "d": "2026-12-15",
         "v": 3739.45
+      },
+      {
+        "d": "2026-12-17",
+        "v": 3739.45
       }
     ],
     "ultimo_rebalanceo": "2026-11-23"
   },
   "top_momentum": [],
-  "universo": 511,
+  "universo": 510,
   "metricas": {
     "Capital inicial": "5,000",
     "Capital final": "4,506",
