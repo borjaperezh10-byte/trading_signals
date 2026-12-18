@@ -9,8 +9,11 @@ termina con error, de modo que el trabajo de Alpaca no llega a correr.
 Barreras:
   1. Mercado: si la bolsa sigue abierta, el ultimo "cierre" es intradia.
      Si los datos de Yahoo no llegan a la ultima sesion cerrada, estan viejos.
-  2. Doble fuente: ultimo precio de Yahoo frente al ultimo trade de Alpaca
-     (feed IEX gratuito). Mas de un 3,5 % de diferencia bloquea.
+  2. Doble fuente: cierre de Yahoo frente al cierre diario de Alpaca de esa
+     misma sesion (barra diaria SIP; si el plan no la da, IEX). Mas de un
+     3,5 % de diferencia bloquea. Antes se usaba el ultimo trade de IEX, que
+     de madrugada o por la manana puede ser un trade fuera de horario (caso
+     APA, 16-dic-2026: 4 % de diferencia con un cierre correcto).
   3. Salto diario de mas del 35 %: si encaja con un ratio tipico de split o
      Alpaca no lo confirma, bloquea; si Alpaca lo confirma, solo avisa.
   4. Caida desde la compra de mas del 65 % que encaje con un split: bloquea.
@@ -66,7 +69,18 @@ def ultima_sesion_cerrada(cab):
     return (cerradas[-1] if cerradas else None), bool(reloj.get("is_open"))
 
 
-def precios_alpaca(tickers, cab):
+def precios_alpaca(tickers, cab, sesion=None):
+    """Cierre diario de Alpaca de la sesion `sesion` (YYYY-MM-DD). Sin sesion,
+    ultimo trade IEX (comportamiento antiguo)."""
+    if sesion:
+        for feed in ("sip", "iex"):
+            try:
+                out = _cierres_alpaca(tickers, cab, sesion, feed)
+            except requests.HTTPError:
+                continue
+            if out:
+                return out
+        return {}
     out = {}
     for i in range(0, len(tickers), 50):
         lote = [_sim(t) for t in tickers[i:i + 50]]
@@ -77,6 +91,58 @@ def precios_alpaca(tickers, cab):
             if p.get("p"):
                 out[s.replace(".", "-")] = float(p["p"])
     return out
+
+
+def _cierres_alpaca(tickers, cab, sesion, feed):
+    out = {}
+    for i in range(0, len(tickers), 50):
+        lote = [_sim(t) for t in tickers[i:i + 50]]
+        token = None
+        while True:
+            params = {"symbols": ",".join(lote), "timeframe": "1Day", "start": sesion,
+                      "end": str((pd.Timestamp(sesion) + pd.Timedelta(days=1)).date()),
+                      "feed": feed, "adjustment": "raw", "limit": 1000}
+            if token:
+                params["page_token"] = token
+            r = requests.get(f"{DATOS}/v2/stocks/bars", headers=cab, timeout=20, params=params)
+            r.raise_for_status()
+            j = r.json()
+            for s, barras in (j.get("bars") or {}).items():
+                for b in barras or []:
+                    if str(b.get("t", ""))[:10] == sesion and b.get("c"):
+                        out[s.replace(".", "-")] = float(b["c"])
+            token = j.get("next_page_token")
+            if not token:
+                break
+    return out
+
+
+def estado_ejecucion(ruta_estado, ruta_salud=RUTA_SALUD):
+    """Decide si merece la pena lanzar el proceso diario (se usa en el
+    workflow antes de nada). Devuelve (correr: bool, motivo: str).
+    - bolsa abierta -> no (precios intradia);
+    - la ultima sesion cerrada ya esta procesada y el cortafuegos dio ok -> no;
+    - en otro caso -> si."""
+    cab = _cab()
+    if not cab:
+        return True, "sin claves de Alpaca: se corre y decide el cortafuegos"
+    try:
+        sesion, abierta = ultima_sesion_cerrada(cab)
+    except Exception as e:
+        return True, f"calendario de Alpaca no disponible ({type(e).__name__}): decide el cortafuegos"
+    if abierta:
+        return False, "la bolsa esta abierta: se espera a la proxima ejecucion programada"
+    try:
+        hecha = json.load(open(ruta_estado)).get("fecha_datos")
+    except (OSError, ValueError):
+        hecha = None
+    try:
+        salud = json.load(open(ruta_salud))
+    except (OSError, ValueError):
+        salud = {}
+    if sesion and hecha and hecha >= sesion and salud.get("ok") and salud.get("datos_hasta") == hecha:
+        return False, f"la sesion {sesion} ya esta procesada"
+    return True, f"ultima sesion cerrada {sesion}, procesada hasta {hecha}"
 
 
 def entradas_alpaca(cab):
@@ -152,7 +218,7 @@ def validar(cierres, candidatos, entradas, ruta_estado=None):
     revisar = sorted(set(candidatos) | set(entradas) | {"SPY"})
     if cab and not criticos:
         try:
-            alp = precios_alpaca(revisar, cab)
+            alp = precios_alpaca(revisar, cab, sesion)
         except Exception as e:
             avisos.append(f"No se pudo pedir precios a Alpaca: {type(e).__name__}")
     for t in revisar:
@@ -203,3 +269,14 @@ def validar(cierres, candidatos, entradas, ruta_estado=None):
     for x in avisos:
         print(f"  aviso {x}")
     return informe
+
+
+if __name__ == "__main__":
+    import sys
+    if "--hay-que-correr" in sys.argv:
+        correr, motivo = estado_ejecucion(os.path.join(DIR, "..", "public", "data", "multifuente.json"))
+        print(f"{'Se ejecuta' if correr else 'No se ejecuta'}: {motivo}")
+        salida = os.environ.get("GITHUB_OUTPUT")
+        if salida:
+            with open(salida, "a") as f:
+                f.write(f"correr={'si' if correr else 'no'}\n")

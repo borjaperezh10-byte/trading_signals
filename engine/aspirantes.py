@@ -139,6 +139,8 @@ def actualizar_cartera(estado, sc, sectores, cierres, cfg, fecha, yf):
         if len(nuevos):
             estado["posiciones"][t] *= float(nuevos.prod())
             aplicados[t] = str(nuevos.index[-1].date())
+    import huecos   # sesiones perdidas: solo valoracion, sin decisiones
+    huecos.rellenar(estado, cierres, fecha)
     valor = sum(a * float(px[t]) for t, a in estado["posiciones"].items() if pd.notna(px.get(t, np.nan)))
     equity = estado["cash"] + valor
     mes = fecha.strftime("%Y-%m")

@@ -116,8 +116,9 @@ def main():
                         "pyg_usd": float(p["unrealized_pl"])}
                        for p in posiciones if p["symbol"] in gestionados],
         "ordenes_hoy": enviadas,
-        "historico": (previo.get("historico", []) + [{
-            "fecha": datetime.now(timezone.utc).date().isoformat(),
+        # fecha = sesion de los datos (el proceso corre por la manana siguiente)
+        "historico": ([h for h in previo.get("historico", []) if h.get("fecha") != objetivo.get("fecha_datos")] + [{
+            "fecha": objetivo.get("fecha_datos") or datetime.now(timezone.utc).date().isoformat(),
             "valor_gestionado_usd": round(sum(float(p["market_value"]) for p in posiciones
                                               if p["symbol"] in gestionados), 2)}])[-500:],
     }
