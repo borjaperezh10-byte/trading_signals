@@ -1,0 +1,46 @@
+name: Comprobar Tiingo
+
+# Prueba de la clave TIINGO_API_KEY. Nunca imprime la clave; solo codigos HTTP y filas.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/comprobar-tiingo]
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probar Tiingo
+        env:
+          TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, sys, urllib.request, urllib.error
+          k = os.environ.get("TIINGO_API_KEY", "")
+          if not k:
+              print("::error::TIINGO_API_KEY vacio o no existe"); sys.exit(1)
+          def get(path):
+              req = urllib.request.Request("https://api.tiingo.com" + path,
+                  headers={"Content-Type": "application/json", "Authorization": "Token " + k})
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      return r.status, json.loads(r.read())
+              except urllib.error.HTTPError as e:
+                  return e.code, None
+          ok = True
+          for nombre, path in [("SPY reciente", "/tiingo/daily/SPY/prices?startDate=2026-12-01"),
+                               ("SIVB deslistada (meta)", "/tiingo/daily/SIVB"),
+                               ("FRC deslistada 2023", "/tiingo/daily/FRC/prices?startDate=2023-01-01&endDate=2023-05-31")]:
+              st, d = get(path)
+              n = len(d) if isinstance(d, list) else (1 if d else 0)
+              ultimo = d[-1].get("date", "")[:10] if isinstance(d, list) and d else ""
+              print(f"::notice::{nombre}: HTTP {st}, filas {n} {ultimo}")
+              if nombre.startswith("SPY") and (st != 200 or n == 0):
+                  ok = False
+          if not ok:
+              print("::error::Tiingo no responde bien con la clave"); sys.exit(1)
+          PY
