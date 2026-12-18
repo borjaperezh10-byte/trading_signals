@@ -1,14 +1,12 @@
 {
- "actualizado": "2026-12-18T01:06:53.932649+00:00",
- "datos_hasta": "2026-12-16",
+ "actualizado": "2026-12-18T11:18:55.661202+00:00",
+ "datos_hasta": "2026-12-17",
  "ultima_sesion_cerrada": "2026-12-17",
  "bolsa_abierta": false,
- "ok": false,
- "revisados": 23,
- "contrastados_alpaca": 0,
- "criticos": [
-  "Datos viejos: Yahoo llega a 2026-12-16 y la ultima sesion cerrada es 2026-12-17."
- ],
+ "ok": true,
+ "revisados": 22,
+ "contrastados_alpaca": 22,
+ "criticos": [],
  "avisos": [
   "Efectivo negativo en la cartera fantasma (-7.50 EUR): las comisiones se pagaron sin colchon; el proximo rebalanceo deja margen."
  ]

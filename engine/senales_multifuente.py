@@ -212,6 +212,9 @@ def main():
                 estado.setdefault("ajustes_split", []).append(
                     {"ticker": t, "fecha": str(f_sp.date()), "factor": float(fac)})
             print(f"  Split en {t}: factor {float(nuevos.prod()):g}")
+    # sesiones perdidas (proceso bloqueado o sin lanzar): solo valoracion, sin decisiones
+    import huecos
+    huecos.rellenar(estado, cierres, fecha)
     valor_pos = sum(acc * float(px.get(t, np.nan)) for t, acc in estado["posiciones"].items()
                     if pd.notna(px.get(t, np.nan)))
     equity = estado["cash"] + valor_pos

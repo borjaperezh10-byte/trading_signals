@@ -7,7 +7,13 @@
    "nota": 0.619,
    "precio": 44.89,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -15.24,
+     "spy": -3.95,
+     "extra": -11.29
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -16,7 +22,13 @@
    "nota": 0.523,
    "precio": 212.37,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -9.21,
+     "spy": -3.95,
+     "extra": -5.26
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -25,7 +37,13 @@
    "nota": 0.516,
    "precio": 54.4,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -11.14,
+     "spy": -3.95,
+     "extra": -7.19
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -34,7 +52,13 @@
    "nota": 0.508,
    "precio": 171.77,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -5.47,
+     "spy": -3.95,
+     "extra": -1.53
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -43,7 +67,13 @@
    "nota": 0.504,
    "precio": 150.11,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -10.57,
+     "spy": -3.95,
+     "extra": -6.62
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -52,7 +82,13 @@
    "nota": 0.502,
    "precio": 189.58,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -3.89,
+     "spy": -3.95,
+     "extra": 0.06
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -61,7 +97,13 @@
    "nota": 0.469,
    "precio": 265.14,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -7.64,
+     "spy": -3.95,
+     "extra": -3.7
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -70,7 +112,13 @@
    "nota": 0.467,
    "precio": 20.19,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -4.46,
+     "spy": -3.95,
+     "extra": -0.51
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -79,7 +127,13 @@
    "nota": 0.431,
    "precio": 406.16,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -8.42,
+     "spy": -3.95,
+     "extra": -4.47
+    }
+   }
   },
   {
    "fecha": "2026-12-09",
@@ -88,7 +142,13 @@
    "nota": 0.406,
    "precio": 360.39,
    "spy": 724.75,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 5.87,
+     "spy": -3.95,
+     "extra": 9.82
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -97,7 +157,13 @@
    "nota": 0.617,
    "precio": 43.58,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -10.19,
+     "spy": 2.22,
+     "extra": -12.41
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -106,7 +172,13 @@
    "nota": 0.517,
    "precio": 52.58,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -6.35,
+     "spy": 2.22,
+     "extra": -8.58
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -115,7 +187,13 @@
    "nota": 0.515,
    "precio": 210.08,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -6.35,
+     "spy": 2.22,
+     "extra": -8.57
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -124,7 +202,13 @@
    "nota": 0.514,
    "precio": 147.93,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -6.31,
+     "spy": 2.22,
+     "extra": -8.53
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -133,7 +217,13 @@
    "nota": 0.513,
    "precio": 164.99,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -1.09,
+     "spy": 2.22,
+     "extra": -3.31
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -142,7 +232,13 @@
    "nota": 0.482,
    "precio": 260.53,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -3.29,
+     "spy": 2.22,
+     "extra": -5.51
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -151,7 +247,13 @@
    "nota": 0.481,
    "precio": 184.07,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -0.88,
+     "spy": 2.22,
+     "extra": -3.1
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -160,7 +262,13 @@
    "nota": 0.474,
    "precio": 19.31,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 1.5,
+     "spy": 2.22,
+     "extra": -0.72
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -169,7 +277,13 @@
    "nota": 0.435,
    "precio": 390.8,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -3.4,
+     "spy": 2.22,
+     "extra": -5.62
+    }
+   }
   },
   {
    "fecha": "2026-12-10",
@@ -178,7 +292,13 @@
    "nota": 0.406,
    "precio": 61.85,
    "spy": 703.5,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 0.61,
+     "spy": 2.22,
+     "extra": -1.61
+    }
+   }
   },
   {
    "fecha": "2026-12-11",
@@ -269,11 +389,103 @@
    "precio": 60.89,
    "spy": 705.29,
    "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 1,
+   "ticker": "CVX",
+   "nota": 0.542,
+   "precio": 196.74,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 2,
+   "ticker": "MU",
+   "nota": 0.527,
+   "precio": 859.81,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 3,
+   "ticker": "OXY",
+   "nota": 0.519,
+   "precio": 49.24,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 4,
+   "ticker": "TGT",
+   "nota": 0.509,
+   "precio": 163.19,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 5,
+   "ticker": "ALL",
+   "nota": 0.493,
+   "precio": 251.97,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 6,
+   "ticker": "VTRS",
+   "nota": 0.462,
+   "precio": 19.6,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 7,
+   "ticker": "ABNB",
+   "nota": 0.451,
+   "precio": 182.45,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 8,
+   "ticker": "COP",
+   "nota": 0.446,
+   "precio": 127.07,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 9,
+   "ticker": "TRV",
+   "nota": 0.428,
+   "precio": 377.51,
+   "spy": 719.14,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-17",
+   "puesto": 10,
+   "ticker": "CNC",
+   "nota": 0.413,
+   "precio": 62.23,
+   "spy": 719.14,
+   "resultado": {}
   }
  ],
  "resumen": {
   "5": {
-   "n": 0
+   "n": 20,
+   "extra_medio": -4.43,
+   "baten_spy_pct": 10.0
   },
   "20": {
    "n": 0
@@ -282,7 +494,7 @@
    "n": 0
   }
  },
- "actualizado": "2026-12-12T11:32:06.525594+00:00",
+ "actualizado": "2026-12-18T11:18:59.839812+00:00",
  "deciles": {},
  "lotes": [
   {
@@ -306,7 +518,14 @@
       "valoracion": 0.94
      },
      "precio_base": 44.69,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -14.86,
+       "spy": -4.94,
+       "alfa": -9.92
+      }
+     }
     },
     {
      "ticker": "CVX",
@@ -323,7 +542,14 @@
       "valoracion": 0.02
      },
      "precio_base": 212.45,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -9.9,
+       "spy": -4.94,
+       "alfa": -4.96
+      }
+     }
     },
     {
      "ticker": "OXY",
@@ -340,7 +566,14 @@
       "valoracion": 0.91
      },
      "precio_base": 54.42,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -11.62,
+       "spy": -4.94,
+       "alfa": -6.68
+      }
+     }
     },
     {
      "ticker": "ABNB",
@@ -357,7 +590,14 @@
       "valoracion": null
      },
      "precio_base": 185.76,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -3.04,
+       "spy": -4.94,
+       "alfa": 1.9
+      }
+     }
     },
     {
      "ticker": "TGT",
@@ -374,7 +614,14 @@
       "valoracion": 0.33
      },
      "precio_base": 173.68,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -8.68,
+       "spy": -4.94,
+       "alfa": -3.74
+      }
+     }
     },
     {
      "ticker": "EOG",
@@ -391,7 +638,14 @@
       "valoracion": 0.7
      },
      "precio_base": 149.72,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -9.41,
+       "spy": -4.94,
+       "alfa": -4.47
+      }
+     }
     },
     {
      "ticker": "ALL",
@@ -408,7 +662,14 @@
       "valoracion": 0.9
      },
      "precio_base": 266.73,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -7.52,
+       "spy": -4.94,
+       "alfa": -2.58
+      }
+     }
     },
     {
      "ticker": "VTRS",
@@ -425,7 +686,14 @@
       "valoracion": 0.54
      },
      "precio_base": 20.21,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -5.94,
+       "spy": -4.94,
+       "alfa": -1.0
+      }
+     }
     },
     {
      "ticker": "TRV",
@@ -442,7 +710,14 @@
       "valoracion": 0.74
      },
      "precio_base": 408.5,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -8.48,
+       "spy": -4.94,
+       "alfa": -3.54
+      }
+     }
     },
     {
      "ticker": "COP",
@@ -459,7 +734,14 @@
       "valoracion": 0.54
      },
      "precio_base": 136.75,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -10.03,
+       "spy": -4.94,
+       "alfa": -5.08
+      }
+     }
     },
     {
      "ticker": "CNC",
@@ -476,7 +758,14 @@
       "valoracion": -0.06
      },
      "precio_base": 61.53,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -4.31,
+       "spy": -4.94,
+       "alfa": 0.63
+      }
+     }
     },
     {
      "ticker": "HST",
@@ -493,7 +782,14 @@
       "valoracion": 0.29
      },
      "precio_base": 26.04,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -7.76,
+       "spy": -4.94,
+       "alfa": -2.82
+      }
+     }
     },
     {
      "ticker": "WST",
@@ -510,7 +806,14 @@
       "valoracion": -0.7
      },
      "precio_base": 359.82,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": 2.18,
+       "spy": -4.94,
+       "alfa": 7.13
+      }
+     }
     },
     {
      "ticker": "AIZ",
@@ -527,7 +830,14 @@
       "valoracion": 0.62
      },
      "precio_base": 314.42,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -5.98,
+       "spy": -4.94,
+       "alfa": -1.04
+      }
+     }
     },
     {
      "ticker": "BBY",
@@ -544,7 +854,14 @@
       "valoracion": 0.45
      },
      "precio_base": 101.75,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -9.66,
+       "spy": -4.94,
+       "alfa": -4.72
+      }
+     }
     },
     {
      "ticker": "BMY",
@@ -561,7 +878,14 @@
       "valoracion": 0.58
      },
      "precio_base": 62.08,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -13.82,
+       "spy": -4.94,
+       "alfa": -8.88
+      }
+     }
     },
     {
      "ticker": "REGN",
@@ -578,7 +902,14 @@
       "valoracion": null
      },
      "precio_base": 1060.48,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -4.72,
+       "spy": -4.94,
+       "alfa": 0.22
+      }
+     }
     },
     {
      "ticker": "CINF",
@@ -595,7 +926,14 @@
       "valoracion": 0.72
      },
      "precio_base": 187.26,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -7.32,
+       "spy": -4.94,
+       "alfa": -2.38
+      }
+     }
     },
     {
      "ticker": "VZ",
@@ -612,7 +950,14 @@
       "valoracion": 0.87
      },
      "precio_base": 49.03,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -2.51,
+       "spy": -4.94,
+       "alfa": 2.43
+      }
+     }
     },
     {
      "ticker": "SWK",
@@ -629,7 +974,14 @@
       "valoracion": -0.25
      },
      "precio_base": 107.15,
-     "evaluacion": {}
+     "evaluacion": {
+      "5": {
+       "fecha": "2026-12-15",
+       "ret": -11.0,
+       "spy": -4.94,
+       "alfa": -6.06
+      }
+     }
     }
    ],
    "nota_origen": "Sembrado desde el commit 84baedb (ejecucion del 9-dic 06:43 UTC con cierres del 8-dic). Sin los 10 peores: ese dia solo se guardaba el top 30.",
@@ -639,18 +991,18 @@
  "resumen_lotes": {
   "lotes": 1,
   "maduros": {
-   "5": 0,
+   "5": 1,
    "20": 0,
    "60": 0
   },
   "integridad_rota": 0,
   "alfa_top10": {
-   "5": null,
+   "5": -4.01,
    "20": null,
    "60": null
   },
   "acierto_top10_%": {
-   "5": null,
+   "5": 10.0,
    "20": null,
    "60": null
   },

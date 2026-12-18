@@ -1,19 +1,32 @@
 name: Señales multifuente (sombra)
 
-# Cartera fantasma del modelo multifuente. Corre despues de "Señales
-# diarias" y solo escribe public/data/multifuente.json.
+# Cartera fantasma del modelo multifuente con el cierre de la sesion anterior.
+# Corre por la MANANA (hora UTC, antes de la apertura de Nueva York a las
+# 13:30/14:30 UTC). El cron de GitHub llega con horas de retraso, asi que hay
+# varios intentos de martes a sabado: el primero que encuentra la ultima
+# sesion cerrada sin procesar la procesa; el resto se salta (y tambien se salta
+# si la bolsa ya esta abierta, para no usar precios intradia).
 on:
   schedule:
-    - cron: "50 21 * * 1-5"
+    - cron: "17 5 * * 2-6"
+    - cron: "17 7 * * 2-6"
+    - cron: "17 9 * * 2-6"
+    - cron: "17 11 * * 2-6"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: multifuente
+  cancel-in-progress: false
+
 jobs:
   calcular:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      correr: ${{ steps.toca.outputs.correr }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,7 +35,15 @@ jobs:
           cache: pip
       - name: Instalar dependencias
         run: pip install -r engine/requirements.txt
+      - name: Toca ejecutar? (bolsa cerrada y sesion sin procesar)
+        id: toca
+        working-directory: engine
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python watchdog.py --hay-que-correr
       - name: Recuperar caché de fuentes
+        if: steps.toca.outputs.correr == 'si'
         uses: actions/cache@v4
         with:
           path: |
@@ -37,6 +58,7 @@ jobs:
             diario-v1-
             fuentes-v2-
       - name: Recuperar caché 13F
+        if: steps.toca.outputs.correr == 'si'
         uses: actions/cache@v4
         with:
           path: engine/cache_13f.pkl
@@ -44,6 +66,7 @@ jobs:
           restore-keys: |
             trecef-v1-
       - name: Ejecutar el modelo
+        if: steps.toca.outputs.correr == 'si'
         working-directory: engine
         env:
           PYTHONUNBUFFERED: "1"
@@ -52,25 +75,26 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python senales_multifuente.py
       - name: Modelos aspirantes (congelados, no tocan la v4.3)
+        if: steps.toca.outputs.correr == 'si'
         working-directory: engine
         continue-on-error: true
         env:
           PYTHONUNBUFFERED: "1"
         run: python aspirantes.py
       - name: Radar Polymarket (sombra)
-        if: always()
+        if: always() && steps.toca.outputs.correr == 'si'
         working-directory: engine
         continue-on-error: true
         run: python polymarket_radar.py
       - name: Contexto macro (FRED)
-        if: always()
+        if: always() && steps.toca.outputs.correr == 'si'
         working-directory: engine
         continue-on-error: true
         env:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python macro_fred.py
       - name: Publicar resultados
-        if: always()
+        if: always() && steps.toca.outputs.correr == 'si'
         run: |
           git config user.name  "motor-swing"
           git config user.email "actions@github.com"
@@ -89,6 +113,7 @@ jobs:
   alpaca_paper:
     # Replica la cartera fantasma en la cuenta PAPER de Alpaca (nunca live).
     needs: calcular
+    if: needs.calcular.outputs.correr == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
