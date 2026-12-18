@@ -1,0 +1,56 @@
+name: Emisión neta en sombra
+
+# Guarda cada dia la senal de emision neta de acciones (SEC) y mide su IC a
+# 20 y 60 sesiones. No toca la cartera (v4.3 congelada).
+on:
+  schedule:
+    - cron: "35 23 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [claude/prueba-emision]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: emision-neta
+  cancel-in-progress: false
+
+jobs:
+  registrar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r engine/requirements.txt
+      - name: Recuperar caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            engine/cache_composicion_sp500.csv
+            engine/cache_emision_neta.pkl
+          key: emision-neta-v1-${{ github.run_id }}
+          restore-keys: |
+            emision-neta-v1-
+            diario-v1-
+      - name: Calcular senal
+        working-directory: engine
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python emision_neta_sombra.py
+      - name: Publicar
+        run: |
+          git config user.name  "motor-swing"
+          git config user.email "actions@github.com"
+          git add public/data/emision_neta_sombra.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "Emisión neta sombra $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
