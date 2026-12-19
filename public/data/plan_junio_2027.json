@@ -103,8 +103,8 @@
    "texto": "Pesos y reglas sin tocar"
   },
   "integridad": {
-   "ok": false,
-   "texto": "Lotes sellados: 1, 0 con la huella rota; último cortafuegos: BLOQUEADO"
+   "ok": true,
+   "texto": "Lotes sellados: 1, 0 con la huella rota; último cortafuegos: OK"
   },
   "fidelidad": {
    "valor": 0.0,
@@ -113,17 +113,17 @@
   },
   "rentabilidad": {
    "ok": null,
-   "sesiones": 5,
-   "texto": "Modelo -5,9 % frente a SPY -2,2 % desde 2026-12-07 (provisional: menos de 20 sesiones)"
+   "sesiones": 10,
+   "texto": "Modelo -5,2 % frente a SPY +0,9 % desde 2026-12-07 (provisional: menos de 20 sesiones)"
   },
   "caida": {
    "ok": null,
-   "texto": "Caída máxima: modelo -5,9 %, SPY -2,9 % (provisional: menos de 20 sesiones)"
+   "texto": "Caída máxima: modelo -8,5 %, SPY -5,0 % (provisional: menos de 20 sesiones)"
   },
   "discriminacion": {
    "ok": null,
    "texto": "Top 10 frente al SPY a 20 sesiones: sin datos todavía; frente a los 10 peores: sin datos todavía"
   }
  },
- "estado_actualizado": "2026-12-18T11:20:00.853618+00:00"
+ "estado_actualizado": "2026-12-19T11:07:18.167755+00:00"
 }
