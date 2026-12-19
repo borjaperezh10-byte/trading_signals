@@ -1,18 +1,18 @@
 {
- "actualizado": "2026-12-18T11:10:18.380770+00:00",
- "datos_hasta": "2026-12-17",
+ "actualizado": "2026-12-19T01:47:02.057339+00:00",
+ "datos_hasta": "2026-12-18",
  "fuente": "Correo diario de Zumitow",
  "peso": 0,
  "llamadas_registradas": 33,
  "resumen": {
   "5": {
-   "n": 14,
+   "n": 13,
    "aciertos": 5,
-   "acierto_pct": 35.7,
-   "p_binomial": 0.9102,
-   "exceso_firmado_medio_pct": -1.64,
-   "t": -1.1,
-   "alcistas": 6,
+   "acierto_pct": 38.5,
+   "p_binomial": 0.8666,
+   "exceso_firmado_medio_pct": -1.3,
+   "t": -0.83,
+   "alcistas": 5,
    "bajistas": 8
   },
   "20": {
@@ -37,13 +37,13 @@
   },
   "Análisis": {
    "5": {
-    "n": 3,
+    "n": 2,
     "aciertos": 1,
-    "acierto_pct": 33.3,
-    "p_binomial": 0.875,
-    "exceso_firmado_medio_pct": -0.88,
-    "t": -0.28,
-    "alcistas": 2,
+    "acierto_pct": 50.0,
+    "p_binomial": 0.75,
+    "exceso_firmado_medio_pct": 1.7,
+    "t": 0.57,
+    "alcistas": 1,
     "bajistas": 1
    },
    "20": {
@@ -308,12 +308,7 @@
    "titular": "Salen los muertos",
    "correo": "2026-12-10T08:02:56Z",
    "url": "https://zumitow.beehiiv.com/p/se-esperan-un-golpe",
-   "entrada": "2026-12-10",
-   "r5": -0.0907,
-   "x5": -0.0603,
-   "acierto5": false,
-   "r20": null,
-   "r60": null
+   "entrada": "2026-12-10"
   },
   {
    "ticker": "UBER",
@@ -576,7 +571,7 @@
    "titular": "Va a entrar dinero",
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero",
-   "entrada": null
+   "entrada": "2026-12-18"
   },
   {
    "ticker": "GS",
@@ -585,7 +580,7 @@
    "titular": "Cola en la puerta",
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero",
-   "entrada": null
+   "entrada": "2026-12-18"
   },
   {
    "ticker": "MS",
@@ -594,7 +589,7 @@
    "titular": "Cola en la puerta",
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero",
-   "entrada": null
+   "entrada": "2026-12-18"
   },
   {
    "ticker": "ACN",
@@ -603,7 +598,7 @@
    "titular": "Firma, pero no convence",
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero",
-   "entrada": null
+   "entrada": "2026-12-18"
   }
  ]
 }
