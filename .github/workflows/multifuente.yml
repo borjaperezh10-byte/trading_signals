@@ -106,8 +106,14 @@ jobs:
             echo "Sin cambios"
           else
             git commit -m "Multifuente $(date -u +%Y-%m-%d)"
-            git pull --rebase --autostash
-            git push
+            # Calendario y Multifuente escriben los mismos ficheros de Polymarket:
+            # si chocan, gana la version de esta ejecucion (son datos del mismo dia).
+            for i in 1 2 3; do
+              git pull --rebase --autostash -X theirs && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            exit 1
           fi
 
   alpaca_paper:

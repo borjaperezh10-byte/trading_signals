@@ -61,7 +61,13 @@ FRED_RELEASES = {
 def finnhub(ruta, **params):
     params["token"] = os.environ["FINNHUB_API_KEY"]
     for _ in range(3):
-        r = requests.get(BASE + ruta, params=params, timeout=30)
+        try:
+            r = requests.get(BASE + ruta, params=params, timeout=30)
+        except requests.exceptions.RequestException as e:
+            # un corte de red puntual no debe tumbar todo el calendario
+            print(f"    Finnhub {ruta} fallo ({type(e).__name__}), reintento")
+            time.sleep(10)
+            continue
         if r.status_code == 429:
             time.sleep(30)
             continue
