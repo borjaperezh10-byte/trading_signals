@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T11:11:48.820991+00:00",
+ "actualizado": "2026-12-20T14:35:14.404837+00:00",
  "fecha": "2026-12-20",
  "desfasado": false,
  "eventos": [
@@ -8,21 +8,21 @@
    "evento": "Fed Decision in January?",
    "slug": "fed-decision-in-january-20260729233815502",
    "cierre": "2027-01-28T04:59:00Z",
-   "volumen_24h": 398971,
-   "liquidez": 3148100,
+   "volumen_24h": 364916,
+   "liquidez": 3053613,
    "multiple": true,
    "favorito": {
     "opcion": "25 bps increase",
     "prob": 84.5,
     "delta_24h_pp": 2.0,
-    "volumen_24h": 142474,
+    "volumen_24h": 141510,
     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
    },
    "mas_movida": {
     "opcion": "25 bps increase",
     "prob": 84.5,
     "delta_24h_pp": 2.0,
-    "volumen_24h": 142474,
+    "volumen_24h": 141510,
     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
    },
    "opciones": [
@@ -30,108 +30,36 @@
      "opcion": "25 bps increase",
      "prob": 84.5,
      "delta_24h_pp": 2.0,
-     "volumen_24h": 142474,
+     "volumen_24h": 141510,
      "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
     },
     {
      "opcion": "No change",
      "prob": 14.5,
      "delta_24h_pp": -1.0,
-     "volumen_24h": 41121,
+     "volumen_24h": 24810,
      "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
     },
     {
      "opcion": "50+ bps increase",
      "prob": 1.1,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 21151,
+     "volumen_24h": 27089,
      "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
     },
     {
      "opcion": "50+ bps decrease",
      "prob": 0.5,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 33756,
+     "volumen_24h": 34077,
      "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
     },
     {
      "opcion": "25 bps decrease",
      "prob": 0.4,
      "delta_24h_pp": 0.1,
-     "volumen_24h": 160463,
+     "volumen_24h": 137430,
      "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
-  {
-   "categoria": "fed_tipos",
-   "evento": "Fed Decision in April?",
-   "slug": "fed-decision-in-april-2027",
-   "cierre": "2027-04-28T23:59:00Z",
-   "volumen_24h": 20170,
-   "liquidez": 620184,
-   "multiple": true,
-   "favorito": {
-    "opcion": "No change",
-    "prob": 64.5,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 3759,
-    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-april-2027-meeting"
-   },
-   "mas_movida": {
-    "opcion": "25 bps increase",
-    "prob": 25.0,
-    "delta_24h_pp": 0.5,
-    "volumen_24h": 4403,
-    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-april-2027-meeting"
-   },
-   "opciones": [
-    {
-     "opcion": "No change",
-     "prob": 64.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 3759,
-     "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-april-2027-meeting"
-    },
-    {
-     "opcion": "25 bps increase",
-     "prob": 25.0,
-     "delta_24h_pp": 0.5,
-     "volumen_24h": 4403,
-     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-april-2027-meeting"
-    },
-    {
-     "opcion": "25 bps decrease",
-     "prob": 9.0,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 4718,
-     "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-april-2027-meeting"
-    },
-    {
-     "opcion": "50+ bps decrease",
-     "prob": 1.6,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 3919,
-     "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-april-2027-meeting"
-    },
-    {
-     "opcion": "50+ bps increase",
-     "prob": 1.2,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 3371,
-     "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-april-2027-meeting"
     }
    ],
    "shock": false,
@@ -152,147 +80,65 @@
    "evento": "Japan GDP growth in Q4 2026 (QoQ Annualized)?",
    "slug": "japan-gdp-growth-in-q4-2026-qoq-annualized",
    "cierre": "2027-02-16T00:00:00Z",
-   "volumen_24h": 15031,
-   "liquidez": 43276,
+   "volumen_24h": 8630,
+   "liquidez": 18868,
    "multiple": true,
    "favorito": {
     "opcion": "0.0%–0.8%",
-    "prob": 28.5,
-    "delta_24h_pp": -6.0,
-    "volumen_24h": 9202,
+    "prob": 29.0,
+    "delta_24h_pp": 1.5,
+    "volumen_24h": 5972,
     "slug": "will-japan-q4-gdp-growth-annualized-be-between-0pt0-and-0pt8"
    },
    "mas_movida": {
-    "opcion": "1.6%–2.4%",
-    "prob": 16.2,
-    "delta_24h_pp": 8.1,
-    "volumen_24h": 401,
-    "slug": "will-japan-q4-gdp-growth-annualized-be-between-1pt6-and-2pt4"
+    "opcion": "0.8%–1.6%",
+    "prob": 26.0,
+    "delta_24h_pp": -7.0,
+    "volumen_24h": 1965,
+    "slug": "will-japan-q4-gdp-growth-annualized-be-between-0pt8-and-1pt6"
    },
    "opciones": [
     {
      "opcion": "0.0%–0.8%",
-     "prob": 28.5,
-     "delta_24h_pp": -6.0,
-     "volumen_24h": 9202,
+     "prob": 29.0,
+     "delta_24h_pp": 1.5,
+     "volumen_24h": 5972,
      "slug": "will-japan-q4-gdp-growth-annualized-be-between-0pt0-and-0pt8"
     },
     {
      "opcion": "0.8%–1.6%",
-     "prob": 26.5,
-     "delta_24h_pp": -2.5,
-     "volumen_24h": 4459,
+     "prob": 26.0,
+     "delta_24h_pp": -7.0,
+     "volumen_24h": 1965,
      "slug": "will-japan-q4-gdp-growth-annualized-be-between-0pt8-and-1pt6"
     },
     {
      "opcion": "-0.8%–0.0%",
-     "prob": 17.9,
-     "delta_24h_pp": 7.5,
-     "volumen_24h": 414,
+     "prob": 20.2,
+     "delta_24h_pp": 5.0,
+     "volumen_24h": 292,
      "slug": "will-japan-q4-gdp-growth-annualized-be-between-0pt8-and-0pt0"
     },
     {
      "opcion": "1.6%–2.4%",
-     "prob": 16.2,
-     "delta_24h_pp": 8.1,
-     "volumen_24h": 401,
+     "prob": 15.7,
+     "delta_24h_pp": 5.2,
+     "volumen_24h": 236,
      "slug": "will-japan-q4-gdp-growth-annualized-be-between-1pt6-and-2pt4"
     },
     {
      "opcion": "-2.4%– -1.6%",
      "prob": 2.1,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 138,
+     "volumen_24h": 73,
      "slug": "will-japan-q4-gdp-growth-annualized-be-between-2pt4-and-1pt6"
     },
     {
      "opcion": "3.2%+",
      "prob": 1.5,
-     "delta_24h_pp": -1.8,
-     "volumen_24h": 138,
+     "delta_24h_pp": -1.5,
+     "volumen_24h": 73,
      "slug": "will-japan-q4-gdp-growth-annualized-be-at-least-3pt2"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Consumer Defensive",
-    "Consumer Cyclical",
-    "Energy",
-    "Industrials"
-   ],
-   "valores_cartera_afectados": [
-    "ABNB",
-    "APA",
-    "CVX",
-    "FDX",
-    "OXY",
-    "TGT"
-   ]
-  },
-  {
-   "categoria": "inflacion_pib",
-   "evento": "China Annual Inflation 2026",
-   "slug": "china-annual-inflation-2026",
-   "cierre": "2027-01-11T04:59:00Z",
-   "volumen_24h": 9282,
-   "liquidez": 66877,
-   "multiple": true,
-   "favorito": {
-    "opcion": "0.1 – 0.5%",
-    "prob": 62.2,
-    "delta_24h_pp": 11.2,
-    "volumen_24h": 3508,
-    "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5"
-   },
-   "mas_movida": {
-    "opcion": "0.1 – 0.5%",
-    "prob": 62.2,
-    "delta_24h_pp": 11.2,
-    "volumen_24h": 3508,
-    "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5"
-   },
-   "opciones": [
-    {
-     "opcion": "0.1 – 0.5%",
-     "prob": 62.2,
-     "delta_24h_pp": 11.2,
-     "volumen_24h": 3508,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5"
-    },
-    {
-     "opcion": "0.6 – 1.0%",
-     "prob": 38.0,
-     "delta_24h_pp": -9.5,
-     "volumen_24h": 2864,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt6-and-1pt0"
-    },
-    {
-     "opcion": "-0.4 – 0.0%",
-     "prob": 0.5,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 1910,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt4-and-0pt0"
-    },
-    {
-     "opcion": "<-1.0%",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 0,
-     "slug": "will-chinas-annual-inflation-in-2026-be-less-than-1pt0"
-    },
-    {
-     "opcion": "-0.9 – -0.5%",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 1000,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt9-and-0pt5"
-    },
-    {
-     "opcion": "1.1 – 1.5%",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 0,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-1pt1-and-1pt5"
     }
    ],
    "shock": false,
@@ -320,39 +166,19 @@
    "pregunta": "Fed Decision in January? — 25 bps increase",
    "prob": 0.845,
    "cambio": 0.02,
-   "volumen_24h": 398971,
+   "volumen_24h": 364916,
    "cierre": "2027-01-28T04:59:00Z",
    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
    "categoria": "fed_tipos"
   },
   {
-   "id": "fed-decision-in-april-2027",
-   "pregunta": "Fed Decision in April? — No change",
-   "prob": 0.645,
-   "cambio": 0.005,
-   "volumen_24h": 20170,
-   "cierre": "2027-04-28T23:59:00Z",
-   "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-april-2027-meeting",
-   "categoria": "fed_tipos"
-  },
-  {
    "id": "japan-gdp-growth-in-q4-2026-qoq-annualized",
    "pregunta": "Japan GDP growth in Q4 2026 (QoQ Annualized)? — 0.0%–0.8%",
-   "prob": 0.285,
-   "cambio": 0.081,
-   "volumen_24h": 15031,
+   "prob": 0.29,
+   "cambio": -0.07,
+   "volumen_24h": 8630,
    "cierre": "2027-02-16T00:00:00Z",
    "slug": "will-japan-q4-gdp-growth-annualized-be-between-0pt0-and-0pt8",
-   "categoria": "inflacion_pib"
-  },
-  {
-   "id": "china-annual-inflation-2026",
-   "pregunta": "China Annual Inflation 2026 — 0.1 – 0.5%",
-   "prob": 0.622,
-   "cambio": 0.112,
-   "volumen_24h": 9282,
-   "cierre": "2027-01-11T04:59:00Z",
-   "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5",
    "categoria": "inflacion_pib"
   }
  ],
