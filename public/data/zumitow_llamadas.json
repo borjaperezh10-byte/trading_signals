@@ -18,6 +18,12 @@
     "fecha": "2026-12-07",
     "precio": 375.9,
     "correo": "2026-12-13T15:03:17Z"
+   },
+   {
+    "ticker": "UBER",
+    "fecha": "2026-12-14",
+    "precio": 60.88,
+    "correo": "2026-12-20T14:30:56Z"
    }
   ],
   "estado_publicado": [
@@ -293,6 +299,22 @@
    "titular": "Firma, pero no convence",
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero"
+  },
+  {
+   "ticker": "TLT",
+   "direccion": 0,
+   "seccion": "Renta Fija",
+   "titular": "¿Es un insider?",
+   "correo": "2026-12-20T14:30:56Z",
+   "url": "https://zumitow.beehiiv.com/p/es-un-insider"
+  },
+  {
+   "ticker": "HOOD",
+   "direccion": 0,
+   "seccion": "Tech",
+   "titular": "Rienda suelta",
+   "correo": "2026-12-21T08:01:53Z",
+   "url": "https://zumitow.beehiiv.com/p/por-los-tuyos"
   }
  ]
 }
