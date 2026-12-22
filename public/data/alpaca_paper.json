@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-19T11:07:17.670860+00:00",
+ "actualizado": "2026-12-22T12:44:21.134996+00:00",
  "solo_paper": true,
- "equity_usd": 99765.13,
+ "equity_usd": 99794.7,
  "cash_usd": 95024.47,
  "gestionados": [
   "ABNB",
@@ -19,56 +19,56 @@
   {
    "ticker": "ABNB",
    "acciones": 1.743667,
-   "valor_usd": 321.479885,
-   "pyg_usd": -5.108944
+   "valor_usd": 324.304625,
+   "pyg_usd": -2.284204
   },
   {
    "ticker": "AIZ",
    "acciones": 2.108884,
-   "valor_usd": 632.496489,
-   "pyg_usd": -32.603347
+   "valor_usd": 633.719642,
+   "pyg_usd": -31.380194
   },
   {
    "ticker": "ALL",
    "acciones": 1.922828,
-   "valor_usd": 492.705447,
-   "pyg_usd": -18.113039
+   "valor_usd": 495.68583,
+   "pyg_usd": -15.132656
   },
   {
    "ticker": "APA",
    "acciones": 7.427868,
-   "valor_usd": 299.194523,
-   "pyg_usd": -33.023915
+   "valor_usd": 303.205572,
+   "pyg_usd": -29.012866
   },
   {
    "ticker": "CVX",
    "acciones": 2.71011,
-   "valor_usd": 543.566763,
-   "pyg_usd": -32.363635
+   "valor_usd": 562.347825,
+   "pyg_usd": -13.582573
   },
   {
    "ticker": "FDX",
    "acciones": 1.647253,
-   "valor_usd": 496.086713,
-   "pyg_usd": -11.349574
+   "valor_usd": 500.764912,
+   "pyg_usd": -6.671375
   },
   {
    "ticker": "OXY",
    "acciones": 7.85074,
-   "valor_usd": 393.636104,
-   "pyg_usd": -32.269077
+   "valor_usd": 407.060869,
+   "pyg_usd": -18.844312
   },
   {
    "ticker": "TGT",
    "acciones": 2.43634,
-   "valor_usd": 406.454602,
-   "pyg_usd": -15.277126
+   "valor_usd": 390.179851,
+   "pyg_usd": -31.551877
   },
   {
    "ticker": "TRV",
    "acciones": 1.749588,
-   "valor_usd": 665.315829,
-   "pyg_usd": -45.839205
+   "valor_usd": 663.233819,
+   "pyg_usd": -47.921215
   },
   {
    "ticker": "VTRS",
@@ -110,6 +110,10 @@
   {
    "fecha": "2026-12-18",
    "valor_gestionado_usd": 4740.66
+  },
+  {
+   "fecha": "2026-12-21",
+   "valor_gestionado_usd": 4770.23
   }
  ]
 }
