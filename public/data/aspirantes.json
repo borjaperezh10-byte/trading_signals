@@ -61,6 +61,11 @@
      "fecha": "2026-12-18",
      "equity": 4906.11,
      "spy": 727.39
+    },
+    {
+     "fecha": "2026-12-21",
+     "equity": 4901.91,
+     "spy": 731.48
     }
    ],
    "ultimo_rebalanceo": "2026-12",
@@ -175,21 +180,21 @@
     "VZ": 0.0924,
     "ED": 0.1402
    },
-   "equity": 4906.11,
-   "rentabilidad": -1.88,
-   "rentabilidad_spy": 3.4,
+   "equity": 4901.91,
+   "rentabilidad": -1.96,
+   "rentabilidad_spy": 3.98,
    "caida_maxima": -4.85,
    "precios_posiciones": {
-    "AIZ": 299.92,
-    "ALL": 256.24,
-    "APA": 40.28,
-    "ED": 114.96,
-    "EOG": 141.44,
-    "OXY": 50.14,
-    "TGT": 166.83,
-    "TRV": 380.27,
-    "VTRS": 19.74,
-    "VZ": 50.11
+    "AIZ": 300.49,
+    "ALL": 257.79,
+    "APA": 40.82,
+    "ED": 114.75,
+    "EOG": 143.57,
+    "OXY": 50.98,
+    "TGT": 159.19,
+    "TRV": 379.08,
+    "VTRS": 19.59,
+    "VZ": 50.18
    }
   },
   "v42": {
@@ -245,6 +250,11 @@
      "fecha": "2026-12-18",
      "equity": 4926.54,
      "spy": 727.39
+    },
+    {
+     "fecha": "2026-12-21",
+     "equity": 4942.08,
+     "spy": 731.48
     }
    ],
    "ultimo_rebalanceo": "2026-12",
@@ -359,27 +369,27 @@
     "CNC": 0.1,
     "WST": 0.1
    },
-   "equity": 4926.54,
-   "rentabilidad": -1.47,
-   "rentabilidad_spy": 3.4,
+   "equity": 4942.08,
+   "rentabilidad": -1.16,
+   "rentabilidad_spy": 3.98,
    "caida_maxima": -5.21,
    "precios_posiciones": {
-    "ABNB": 184.37,
-    "ALL": 256.24,
-    "APA": 40.28,
-    "CNC": 62.35,
-    "CVX": 200.57,
-    "OXY": 50.14,
-    "TGT": 166.83,
-    "TRV": 380.27,
-    "VTRS": 19.74,
-    "WST": 376.83
+    "ABNB": 185.18,
+    "ALL": 257.79,
+    "APA": 40.82,
+    "CNC": 64.15,
+    "CVX": 204.29,
+    "OXY": 50.98,
+    "TGT": 159.19,
+    "TRV": 379.08,
+    "VTRS": 19.59,
+    "WST": 377.83
    }
   }
  },
  "v43_desde_inicio": {
   "inicio": "2026-12-10",
-  "rentabilidad": -1.89,
+  "rentabilidad": -1.78,
   "caida_maxima": -5.3
  },
  "ic_vivo_20s": {
@@ -408,6 +418,6 @@
    "racha_bajo_umbral": 0
   }
  },
- "actualizado": "2026-12-19T11:06:38.067435+00:00",
- "fecha_datos": "2026-12-18"
+ "actualizado": "2026-12-22T12:43:29.653989+00:00",
+ "fecha_datos": "2026-12-21"
 }
