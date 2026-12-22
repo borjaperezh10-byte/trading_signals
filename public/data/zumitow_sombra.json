@@ -1,19 +1,19 @@
 {
- "actualizado": "2026-12-21T08:55:06.300741+00:00",
- "datos_hasta": "2026-12-18",
+ "actualizado": "2026-12-22T03:38:18.623200+00:00",
+ "datos_hasta": "2026-12-21",
  "fuente": "Correo diario de Zumitow",
  "peso": 0,
  "llamadas_registradas": 35,
  "resumen": {
   "5": {
-   "n": 18,
-   "aciertos": 6,
-   "acierto_pct": 33.3,
-   "p_binomial": 0.9519,
-   "exceso_firmado_medio_pct": -1.51,
-   "t": -1.24,
-   "alcistas": 8,
-   "bajistas": 10
+   "n": 21,
+   "aciertos": 8,
+   "acierto_pct": 38.1,
+   "p_binomial": 0.9054,
+   "exceso_firmado_medio_pct": -0.84,
+   "t": -0.71,
+   "alcistas": 9,
+   "bajistas": 12
   },
   "20": {
    "n": 0
@@ -66,14 +66,14 @@
   },
   "Banca": {
    "5": {
-    "n": 3,
+    "n": 4,
     "aciertos": 2,
-    "acierto_pct": 66.7,
-    "p_binomial": 0.5,
-    "exceso_firmado_medio_pct": 1.25,
-    "t": 0.57,
+    "acierto_pct": 50.0,
+    "p_binomial": 0.6875,
+    "exceso_firmado_medio_pct": 0.53,
+    "t": 0.31,
     "alcistas": 1,
-    "bajistas": 2
+    "bajistas": 3
    },
    "20": {
     "n": 0
@@ -178,7 +178,14 @@
   },
   "Retail": {
    "5": {
-    "n": 0
+    "n": 1,
+    "aciertos": 1,
+    "acierto_pct": 100.0,
+    "p_binomial": 0.5,
+    "exceso_firmado_medio_pct": 10.12,
+    "t": null,
+    "alcistas": 0,
+    "bajistas": 1
    },
    "20": {
     "n": 0
@@ -189,13 +196,13 @@
   },
   "Tech": {
    "5": {
-    "n": 5,
-    "aciertos": 1,
-    "acierto_pct": 20.0,
-    "p_binomial": 0.9688,
-    "exceso_firmado_medio_pct": -4.32,
-    "t": -1.76,
-    "alcistas": 1,
+    "n": 6,
+    "aciertos": 2,
+    "acierto_pct": 33.3,
+    "p_binomial": 0.8906,
+    "exceso_firmado_medio_pct": -3.42,
+    "t": -1.56,
+    "alcistas": 2,
     "bajistas": 4
    },
    "20": {
@@ -495,7 +502,9 @@
    "correo": "2026-12-15T08:02:22Z",
    "url": "https://zumitow.beehiiv.com/p/llega-ese-d-a",
    "entrada": "2026-12-15",
-   "r5": null,
+   "r5": 0.0569,
+   "x5": 0.0103,
+   "acierto5": true,
    "r20": null,
    "r60": null
   },
@@ -507,7 +516,9 @@
    "correo": "2026-12-15T08:02:22Z",
    "url": "https://zumitow.beehiiv.com/p/llega-ese-d-a",
    "entrada": "2026-12-15",
-   "r5": null,
+   "r5": -0.0545,
+   "x5": -0.1012,
+   "acierto5": true,
    "r20": null,
    "r60": null
   },
@@ -519,7 +530,9 @@
    "correo": "2026-12-15T08:02:22Z",
    "url": "https://zumitow.beehiiv.com/p/llega-ese-d-a",
    "entrada": "2026-12-15",
-   "r5": null,
+   "r5": 0.0628,
+   "x5": 0.0161,
+   "acierto5": false,
    "r20": null,
    "r60": null
   },
@@ -531,7 +544,9 @@
    "correo": "2026-12-15T08:02:22Z",
    "url": "https://zumitow.beehiiv.com/p/llega-ese-d-a",
    "entrada": "2026-12-15",
-   "r5": null,
+   "r5": 0.053,
+   "x5": 0.0063,
+   "acierto5": null,
    "r20": null,
    "r60": null
   },
@@ -650,7 +665,10 @@
    "titular": "¿Es un insider?",
    "correo": "2026-12-20T14:30:56Z",
    "url": "https://zumitow.beehiiv.com/p/es-un-insider",
-   "entrada": null
+   "entrada": "2026-12-21",
+   "r5": null,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "HOOD",
@@ -659,7 +677,10 @@
    "titular": "Rienda suelta",
    "correo": "2026-12-21T08:01:53Z",
    "url": "https://zumitow.beehiiv.com/p/por-los-tuyos",
-   "entrada": null
+   "entrada": "2026-12-21",
+   "r5": null,
+   "r20": null,
+   "r60": null
   }
  ]
 }
