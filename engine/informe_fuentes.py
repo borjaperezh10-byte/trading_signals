@@ -41,16 +41,24 @@ NOMBRES = {"tendencia": "Tendencia", "calidad": "Calidad", "resultados": "Result
            "inversores_13f": "Grandes inversores (13F)", "pead_volumen": "Deriva tras resultados con volumen",
            "solo_sorpresa_yahoo": "Solo sorpresa (Yahoo)", "solo_recomendaciones_yahoo": "Solo recomendaciones (Yahoo)",
            "finnhub_rec_nivel": "Finnhub: nivel de recomendación", "finnhub_rec_cambio": "Finnhub: cambio de recomendación",
-           "finnhub_noticias_7d": "Finnhub: noticias 7 días", "kronos": "Kronos (modelo de velas)"}
+           "finnhub_noticias_7d": "Finnhub: noticias 7 días", "kronos": "Kronos (modelo de velas)",
+           "emision_neta": "Emisión neta de acciones (SEC)"}
 
 
-def es_primer_habil(hoy):
-    if hoy.month not in (1, 4, 7, 10) or hoy.weekday() >= 5:
+def toca_informe(hoy):
+    """Desde el primer dia habil del trimestre y hasta que el informe de ese
+    trimestre exista (asi un retraso de GitHub no lo deja sin publicar)."""
+    if hoy.month not in (1, 4, 7, 10):
         return False
     d = hoy.replace(day=1)
     while d.weekday() >= 5 or (d.month == 1 and d.day == 1):   # 1 de enero, festivo en NYSE
         d += pd.Timedelta(days=1)
-    return d.date() == hoy.date()
+    if hoy < d:
+        return False
+    try:
+        return pd.Timestamp(json.load(open(SALIDA))["fecha"]) < d
+    except (OSError, ValueError, KeyError):
+        return True
 
 
 def spearman(a, b):
@@ -82,7 +90,7 @@ def series_ic_fotos():
                 fila[h] = d.iloc[p0 + h] / base - 1     # serie ajustada en ambos extremos
         for fuente, notas in f["notas"].items():
             s = pd.Series(notas, dtype=float)
-            r = {"fecha": f0}
+            r = {"fecha": f0, "ic20": np.nan, "ic60": np.nan}   # sin madurar todavia
             for h, ret in fila.items():
                 r[f"ic{h}"] = spearman(s, ret.reindex(s.index))
             out.setdefault(fuente, []).append(r)
@@ -105,6 +113,15 @@ def series_ic_externas():
         if "ic" in ev:
             out["kronos"] = pd.DataFrame({"ic20": pd.to_numeric(ev["ic"], errors="coerce")},
                                          index=pd.to_datetime(ev.index))
+    except (OSError, ValueError):
+        pass
+    try:
+        em = json.load(open(os.path.join(DATOS, "emision_neta_sombra.json")))
+        ev = pd.DataFrame(em.get("evaluacion") or {}).T.reindex(columns=["20", "60"])
+        if ev.notna().any().any():
+            out["emision_neta"] = pd.DataFrame({"ic20": pd.to_numeric(ev["20"], errors="coerce"),
+                                                "ic60": pd.to_numeric(ev["60"], errors="coerce")},
+                                               index=pd.to_datetime(ev.index))
     except (OSError, ValueError):
         pass
     return out
@@ -148,8 +165,8 @@ def resumen(nombre, df, hoy):
 
 def main():
     hoy = pd.Timestamp(datetime.now(timezone.utc).date())
-    if "--forzar" not in sys.argv and not es_primer_habil(hoy):
-        print(f"{hoy.date()} no es el primer dia habil del trimestre: no se hace nada")
+    if "--forzar" not in sys.argv and not toca_informe(hoy):
+        print(f"{hoy.date()} no toca informe (o ya esta hecho): no se hace nada")
         return
     series = series_ic_fotos()
     series.update(series_ic_externas())
@@ -157,7 +174,9 @@ def main():
     filas.sort(key=lambda r: (r["estado"] != "activa", -(r["ic20_acumulado"] or -9)))
     cands = [r["nombre"] for r in filas if r["veredicto"].startswith("Candidata")]
     desc = [r["nombre"] for r in filas if r["veredicto"].startswith("Descartar")]
-    texto = (f"Informe de fuentes del {hoy.date()}: {len(filas)} fuentes medidas. "
+    medidas = sum(r["ic20_acumulado"] is not None for r in filas)
+    texto = (f"Informe de fuentes del {hoy.date()}: {medidas} de {len(filas)} fuentes con resultados a 20 sesiones. "
+             + ("" if medidas else "Las primeras señales guardadas aún no han cumplido 20 sesiones. ")
              + (f"Candidatas para junio de 2027: {', '.join(cands)}. " if cands else "Ninguna candidata todavía. ")
              + (f"Para descartar: {', '.join(desc)}." if desc else "Ninguna para descartar."))
     salida = {"generado": datetime.now(timezone.utc).isoformat(), "fecha": str(hoy.date()),

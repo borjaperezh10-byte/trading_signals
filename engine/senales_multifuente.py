@@ -94,7 +94,22 @@ def refrescar_cache(ruta):
     if os.path.exists(ruta):
         edad = (time.time() - os.path.getmtime(ruta)) / 86400
         if edad > REFRESCO_DIAS:
-            os.remove(ruta)
+            os.replace(ruta, ruta + ".previa")
+
+
+def conservar_previa(datos, ruta):
+    """Si la descarga nueva viene vacia para un valor (SEC caida, corte de red),
+    se queda con los datos que ya habia."""
+    if not os.path.exists(ruta + ".previa"):
+        return datos
+    previa = pd.read_pickle(ruta + ".previa")
+    rescatados = [t for t, v in previa.items() if v is not None and datos.get(t) is None]
+    if rescatados:
+        datos.update({t: previa[t] for t in rescatados})
+        pd.to_pickle(datos, ruta)
+        print(f"  {len(rescatados)} valores sin descarga nueva: se conservan los datos anteriores")
+    os.remove(ruta + ".previa")
+    return datos
 
 
 # Congelacion (Borja, 2026-12-09): la v4.3 no se toca hasta el rebalanceo de
@@ -142,11 +157,10 @@ def main():
     tickers = [t for t in miembros if t in cierres.columns]
     mascara = pd.DataFrame(True, index=cierres.index, columns=tickers)
 
-    for ruta in (L.CACHE_SEC, L.CACHE_YAHOO):
-        refrescar_cache(ruta)
-    sec = L.cargar_sec(tickers)
+    refrescar_cache(L.CACHE_SEC)
+    sec = conservar_previa(L.cargar_sec(tickers), L.CACHE_SEC)
     ins = L.cargar_insiders(pd.Timestamp(hoy) - pd.Timedelta(days=400), pd.Timestamp(hoy))
-    yh = L.cargar_yahoo(tickers)
+    yh = L.cargar_yahoo(tickers, max_dias=REFRESCO_DIAS)
     sectores = cargar_sectores(tickers)
 
     notas, _ = L.notas_en(fecha, cierres[tickers], mascara, sec, ins, yh)
@@ -178,7 +192,8 @@ def main():
         if o.get("accion") == "compra" and o["ticker"] in previo_wd.get("posiciones", {}):
             entradas[o["ticker"]] = float(o["precio"])
     candidatos = sorted(set(top) | set(combinada.sort_values(ascending=False).index[:20]) | set(actuales))
-    salud = watchdog.validar(cierres, candidatos, entradas, RUTA)
+    cobertura = {f: float(notas[f].notna().mean()) for f in L.PESOS}
+    salud = watchdog.validar(cierres, candidatos, entradas, RUTA, cobertura)
     if not salud["ok"]:
         print("Cortafuegos BLOQUEADO: no se actualiza la cartera, ni el registro, ni Alpaca.")
         sys.exit(3)

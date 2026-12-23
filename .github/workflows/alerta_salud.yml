@@ -32,8 +32,8 @@ jobs:
         run: |
           {
             echo 'lista<<FIN'
-            for w in multifuente.yml finnhub.yml kronos.yml zumitow.yml emision_neta.yml calendario.yml; do
-              c=$(gh run list -R "$GITHUB_REPOSITORY" --workflow "$w" --limit 1 --json conclusion --jq '.[0].conclusion' 2>/dev/null || true)
+            for w in multifuente.yml finnhub.yml kronos.yml zumitow.yml emision_neta.yml calendario.yml versiones_mensual.yml informe_fuentes.yml; do
+              c=$(gh run list -R "$GITHUB_REPOSITORY" --workflow "$w" --branch main --status completed --limit 1 --json conclusion --jq '.[0].conclusion' 2>/dev/null || true)
               echo "$w|$c"
             done
             echo FIN

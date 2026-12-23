@@ -28,6 +28,19 @@ from universo_historico import cargar_composicion, normalizar
 DIR = os.path.dirname(os.path.abspath(__file__))
 RUTA = os.path.join(DIR, "..", "public", "data", "kronos_sombra.json")
 LOOKBACK, HORIZONTE, LOTE = 400, 20, 32
+MIN_PREDICCIONES = 400   # menos que esto no es un dia valido: no se guarda
+
+
+def sesion_completa(crudo):
+    """Quita del final las filas sin cierre definitivo: la sesion de hoy si aun
+    no ha cerrado y los dias en que Yahoo todavia no ha publicado los precios
+    de casi todos los valores (pasa hasta las 03:00 UTC aprox.)."""
+    ny = pd.Timestamp.now(tz="America/New_York")
+    if crudo.index[-1].date() == ny.date() and ny.hour < 17:
+        crudo = crudo.iloc[:-1]
+    completas = pd.concat([crudo[c].notna().mean(axis=1) for c in ("Open", "High", "Low", "Close")],
+                          axis=1).min(axis=1) >= 0.9
+    return crudo.loc[:completas[completas].index[-1]]
 
 
 def main():
@@ -37,10 +50,14 @@ def main():
     comp = cargar_composicion()
     miembros = sorted({normalizar(t) for t in str(comp.iloc[-1]["tickers"]).split(",") if t})
     crudo = yf.download(miembros, period="2y", auto_adjust=True, progress=False, threads=True)
+    crudo = sesion_completa(crudo)
     cierres = crudo["Close"]
     hoy = cierres.index[-1]
     estado = json.load(open(RUTA)) if os.path.exists(RUTA) else {
         "predicciones": {}, "evaluacion": {}}
+
+    # dias guardados sin predicciones (17, 18 y 22-dic-2026): no cuentan
+    estado["predicciones"] = {f: p for f, p in estado["predicciones"].items() if p}
 
     # 1) Evaluar las predicciones que ya han cumplido 20 sesiones
     for f, pred in estado["predicciones"].items():
@@ -96,6 +113,8 @@ def main():
             for t, d, r in zip(tks[i:i + LOTE], lote, res):
                 pred[t] = round(float(r["close"].iloc[-1] / d["close"].iloc[-1] - 1), 5)
             print(f"  prediccion {min(i + LOTE, len(dfs))}/{len(dfs)}")
+        if len(pred) < MIN_PREDICCIONES:
+            raise SystemExit(f"Solo {len(pred)} predicciones para {hoy.date()}: no se guarda el dia")
         estado["predicciones"][str(hoy.date())] = pred
 
     ev = pd.DataFrame(estado["evaluacion"]).T

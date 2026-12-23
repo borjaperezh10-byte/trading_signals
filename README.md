@@ -113,3 +113,18 @@ Para no esperar a junio de 2027 de brazos cruzados, sin tocar la v4.3:
   mes, siempre en sombra; cada una cuenta como ensayo y el paso a activa
   exige corrección por comparaciones múltiples (FDR) entre todas las fuentes
   en sombra.
+
+## Funcionamiento automático (revisado el 23-dic-2026)
+
+- El cron de GitHub llega con 3-7 horas de retraso. Por eso *Señales
+  multifuente* tiene seis intentos y además se comprueba al terminar *Zumitow*
+  y *Emisión neta*. Solo procesa si la bolsa está cerrada, la sesión lleva al
+  menos 8 h cerrada (antes Yahoo no tiene el cierre definitivo) y no está hecha.
+- Los datos de resultados y analistas (Yahoo) y las cuentas (SEC) se renuevan
+  cada 7 días. Del 9 al 22-dic-2026 los de Yahoo no se renovaron por un fallo
+  de la caché; no hubo ningún rebalanceo en ese periodo. Pesos y reglas de la
+  v4.3 no han cambiado.
+- El cortafuegos bloquea también si una fuente activa cubre menos del 60 % de
+  los valores.
+- *Versiones* se ejecuta además lunes y jueves para que GitHub no borre las
+  cachés, y no publica si faltan las empresas que dejaron de cotizar.

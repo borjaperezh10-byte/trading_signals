@@ -332,9 +332,12 @@ def cargar_insiders(ini, fin):
     for q in _trimestres(ini, fin):
         if q in hechos or q >= ultimo_q:
             continue
-        url = ("https://www.sec.gov/files/structureddata/data/"
-               f"insider-transactions-data-sets/{q}_form345.zip")
-        r = get(url)
+        # desde 2026q2 la SEC publica en otra carpeta; se prueban las dos
+        for carpeta in ("structureddata", "datastandardsinnovation"):
+            r = get(f"https://www.sec.gov/files/{carpeta}/data/"
+                    f"insider-transactions-data-sets/{q}_form345.zip")
+            if r is not None:
+                break
         if r is None:
             print(f"    insiders {q}: no disponible")
             continue
@@ -392,10 +395,22 @@ def directivos_en(ins, tickers, fecha):
 #  Fuente 3: sorpresas de resultados y cambios de recomendacion (Yahoo)
 # ---------------------------------------------------------------------------
 
-def cargar_yahoo(tickers):
+def cargar_yahoo(tickers, max_dias=None):
+    """max_dias: vuelve a bajar los valores cuya copia tenga mas de esos dias
+    (cada uno lleva su fecha en "bajado"). La fecha del fichero no sirve para
+    saberlo, porque se reescribe en cada ejecucion. Si la nueva descarga viene
+    vacia, se conserva lo que habia."""
     import yfinance as yf
     cache = pd.read_pickle(CACHE_YAHOO) if os.path.exists(CACHE_YAHOO) else {}
-    faltan = [t for t in tickers if t not in cache]
+    ahora = pd.Timestamp.now(tz="UTC").tz_localize(None)
+
+    def viejo(t):
+        if max_dias is None:
+            return False
+        b = (cache[t] or {}).get("bajado")
+        return b is None or (ahora - b).total_seconds() / 86400 > max_dias
+
+    faltan = [t for t in tickers if t not in cache or viejo(t)]
     print(f"    Yahoo eventos: {len(faltan)} por descargar")
     for i, t in enumerate(faltan):
         d = {"sorpresas": None, "ratings": None}
@@ -424,6 +439,11 @@ def cargar_yahoo(tickers):
                 pass
         except Exception:
             pass
+        previo = cache.get(t) or {}
+        for k in ("sorpresas", "ratings"):
+            if d[k] is None:
+                d[k] = previo.get(k)
+        d["bajado"] = ahora
         cache[t] = d
         time.sleep(0.4)
         if (i + 1) % 100 == 0:
@@ -723,13 +743,15 @@ def eventos_casas(yh, cierres, horizonte=63):
         serie = cierres[t]
         for f, fila in v.iterrows():
             pos = idx.searchsorted(f.normalize())
+            sentido = 1 if fila["Action"] == "up" else -1
             if pos + horizonte >= len(idx):
+                # reciente: aun sin resultado, pero es la senal de hoy
+                filas.append((f, pd.NaT, fila["Firm"], t, sentido, np.nan))
                 continue
             p0, p1 = serie.iloc[pos], serie.iloc[pos + horizonte]
             if not (p0 > 0 and p1 > 0):
                 continue
             extra = (p1 / p0 - 1) - (mercado.iloc[pos + horizonte] / mercado.iloc[pos] - 1)
-            sentido = 1 if fila["Action"] == "up" else -1
             filas.append((f, idx[pos + horizonte], fila["Firm"], t, sentido, sentido * extra))
     ev = pd.DataFrame(filas, columns=["fecha", "fin", "casa", "ticker", "sentido", "acierto"])
     _EVENTOS_CASAS[clave] = ev

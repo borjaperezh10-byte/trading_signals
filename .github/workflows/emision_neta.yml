@@ -49,6 +49,10 @@ jobs:
             echo "Sin cambios"
           else
             git commit -m "Emisión neta sombra $(date -u +%Y-%m-%d)"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            exit 1
           fi

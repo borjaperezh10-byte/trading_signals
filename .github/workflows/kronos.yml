@@ -6,8 +6,15 @@ name: Kronos (sombra)
 # segundo trabajo, que no ejecuta codigo ajeno, guarda el resultado.
 on:
   schedule:
-    - cron: "15 22 * * 1-5"
+    # de madrugada: antes de las 03:00 UTC Yahoo no tiene aun el cierre. El
+    # segundo intento no repite nada si el primero ya guardo el dia.
+    - cron: "15 4 * * 2-6"
+    - cron: "15 8 * * 2-6"
   workflow_dispatch:
+
+concurrency:
+  group: kronos
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -74,6 +81,10 @@ jobs:
           git add public/data/kronos_sombra.json
           if git diff --staged --quiet; then echo "Sin cambios"; else
             git commit -m "Kronos $(date -u +%Y-%m-%d)"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            exit 1
           fi

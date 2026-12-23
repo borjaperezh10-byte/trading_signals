@@ -2,10 +2,13 @@ name: Informe trimestral de fuentes
 
 # Primer dia habil de enero, abril, julio y octubre: mide en vivo el IC de
 # cada fuente (activas y en sombra) y escribe public/data/informe_fuentes.json.
-# El script comprueba que hoy es el primer dia habil; los demas dias no hace nada.
+# El script lo hace una sola vez por trimestre, desde el primer dia habil. Hay
+# varios intentos porque el cron de GitHub llega con horas de retraso.
 # No toca el modelo congelado.
 on:
   schedule:
+    - cron: "30 0 1-5 1,4,7,10 *"
+    - cron: "0 3 1-5 1,4,7,10 *"
     - cron: "0 7 1-5 1,4,7,10 *"
   workflow_dispatch:
     inputs:
@@ -42,6 +45,10 @@ jobs:
             echo "Sin cambios"
           else
             git commit -m "Informe de fuentes $(date -u +%Y-%m-%d)"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            exit 1
           fi

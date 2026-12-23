@@ -14,8 +14,16 @@ Pasos:
      mes anterior, al menos el 95 % de los miembros actuales del S&P 500
      deben tener precio ese dia, y el SPY no puede tener saltos raros. Si
      algo falla, termina con error y NO se publica nada.
+     Tambien exige el historico de Tiingo de las empresas que dejaron de
+     cotizar: sin ellas los resultados salen inflados.
   4. Recalcula cada version con la misma funcion que el laboratorio.
+
+El workflow lo lanza los dias 1 a 3 (si el 1 falla, reintenta) y dos veces por
+semana. Si el mes ya esta publicado solo mantiene vivas las caches: GitHub las
+borra a los 7 dias sin uso, y rehacer la de Tiingo (50 peticiones por hora)
+lleva varias ejecuciones.
 """
+import json
 import os
 import sys
 import time
@@ -28,6 +36,7 @@ import lab_multifuente as L
 import universo_historico as U
 
 REFRESCO_DIAS = 25
+MIN_DESLISTADAS = 115   # el 2026-12-09 habia 127 con precio
 
 
 def fin_de_mes_objetivo(hoy=None):
@@ -111,8 +120,28 @@ def control(ctx, objetivo):
     return errores, ultimo, round(100 * cob, 1)
 
 
+def ya_publicado(objetivo):
+    try:
+        hasta = json.load(open(os.path.join(U.DIR, "..", "public", "data", "versiones_ventanas.json")))["datos_hasta"]
+        return pd.Timestamp(hasta).to_period("M") >= objetivo.to_period("M")
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def deslistadas():
+    if not os.path.exists(U.CACHE_TIINGO):
+        return 0
+    return pd.read_parquet(U.CACHE_TIINGO, columns=["Close"]).index.get_level_values(0).nunique()
+
+
 def main():
     objetivo = fin_de_mes_objetivo()
+    if ya_publicado(objetivo):
+        print(f"Versiones ya publicadas con datos hasta {objetivo.date()}: solo se mantienen las caches")
+        alargar_cache_precios()
+        C.preparar()
+        print(f"Empresas deslistadas con precio de Tiingo: {deslistadas()} (minimo para publicar: {MIN_DESLISTADAS})")
+        return
     print(f"Recalculo de Versiones con datos hasta {objetivo.date()}")
     alargar_cache_precios()
     for ruta in (L.CACHE_SEC, L.CACHE_YAHOO):
@@ -123,6 +152,9 @@ def main():
             L.TRAMOS[k] = (a, str(objetivo.date()))
     ctx = C.preparar()
     errores, ultimo, cob = control(ctx, objetivo)
+    n = deslistadas()
+    if n < MIN_DESLISTADAS:
+        errores.append(f"Solo {n} empresas deslistadas con precio de Tiingo (minimo {MIN_DESLISTADAS})")
     if errores:
         print("CONTROL DE DATOS FALLIDO: no se publica nada")
         for e in errores:

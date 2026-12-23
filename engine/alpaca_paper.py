@@ -30,6 +30,14 @@ SALIDA = os.path.join(DIR, "..", "public", "data", "alpaca_paper.json")
 MIN_USD = 5.0   # ignora diferencias menores (evita ordenes minusculas)
 
 
+def alpaca(t):
+    return t.replace("-", ".")
+
+
+def yahoo(t):
+    return t.replace(".", "-")
+
+
 def cabeceras():
     k, s = os.environ.get("ALPACA_API_KEY"), os.environ.get("ALPACA_SECRET_KEY")
     if not k or not s:
@@ -63,10 +71,11 @@ def main():
     if objetivo.get("es_demo"):
         print("Cartera fantasma vacia: nada que replicar")
         return
+    # Yahoo escribe BRK-B y Alpaca BRK.B: aqui se trabaja con el nombre de Yahoo
     meta = {t: float(q) for t, q in objetivo.get("posiciones", {}).items()}
 
-    posiciones = {p["symbol"]: p for p in api("GET", "/v2/positions")}
-    pendientes = {o["symbol"] for o in api("GET", "/v2/orders", params={"status": "open"})}
+    posiciones = {yahoo(p["symbol"]): p for p in api("GET", "/v2/positions")}
+    pendientes = {yahoo(o["symbol"]) for o in api("GET", "/v2/orders", params={"status": "open"})}
     activos_ok = {}
     enviadas = []
     for t in sorted(set(meta) | (gestionados & set(posiciones))):
@@ -78,7 +87,7 @@ def main():
         diferencia = meta.get(t, 0.0) - actual
         if t not in activos_ok:
             try:
-                a = api("GET", f"/v2/assets/{t}")
+                a = api("GET", f"/v2/assets/{alpaca(t)}")
                 activos_ok[t] = a.get("tradable") and a.get("fractionable")
             except RuntimeError:
                 activos_ok[t] = False
@@ -94,7 +103,7 @@ def main():
         if lado == "sell":
             cantidad = min(cantidad, actual)
         orden = api("POST", "/v2/orders", json={
-            "symbol": t, "qty": str(cantidad), "side": lado,
+            "symbol": alpaca(t), "qty": str(cantidad), "side": lado,
             "type": "market", "time_in_force": "day"})
         enviadas.append({"ticker": t, "lado": lado, "acciones": cantidad,
                          "id": orden.get("id"), "estado": orden.get("status")})
@@ -111,16 +120,16 @@ def main():
         "equity_usd": float(cuenta["equity"]),
         "cash_usd": float(cuenta["cash"]),
         "gestionados": sorted(gestionados),
-        "posiciones": [{"ticker": p["symbol"], "acciones": float(p["qty"]),
+        "posiciones": [{"ticker": yahoo(p["symbol"]), "acciones": float(p["qty"]),
                         "valor_usd": float(p["market_value"]),
                         "pyg_usd": float(p["unrealized_pl"])}
-                       for p in posiciones if p["symbol"] in gestionados],
+                       for p in posiciones if yahoo(p["symbol"]) in gestionados],
         "ordenes_hoy": enviadas,
         # fecha = sesion de los datos (el proceso corre por la manana siguiente)
         "historico": ([h for h in previo.get("historico", []) if h.get("fecha") != objetivo.get("fecha_datos")] + [{
             "fecha": objetivo.get("fecha_datos") or datetime.now(timezone.utc).date().isoformat(),
             "valor_gestionado_usd": round(sum(float(p["market_value"]) for p in posiciones
-                                              if p["symbol"] in gestionados), 2)}])[-500:],
+                                              if yahoo(p["symbol"]) in gestionados), 2)}])[-500:],
     }
     with open(SALIDA, "w") as f:
         json.dump(salida, f, indent=1)

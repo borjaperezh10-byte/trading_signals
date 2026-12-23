@@ -17,6 +17,8 @@ Barreras:
   3. Salto diario de mas del 35 %: si encaja con un ratio tipico de split o
      Alpaca no lo confirma, bloquea; si Alpaca lo confirma, solo avisa.
   4. Caida desde la compra de mas del 65 % que encaje con un split: bloquea.
+  5. Cobertura: si una fuente activa tiene nota en menos del 60 % de los
+     valores (p. ej. la SEC no respondio), el ranking no vale: bloquea.
 """
 import json
 import math
@@ -33,6 +35,10 @@ DATOS = "https://data.alpaca.markets"
 RATIOS_SPLIT = [2, 3, 4, 5, 8, 10, 15, 20, 25, 30, 50, 0.5, 1 / 3, 0.25, 0.2, 0.1, 0.05]
 DIVERGENCIA_MAX = 0.035
 SALTO_MAX = 0.35
+COBERTURA_MIN = 0.60
+# Yahoo tarda horas en publicar el cierre definitivo (a la 01:00-02:20 UTC aun
+# falta): el proceso diario no se lanza hasta que la sesion lleva 8 h cerrada.
+ESPERA_CIERRE_H = 8
 
 
 def parece_split(p_antes, p_ahora, tol=0.06):
@@ -54,8 +60,9 @@ def _sim(t):
     return t.replace("-", ".")   # Yahoo BRK-B -> Alpaca BRK.B
 
 
-def ultima_sesion_cerrada(cab):
-    """(fecha 'YYYY-MM-DD' de la ultima sesion cerrada, bolsa_abierta_ahora)."""
+def ultima_sesion_cerrada(cab, margen_h=0):
+    """(fecha 'YYYY-MM-DD' de la ultima sesion cerrada hace al menos margen_h
+    horas, bolsa_abierta_ahora)."""
     reloj = requests.get(f"{TRADING}/v2/clock", headers=cab, timeout=15).json()
     hoy = pd.Timestamp(reloj["timestamp"]).tz_convert("America/New_York")
     cal = requests.get(f"{TRADING}/v2/calendar", headers=cab, timeout=15,
@@ -64,7 +71,7 @@ def ultima_sesion_cerrada(cab):
     cerradas = []
     for d in cal:
         cierre = pd.Timestamp(f"{d['date']} {d['close']}").tz_localize("America/New_York")
-        if cierre <= hoy:
+        if cierre + pd.Timedelta(hours=margen_h) <= hoy:
             cerradas.append(d["date"])
     return (cerradas[-1] if cerradas else None), bool(reloj.get("is_open"))
 
@@ -121,6 +128,7 @@ def estado_ejecucion(ruta_estado, ruta_salud=RUTA_SALUD):
     """Decide si merece la pena lanzar el proceso diario (se usa en el
     workflow antes de nada). Devuelve (correr: bool, motivo: str).
     - bolsa abierta -> no (precios intradia);
+    - la ultima sesion cerro hace menos de 8 h -> no (cierre sin asentar);
     - la ultima sesion cerrada ya esta procesada y el cortafuegos dio ok -> no;
     - en otro caso -> si."""
     cab = _cab()
@@ -128,10 +136,13 @@ def estado_ejecucion(ruta_estado, ruta_salud=RUTA_SALUD):
         return True, "sin claves de Alpaca: se corre y decide el cortafuegos"
     try:
         sesion, abierta = ultima_sesion_cerrada(cab)
+        asentada, _ = ultima_sesion_cerrada(cab, ESPERA_CIERRE_H)
     except Exception as e:
         return True, f"calendario de Alpaca no disponible ({type(e).__name__}): decide el cortafuegos"
     if abierta:
         return False, "la bolsa esta abierta: se espera a la proxima ejecucion programada"
+    if asentada != sesion:
+        return False, f"la sesion {sesion} acaba de cerrar: se espera {ESPERA_CIERRE_H} h a que el cierre sea definitivo"
     try:
         hecha = json.load(open(ruta_estado)).get("fecha_datos")
     except (OSError, ValueError):
@@ -187,11 +198,16 @@ def integridad(ruta_estado, cierres, fecha):
     return criticos, avisos
 
 
-def validar(cierres, candidatos, entradas, ruta_estado=None):
+def validar(cierres, candidatos, entradas, ruta_estado=None, cobertura=None):
     """cierres: DataFrame diario de Yahoo (columnas = tickers).
     candidatos: valores que se van a comprar, mantener o vender.
-    entradas: {ticker: precio de compra guardado}."""
+    entradas: {ticker: precio de compra guardado}.
+    cobertura: {fuente activa: fraccion de valores con nota}."""
     criticos, avisos = [], []
+    for f, c in (cobertura or {}).items():
+        if c < COBERTURA_MIN:
+            criticos.append(f"Fuente {f}: solo el {100 * c:.0f}% de los valores tiene nota "
+                            f"(minimo {100 * COBERTURA_MIN:.0f}%).")
     cab = _cab()
     ultima_yahoo = str(pd.Timestamp(cierres.index[-1]).date())
     sesion, abierta = None, None

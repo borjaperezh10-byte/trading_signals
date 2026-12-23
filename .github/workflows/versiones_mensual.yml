@@ -4,10 +4,17 @@ name: Versiones (recalculo mensual)
 # (1, 2, 5 y 10 anos frente al SPY) con datos hasta el ultimo cierre del mes
 # anterior. Solo publica versiones_ventanas.json y solo si pasa el control
 # de datos. No toca el modelo en produccion.
+# Los dias 2 y 3 reintenta si el 1 no pudo publicar. Lunes y jueves solo usa y
+# guarda las caches, para que GitHub no las borre (7 dias sin uso).
 on:
   schedule:
-    - cron: "0 6 1 * *"   # dia 1 de cada mes, 06:00 UTC (bolsa de EE. UU. cerrada)
+    - cron: "0 6 1-3 * *"   # 06:00 UTC (bolsa de EE. UU. cerrada)
+    - cron: "40 2 * * 1,4"
   workflow_dispatch:
+
+concurrency:
+  group: versiones
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -30,7 +37,7 @@ jobs:
 
       # Reutiliza los precios del laboratorio momentum
       - name: Recuperar caché de precios
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             engine/cache_precios_hist.parquet
@@ -41,7 +48,7 @@ jobs:
             precios-v3-
 
       - name: Recuperar caché de fuentes
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: |
             engine/cache_sec_fundamentales_v2.pkl
@@ -56,7 +63,7 @@ jobs:
             fuentes-v2-
 
       - name: Recuperar caché 13F
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: engine/cache_13f.pkl
           key: trecef-v1-${{ github.run_id }}
@@ -71,6 +78,30 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python lab_ventanas.py
 
+      # Se guardan aunque el control de datos falle: asi el siguiente intento
+      # sigue donde lo dejo este (Tiingo solo admite 50 peticiones por hora).
+      - name: Guardar caché de precios
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            engine/cache_precios_hist.parquet
+            engine/cache_composicion_sp500.csv
+          key: precios-multi-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Guardar caché de fuentes
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            engine/cache_sec_fundamentales_v2.pkl
+            engine/cache_sec_insiders_v2.parquet
+            engine/cache_yahoo_eventos_v3.pkl
+            engine/cache_finra_cortos.parquet
+            engine/cache_sectores.json
+            engine/cache_tiingo_v2.parquet
+            engine/cache_tiingo_v2.parquet.descartes
+          key: fuentes-v2-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Publicar resultados
         run: |
           git config user.name  "motor-swing"
@@ -80,6 +111,10 @@ jobs:
             echo "Sin cambios"
           else
             git commit -m "Versiones: recalculo mensual"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            exit 1
           fi

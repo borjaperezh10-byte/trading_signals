@@ -5,13 +5,22 @@ name: Señales multifuente (sombra)
 # 13:30/14:30 UTC). El cron de GitHub llega con horas de retraso, asi que hay
 # varios intentos de martes a sabado: el primero que encuentra la ultima
 # sesion cerrada sin procesar la procesa; el resto se salta (y tambien se salta
-# si la bolsa ya esta abierta, para no usar precios intradia).
+# si la bolsa ya esta abierta, para no usar precios intradia, o si la sesion
+# lleva menos de 8 h cerrada, porque Yahoo aun no tiene el cierre definitivo).
+# Ademas se comprueba al terminar otros dos workflows: asi no depende solo del
+# cron (el 22-dic-2026 el de las 05:17 llego a las 12:41, casi a la apertura).
 on:
   schedule:
+    - cron: "17 1 * * 2-6"
+    - cron: "17 3 * * 2-6"
     - cron: "17 5 * * 2-6"
     - cron: "17 7 * * 2-6"
     - cron: "17 9 * * 2-6"
     - cron: "17 11 * * 2-6"
+  workflow_run:
+    workflows: ["Zumitow en sombra", "Emisión neta en sombra"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -81,6 +90,11 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: python aspirantes.py
+      - name: Estado del mercado (cabecera de la web)
+        if: steps.toca.outputs.correr == 'si'
+        working-directory: engine
+        continue-on-error: true
+        run: python regimen_mercado.py
       - name: Radar Polymarket (sombra)
         if: always() && steps.toca.outputs.correr == 'si'
         working-directory: engine
@@ -101,6 +115,7 @@ jobs:
           git add public/data/salud_pipeline.json 2>/dev/null || true
           git add public/data/multifuente.json
           git add public/data/macro.json 2>/dev/null || true
+          git add public/data/results.json 2>/dev/null || true
           for f in public/data/registro_senales.json public/data/polymarket.json data/polymarket_historial.jsonl public/data/fotos_ranking public/data/fotos_fuentes public/data/ranking_completo.json public/data/aspirantes.json public/data/fotos_aspirantes; do [ -e "$f" ] && git add "$f"; done; true
           if git diff --staged --quiet; then
             echo "Sin cambios"
@@ -153,6 +168,10 @@ jobs:
             echo "Sin cambios"
           else
             git commit -m "Alpaca paper $(date -u +%Y-%m-%d)"
-            git pull --rebase --autostash
-            git push
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && exit 0
+              git rebase --abort 2>/dev/null || true
+              sleep $((i * 15))
+            done
+            exit 1
           fi

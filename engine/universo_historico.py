@@ -45,6 +45,16 @@ URL_INTERVALOS = (
     "S%26P%20500%20Ticker%20Intervals.csv"  # antes sp500_ticker_start_end.csv
 )
 
+# El 2026-12-21 ese repositorio rehizo la historia anterior a 2019 con los
+# tickers de cada epoca (antes, el ticker posterior de cada empresa). Yahoo solo
+# tiene precios con el ticker actual, asi que para antes de 2019 se usa la
+# version fijada con la que se validaron v1.0-v4.3. El universo de hoy no cambia.
+URL_ANTES_2019 = (
+    "https://raw.githubusercontent.com/fja05680/sp500/a2430f2af0c79ddf0748e91de11bdeb1616ab5a7/"
+    "S%26P%20500%20Historical%20Components%20%26%20Changes%20(Updated).csv"
+)
+CORTE_HISTORIA = pd.Timestamp("2019-01-01")
+
 DIR = os.path.dirname(__file__)
 CACHE_COMPOSICION = os.path.join(DIR, "cache_composicion_sp500.csv")
 CACHE_PRECIOS_HIST = os.path.join(DIR, "cache_precios_hist.parquet")
@@ -80,6 +90,17 @@ def _desde_intervalos(texto):
     return pd.DataFrame(filas)
 
 
+def _con_historia_validada(df):
+    """Cambia las filas anteriores a 2019 por las de la version fijada."""
+    try:
+        vieja = pd.read_csv(io.StringIO(_descargar_texto(URL_ANTES_2019)), parse_dates=["date"])
+    except Exception as e:
+        print(f"    AVISO historia anterior a 2019 sin fijar: {type(e).__name__}")
+        return df
+    return pd.concat([vieja[vieja["date"] < CORTE_HISTORIA], df[df["date"] >= CORTE_HISTORIA]],
+                     ignore_index=True)
+
+
 def cargar_composicion():
     """Devuelve un DataFrame con columnas date, tickers (lista separada por
     comas). Cada fila es la composicion vigente desde esa fecha.
@@ -93,7 +114,7 @@ def cargar_composicion():
         ("intervalos", URL_INTERVALOS, _desde_intervalos),
     ):
         try:
-            df = parser(_descargar_texto(url))
+            df = _con_historia_validada(parser(_descargar_texto(url)))
             print(f"    Composicion historica via {nombre}: {len(df)} cambios, "
                   f"{df['date'].min().date()} a {df['date'].max().date()}")
             df.to_csv(CACHE_COMPOSICION, index=False)
@@ -302,6 +323,9 @@ def cargar_datos_historicos(inicio="2014-01-01"):
         datos = descargar_por_lotes(pedidos, inicio)
         if "SPY" not in datos:
             datos.update(descargar(["SPY"], inicio, None))
+        # el dia de hoy puede ser un precio a media sesion: no se guarda
+        hoy = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+        datos = {t: d[d.index < hoy] for t, d in datos.items()}
         panel = pd.concat(datos, names=["ticker", "fecha"])
         panel.to_parquet(CACHE_PRECIOS_HIST)
         print(f"  Cache historica guardada: {len(datos)} valores con precio")
