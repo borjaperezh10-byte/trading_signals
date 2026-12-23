@@ -1,374 +1,65 @@
 {
- "actualizado": "2026-12-22T13:07:20.832127+00:00",
- "fecha": "2026-12-22",
+ "actualizado": "2026-12-23T13:34:17.654766+00:00",
+ "fecha": "2026-12-23",
  "desfasado": false,
  "eventos": [
-  {
-   "categoria": "fed_tipos",
-   "evento": "Fed Decision in June?",
-   "slug": "fed-decision-in-june-2027",
-   "cierre": "2027-06-09T23:59:00Z",
-   "volumen_24h": 43077,
-   "liquidez": 626718,
-   "multiple": true,
-   "favorito": {
-    "opcion": "No change",
-    "prob": 60.5,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 11694,
-    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting"
-   },
-   "mas_movida": {
-    "opcion": "25 bps increase",
-    "prob": 33.5,
-    "delta_24h_pp": 7.5,
-    "volumen_24h": 17807,
-    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-june-2027-meeting"
-   },
-   "opciones": [
-    {
-     "opcion": "No change",
-     "prob": 60.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 11694,
-     "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting"
-    },
-    {
-     "opcion": "25 bps increase",
-     "prob": 33.5,
-     "delta_24h_pp": 7.5,
-     "volumen_24h": 17807,
-     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-june-2027-meeting"
-    },
-    {
-     "opcion": "25 bps decrease",
-     "prob": 4.5,
-     "delta_24h_pp": -1.0,
-     "volumen_24h": 5217,
-     "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-june-2027-meeting"
-    },
-    {
-     "opcion": "50+ bps decrease",
-     "prob": 1.8,
-     "delta_24h_pp": -0.4,
-     "volumen_24h": 4481,
-     "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-june-2027-meeting"
-    },
-    {
-     "opcion": "50+ bps increase",
-     "prob": 0.9,
-     "delta_24h_pp": -0.2,
-     "volumen_24h": 3878,
-     "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-june-2027-meeting"
-    }
-   ],
-   "shock": true,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
   {
    "categoria": "fed_tipos",
    "evento": "Fed Decision in January?",
    "slug": "fed-decision-in-january-20260729233815502",
    "cierre": "2027-01-28T04:59:00Z",
-   "volumen_24h": 613776,
-   "liquidez": 2914049,
+   "volumen_24h": 760399,
+   "liquidez": 1855529,
    "multiple": true,
    "favorito": {
     "opcion": "25 bps increase",
-    "prob": 84.5,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 67575,
+    "prob": 86.5,
+    "delta_24h_pp": 2.0,
+    "volumen_24h": 261484,
     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
    },
    "mas_movida": {
-    "opcion": "50+ bps increase",
-    "prob": 0.9,
-    "delta_24h_pp": -0.2,
-    "volumen_24h": 135510,
-    "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
+    "opcion": "25 bps increase",
+    "prob": 86.5,
+    "delta_24h_pp": 2.0,
+    "volumen_24h": 261484,
+    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
    },
    "opciones": [
     {
      "opcion": "25 bps increase",
-     "prob": 84.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 67575,
+     "prob": 86.5,
+     "delta_24h_pp": 2.0,
+     "volumen_24h": 261484,
      "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506"
     },
     {
      "opcion": "No change",
-     "prob": 14.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 254923,
+     "prob": 12.5,
+     "delta_24h_pp": -2.0,
+     "volumen_24h": 156440,
      "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-january-2027-meeting-20260729233815505"
     },
     {
      "opcion": "50+ bps increase",
-     "prob": 0.9,
-     "delta_24h_pp": -0.2,
-     "volumen_24h": 135510,
+     "prob": 0.8,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 63902,
      "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815507"
     },
     {
      "opcion": "50+ bps decrease",
-     "prob": 0.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 79849,
+     "prob": 0.4,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 135645,
      "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-january-2027-meeting-20260729233815503"
     },
     {
      "opcion": "25 bps decrease",
      "prob": 0.4,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 75919,
+     "volumen_24h": 142928,
      "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815504"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
-  {
-   "categoria": "fed_tipos",
-   "evento": "How many Fed rate cuts in 2026?",
-   "slug": "how-many-fed-rate-cuts-in-2026",
-   "cierre": "2027-01-01T04:59:00Z",
-   "volumen_24h": 52101,
-   "liquidez": 3175914,
-   "multiple": true,
-   "favorito": {
-    "opcion": "0 (0 bps)",
-    "prob": 99.7,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 8431,
-    "slug": "will-no-fed-rate-cuts-happen-in-2026"
-   },
-   "mas_movida": {
-    "opcion": "2 (50 bps)",
-    "prob": 0.1,
-    "delta_24h_pp": -0.1,
-    "volumen_24h": 0,
-    "slug": "will-2-fed-rate-cuts-happen-in-2026"
-   },
-   "opciones": [
-    {
-     "opcion": "0 (0 bps)",
-     "prob": 99.7,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 8431,
-     "slug": "will-no-fed-rate-cuts-happen-in-2026"
-    },
-    {
-     "opcion": "1 (25 bps)",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 43477,
-     "slug": "will-1-fed-rate-cut-happen-in-2026"
-    },
-    {
-     "opcion": "2 (50 bps)",
-     "prob": 0.1,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 0,
-     "slug": "will-2-fed-rate-cuts-happen-in-2026"
-    },
-    {
-     "opcion": "3 (75 bps)",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 7,
-     "slug": "will-3-fed-rate-cuts-happen-in-2026"
-    },
-    {
-     "opcion": "4 (100 bps)",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 10,
-     "slug": "will-4-fed-rate-cuts-happen-in-2026"
-    },
-    {
-     "opcion": "5 (125 bps)",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 10,
-     "slug": "will-5-fed-rate-cuts-happen-in-2026"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
-  {
-   "categoria": "fed_tipos",
-   "evento": "How many Fed rate hikes in 2027?",
-   "slug": "how-many-fed-rate-hikes-in-2027",
-   "cierre": "2028-01-01T04:59:00Z",
-   "volumen_24h": 29692,
-   "liquidez": 555115,
-   "multiple": true,
-   "favorito": {
-    "opcion": "2",
-    "prob": 38.5,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 225,
-    "slug": "will-2-fed-rate-hikes-happen-in-2027"
-   },
-   "mas_movida": {
-    "opcion": "3",
-    "prob": 20.5,
-    "delta_24h_pp": -4.0,
-    "volumen_24h": 28270,
-    "slug": "will-3-fed-rate-hikes-happen-in-2027"
-   },
-   "opciones": [
-    {
-     "opcion": "2",
-     "prob": 38.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 225,
-     "slug": "will-2-fed-rate-hikes-happen-in-2027"
-    },
-    {
-     "opcion": "1",
-     "prob": 24.5,
-     "delta_24h_pp": -3.0,
-     "volumen_24h": 1059,
-     "slug": "will-1-fed-rate-hike-happen-in-2027"
-    },
-    {
-     "opcion": "3",
-     "prob": 20.5,
-     "delta_24h_pp": -4.0,
-     "volumen_24h": 28270,
-     "slug": "will-3-fed-rate-hikes-happen-in-2027"
-    },
-    {
-     "opcion": "0",
-     "prob": 5.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 0,
-     "slug": "will-no-fed-rate-hikes-happen-in-2027"
-    },
-    {
-     "opcion": "4",
-     "prob": 2.9,
-     "delta_24h_pp": 0.1,
-     "volumen_24h": 0,
-     "slug": "will-4-fed-rate-hikes-happen-in-2027"
-    },
-    {
-     "opcion": "6",
-     "prob": 1.5,
-     "delta_24h_pp": 0.1,
-     "volumen_24h": 0,
-     "slug": "will-6-fed-rate-hikes-happen-in-2027"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  },
-  {
-   "categoria": "fed_tipos",
-   "evento": "Fed Funds Rate Hit In 2027?",
-   "slug": "what-will-fed-rate-hit-in-2027",
-   "cierre": "2028-01-01T04:59:00Z",
-   "volumen_24h": 22005,
-   "liquidez": 409630,
-   "multiple": true,
-   "favorito": {
-    "opcion": "↑ 4.5%",
-    "prob": 89.0,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 0,
-    "slug": "will-the-feds-upper-bound-reach-4pt5-or-higher-in-2027"
-   },
-   "mas_movida": {
-    "opcion": "↑ 4.75%",
-    "prob": 73.0,
-    "delta_24h_pp": 5.0,
-    "volumen_24h": 1064,
-    "slug": "will-the-feds-upper-bound-reach-4pt75-or-higher-in-2027"
-   },
-   "opciones": [
-    {
-     "opcion": "↑ 4.5%",
-     "prob": 89.0,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 0,
-     "slug": "will-the-feds-upper-bound-reach-4pt5-or-higher-in-2027"
-    },
-    {
-     "opcion": "↑ 4.75%",
-     "prob": 73.0,
-     "delta_24h_pp": 5.0,
-     "volumen_24h": 1064,
-     "slug": "will-the-feds-upper-bound-reach-4pt75-or-higher-in-2027"
-    },
-    {
-     "opcion": "↓ 4.0%",
-     "prob": 33.0,
-     "delta_24h_pp": -1.5,
-     "volumen_24h": 572,
-     "slug": "will-the-feds-upper-bound-reach-4pt0-or-lower-in-2027"
-    },
-    {
-     "opcion": "↑ 5.0%",
-     "prob": 25.0,
-     "delta_24h_pp": -1.0,
-     "volumen_24h": 15126,
-     "slug": "will-the-feds-upper-bound-reach-5pt0-or-higher-in-2027"
-    },
-    {
-     "opcion": "↑ 5.25%",
-     "prob": 19.0,
-     "delta_24h_pp": 0.5,
-     "volumen_24h": 20,
-     "slug": "will-the-feds-upper-bound-reach-5pt25-or-higher-in-2027"
-    },
-    {
-     "opcion": "↓ 3.75%",
-     "prob": 13.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 0,
-     "slug": "will-the-feds-upper-bound-reach-3pt75-or-lower-in-2027"
     }
    ],
    "shock": false,
@@ -389,58 +80,291 @@
    "evento": "Fed Decision in March?",
    "slug": "fed-decision-in-march-2027",
    "cierre": "2027-03-18T03:59:00Z",
-   "volumen_24h": 17342,
-   "liquidez": 705603,
+   "volumen_24h": 19613,
+   "liquidez": 380497,
    "multiple": true,
    "favorito": {
     "opcion": "25 bps increase",
     "prob": 60.5,
-    "delta_24h_pp": 1.0,
-    "volumen_24h": 7973,
+    "delta_24h_pp": 0.0,
+    "volumen_24h": 3252,
     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
    },
    "mas_movida": {
-    "opcion": "25 bps increase",
-    "prob": 60.5,
-    "delta_24h_pp": 1.0,
-    "volumen_24h": 7973,
-    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
+    "opcion": "No change",
+    "prob": 34.5,
+    "delta_24h_pp": -1.0,
+    "volumen_24h": 1988,
+    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-march-2027-meeting"
    },
    "opciones": [
     {
      "opcion": "25 bps increase",
      "prob": 60.5,
-     "delta_24h_pp": 1.0,
-     "volumen_24h": 7973,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 3252,
      "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting"
     },
     {
      "opcion": "No change",
-     "prob": 35.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 648,
+     "prob": 34.5,
+     "delta_24h_pp": -1.0,
+     "volumen_24h": 1988,
      "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-march-2027-meeting"
     },
     {
      "opcion": "25 bps decrease",
-     "prob": 3.3,
-     "delta_24h_pp": -0.2,
-     "volumen_24h": 1888,
+     "prob": 3.1,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 5592,
      "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-march-2027-meeting"
     },
     {
      "opcion": "50+ bps decrease",
-     "prob": 1.2,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 371,
+     "prob": 1.6,
+     "delta_24h_pp": 0.4,
+     "volumen_24h": 3602,
      "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-march-2027-meeting"
     },
     {
      "opcion": "50+ bps increase",
-     "prob": 0.7,
+     "prob": 0.8,
      "delta_24h_pp": 0.1,
-     "volumen_24h": 6462,
+     "volumen_24h": 5178,
      "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-march-2027-meeting"
+    }
+   ],
+   "shock": false,
+   "sectores_sensibles": [
+    "Financial Services",
+    "Real Estate",
+    "Utilities",
+    "Technology"
+   ],
+   "valores_cartera_afectados": [
+    "AIZ",
+    "ALL",
+    "TRV"
+   ]
+  },
+  {
+   "categoria": "fed_tipos",
+   "evento": "Fed Funds Rate Hit In 2027?",
+   "slug": "what-will-fed-rate-hit-in-2027",
+   "cierre": "2028-01-01T04:59:00Z",
+   "volumen_24h": 17456,
+   "liquidez": 203692,
+   "multiple": true,
+   "favorito": {
+    "opcion": "↑ 4.5%",
+    "prob": 89.0,
+    "delta_24h_pp": 0.0,
+    "volumen_24h": 4230,
+    "slug": "will-the-feds-upper-bound-reach-4pt5-or-higher-in-2027"
+   },
+   "mas_movida": {
+    "opcion": "↓ 4.0%",
+    "prob": 28.0,
+    "delta_24h_pp": -5.0,
+    "volumen_24h": 348,
+    "slug": "will-the-feds-upper-bound-reach-4pt0-or-lower-in-2027"
+   },
+   "opciones": [
+    {
+     "opcion": "↑ 4.5%",
+     "prob": 89.0,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 4230,
+     "slug": "will-the-feds-upper-bound-reach-4pt5-or-higher-in-2027"
+    },
+    {
+     "opcion": "↑ 4.75%",
+     "prob": 70.5,
+     "delta_24h_pp": -2.0,
+     "volumen_24h": 1095,
+     "slug": "will-the-feds-upper-bound-reach-4pt75-or-higher-in-2027"
+    },
+    {
+     "opcion": "↓ 4.0%",
+     "prob": 28.0,
+     "delta_24h_pp": -5.0,
+     "volumen_24h": 348,
+     "slug": "will-the-feds-upper-bound-reach-4pt0-or-lower-in-2027"
+    },
+    {
+     "opcion": "↑ 5.0%",
+     "prob": 24.5,
+     "delta_24h_pp": -1.0,
+     "volumen_24h": 2101,
+     "slug": "will-the-feds-upper-bound-reach-5pt0-or-higher-in-2027"
+    },
+    {
+     "opcion": "↑ 5.25%",
+     "prob": 15.0,
+     "delta_24h_pp": -4.0,
+     "volumen_24h": 718,
+     "slug": "will-the-feds-upper-bound-reach-5pt25-or-higher-in-2027"
+    },
+    {
+     "opcion": "↓ 3.75%",
+     "prob": 13.5,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 2482,
+     "slug": "will-the-feds-upper-bound-reach-3pt75-or-lower-in-2027"
+    }
+   ],
+   "shock": false,
+   "sectores_sensibles": [
+    "Financial Services",
+    "Real Estate",
+    "Utilities",
+    "Technology"
+   ],
+   "valores_cartera_afectados": [
+    "AIZ",
+    "ALL",
+    "TRV"
+   ]
+  },
+  {
+   "categoria": "inflacion_pib",
+   "evento": "Mexico Annual Inflation 2026",
+   "slug": "mexico-annual-inflation-2026",
+   "cierre": "2027-01-09T04:59:00Z",
+   "volumen_24h": 17091,
+   "liquidez": 23173,
+   "multiple": true,
+   "favorito": {
+    "opcion": "4.50% to 4.99%",
+    "prob": 78.9,
+    "delta_24h_pp": 70.9,
+    "volumen_24h": 2931,
+    "slug": "will-mexicos-2026-annual-inflation-be-between-4pt50-and-4pt99"
+   },
+   "mas_movida": {
+    "opcion": "4.50% to 4.99%",
+    "prob": 78.9,
+    "delta_24h_pp": 70.9,
+    "volumen_24h": 2931,
+    "slug": "will-mexicos-2026-annual-inflation-be-between-4pt50-and-4pt99"
+   },
+   "opciones": [
+    {
+     "opcion": "4.50% to 4.99%",
+     "prob": 78.9,
+     "delta_24h_pp": 70.9,
+     "volumen_24h": 2931,
+     "slug": "will-mexicos-2026-annual-inflation-be-between-4pt50-and-4pt99"
+    },
+    {
+     "opcion": "4.00% to 4.49%",
+     "prob": 13.0,
+     "delta_24h_pp": -58.5,
+     "volumen_24h": 7214,
+     "slug": "will-mexicos-2026-annual-inflation-be-between-4pt00-and-4pt49"
+    },
+    {
+     "opcion": "3.50% to 3.99%",
+     "prob": 2.9,
+     "delta_24h_pp": -12.8,
+     "volumen_24h": 1552,
+     "slug": "will-mexicos-2026-annual-inflation-be-between-3pt50-and-3pt99"
+    },
+    {
+     "opcion": "5.00% to 5.49%",
+     "prob": 0.9,
+     "delta_24h_pp": 0.3,
+     "volumen_24h": 1907,
+     "slug": "will-mexicos-2026-annual-inflation-be-between-5pt00-and-5pt49"
+    },
+    {
+     "opcion": "2.50% to 2.99%",
+     "prob": 0.4,
+     "delta_24h_pp": -0.2,
+     "volumen_24h": 1037,
+     "slug": "will-mexicos-2026-annual-inflation-be-between-2pt50-and-2pt99"
+    },
+    {
+     "opcion": "5.50%+",
+     "prob": 0.3,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 1246,
+     "slug": "will-mexicos-2026-annual-inflation-be-at-least-5pt50"
+    }
+   ],
+   "shock": false,
+   "sectores_sensibles": [
+    "Consumer Defensive",
+    "Consumer Cyclical",
+    "Energy",
+    "Industrials"
+   ],
+   "valores_cartera_afectados": [
+    "ABNB",
+    "APA",
+    "CVX",
+    "FDX",
+    "OXY",
+    "TGT"
+   ]
+  },
+  {
+   "categoria": "fed_tipos",
+   "evento": "Fed Decision in June?",
+   "slug": "fed-decision-in-june-2027",
+   "cierre": "2027-06-09T23:59:00Z",
+   "volumen_24h": 12989,
+   "liquidez": 403190,
+   "multiple": true,
+   "favorito": {
+    "opcion": "No change",
+    "prob": 60.5,
+    "delta_24h_pp": 0.0,
+    "volumen_24h": 3080,
+    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting"
+   },
+   "mas_movida": {
+    "opcion": "50+ bps decrease",
+    "prob": 1.4,
+    "delta_24h_pp": -0.4,
+    "volumen_24h": 1786,
+    "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-june-2027-meeting"
+   },
+   "opciones": [
+    {
+     "opcion": "No change",
+     "prob": 60.5,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 3080,
+     "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting"
+    },
+    {
+     "opcion": "25 bps increase",
+     "prob": 33.5,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 916,
+     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-june-2027-meeting"
+    },
+    {
+     "opcion": "25 bps decrease",
+     "prob": 4.5,
+     "delta_24h_pp": 0.0,
+     "volumen_24h": 5402,
+     "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-june-2027-meeting"
+    },
+    {
+     "opcion": "50+ bps decrease",
+     "prob": 1.4,
+     "delta_24h_pp": -0.4,
+     "volumen_24h": 1786,
+     "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-june-2027-meeting"
+    },
+    {
+     "opcion": "50+ bps increase",
+     "prob": 0.7,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 1805,
+     "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-june-2027-meeting"
     }
    ],
    "shock": false,
@@ -461,57 +385,57 @@
    "evento": "ECB Interest Rates: February 2027",
    "slug": "ecb-interest-rates-february-2027",
    "cierre": "2027-02-04T23:59:00Z",
-   "volumen_24h": 13654,
-   "liquidez": 175995,
+   "volumen_24h": 10494,
+   "liquidez": 102802,
    "multiple": true,
    "favorito": {
     "opcion": "No Change",
-    "prob": 93.5,
-    "delta_24h_pp": 3.0,
-    "volumen_24h": 2983,
+    "prob": 92.5,
+    "delta_24h_pp": -1.5,
+    "volumen_24h": 9742,
     "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-february-2027-meeting"
    },
    "mas_movida": {
-    "opcion": "25 bps increase",
-    "prob": 4.1,
-    "delta_24h_pp": -4.9,
-    "volumen_24h": 2730,
-    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting"
+    "opcion": "No Change",
+    "prob": 92.5,
+    "delta_24h_pp": -1.5,
+    "volumen_24h": 9742,
+    "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-february-2027-meeting"
    },
    "opciones": [
     {
      "opcion": "No Change",
-     "prob": 93.5,
-     "delta_24h_pp": 3.0,
-     "volumen_24h": 2983,
+     "prob": 92.5,
+     "delta_24h_pp": -1.5,
+     "volumen_24h": 9742,
      "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-february-2027-meeting"
     },
     {
      "opcion": "25 bps increase",
-     "prob": 4.1,
-     "delta_24h_pp": -4.9,
-     "volumen_24h": 2730,
+     "prob": 5.1,
+     "delta_24h_pp": 0.9,
+     "volumen_24h": 320,
      "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting"
     },
     {
      "opcion": "25 bps decrease",
      "prob": 0.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 2510,
+     "delta_24h_pp": 0.1,
+     "volumen_24h": 342,
      "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting"
     },
     {
      "opcion": "50+ bps decrease",
-     "prob": 0.3,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 2095,
+     "prob": 0.4,
+     "delta_24h_pp": 0.1,
+     "volumen_24h": 45,
      "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-february-2027-meeting"
     },
     {
      "opcion": "50+ bps increase",
      "prob": 0.2,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 3336,
+     "volumen_24h": 45,
      "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-50-bps-at-the-february-2027-meeting"
     }
    ],
@@ -530,68 +454,173 @@
   },
   {
    "categoria": "inflacion_pib",
-   "evento": "Argentina Annual Inflation 2026",
-   "slug": "argentina-annual-inflation-2026",
-   "cierre": "2027-01-11T04:59:00Z",
-   "volumen_24h": 13491,
-   "liquidez": 94826,
-   "multiple": true,
+   "evento": "US recession by end of 2026?",
+   "slug": "us-recession-by-end-of-2026",
+   "cierre": "2026-12-31T00:00:00Z",
+   "volumen_24h": 8258,
+   "liquidez": 123673,
+   "multiple": false,
    "favorito": {
-    "opcion": "30.0-34.9%",
-    "prob": 81.9,
-    "delta_24h_pp": -14.8,
-    "volumen_24h": 10403,
-    "slug": "will-argentinas-annual-inflation-in-2026-be-between-30-and-34pt9"
+    "opcion": "US recession by end of 2026?",
+    "prob": 1.1,
+    "delta_24h_pp": -0.1,
+    "volumen_24h": 8258,
+    "slug": "us-recession-by-end-of-2026"
    },
    "mas_movida": {
-    "opcion": "30.0-34.9%",
-    "prob": 81.9,
-    "delta_24h_pp": -14.8,
-    "volumen_24h": 10403,
-    "slug": "will-argentinas-annual-inflation-in-2026-be-between-30-and-34pt9"
+    "opcion": "US recession by end of 2026?",
+    "prob": 1.1,
+    "delta_24h_pp": -0.1,
+    "volumen_24h": 8258,
+    "slug": "us-recession-by-end-of-2026"
    },
    "opciones": [
     {
-     "opcion": "30.0-34.9%",
-     "prob": 81.9,
-     "delta_24h_pp": -14.8,
-     "volumen_24h": 10403,
-     "slug": "will-argentinas-annual-inflation-in-2026-be-between-30-and-34pt9"
-    },
-    {
-     "opcion": "25-29.9%",
-     "prob": 15.3,
-     "delta_24h_pp": 11.9,
-     "volumen_24h": 1345,
-     "slug": "will-argentinas-annual-inflation-in-2026-be-between-25-and-29pt9"
-    },
-    {
-     "opcion": "35–39.9%",
+     "opcion": "US recession by end of 2026?",
      "prob": 1.1,
+     "delta_24h_pp": -0.1,
+     "volumen_24h": 8258,
+     "slug": "us-recession-by-end-of-2026"
+    }
+   ],
+   "shock": false,
+   "sectores_sensibles": [
+    "Consumer Defensive",
+    "Consumer Cyclical",
+    "Energy",
+    "Industrials"
+   ],
+   "valores_cartera_afectados": [
+    "ABNB",
+    "APA",
+    "CVX",
+    "FDX",
+    "OXY",
+    "TGT"
+   ]
+  },
+  {
+   "categoria": "fed_tipos",
+   "evento": "NVIDIA VP Kimberly Powell announced resignation or removal by...?",
+   "slug": "nvidia-vp-kimberly-powell-announced-resignation-or-removal-byptptpt",
+   "cierre": "2027-04-01T03:59:00Z",
+   "volumen_24h": 7856,
+   "liquidez": 159465,
+   "multiple": true,
+   "favorito": {
+    "opcion": "March 31, 2027",
+    "prob": 59.0,
+    "delta_24h_pp": 0.0,
+    "volumen_24h": 0,
+    "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027"
+   },
+   "mas_movida": {
+    "opcion": "January 31, 2027",
+    "prob": 14.5,
+    "delta_24h_pp": -5.5,
+    "volumen_24h": 92,
+    "slug": "kimberly-powell-announced-resignation-or-removal-by-january-31-2027"
+   },
+   "opciones": [
+    {
+     "opcion": "March 31, 2027",
+     "prob": 59.0,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 445,
-     "slug": "will-argentinas-annual-inflation-in-2026-be-between-35-and-39pt9"
+     "volumen_24h": 0,
+     "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027"
     },
     {
-     "opcion": "45%+",
-     "prob": 0.8,
-     "delta_24h_pp": 0.4,
-     "volumen_24h": 325,
-     "slug": "will-argentinas-annual-inflation-in-2026-be-at-least-45"
+     "opcion": "January 31, 2027",
+     "prob": 14.5,
+     "delta_24h_pp": -5.5,
+     "volumen_24h": 92,
+     "slug": "kimberly-powell-announced-resignation-or-removal-by-january-31-2027"
     },
     {
-     "opcion": "<20%",
-     "prob": 0.5,
+     "opcion": "December 31, 2026",
+     "prob": 3.8,
      "delta_24h_pp": 0.0,
-     "volumen_24h": 325,
-     "slug": "will-argentinas-annual-inflation-be-less-than-20"
+     "volumen_24h": 7764,
+     "slug": "kimberly-powell-announced-resignation-or-removal-by-december-31-2026"
+    }
+   ],
+   "shock": false,
+   "sectores_sensibles": [
+    "Financial Services",
+    "Real Estate",
+    "Utilities",
+    "Technology"
+   ],
+   "valores_cartera_afectados": [
+    "AIZ",
+    "ALL",
+    "TRV"
+   ]
+  },
+  {
+   "categoria": "inflacion_pib",
+   "evento": "Core PCE YoY - November 2026",
+   "slug": "core-pce-yoy-november-2026",
+   "cierre": "2026-12-23T13:30:00Z",
+   "volumen_24h": 7737,
+   "liquidez": 48230,
+   "multiple": true,
+   "favorito": {
+    "opcion": "3.4%",
+    "prob": 100.0,
+    "delta_24h_pp": 53.4,
+    "volumen_24h": 1767,
+    "slug": "will-core-pce-yoy-be-3pt4-in-november"
+   },
+   "mas_movida": {
+    "opcion": "3.4%",
+    "prob": 100.0,
+    "delta_24h_pp": 53.4,
+    "volumen_24h": 1767,
+    "slug": "will-core-pce-yoy-be-3pt4-in-november"
+   },
+   "opciones": [
+    {
+     "opcion": "3.4%",
+     "prob": 100.0,
+     "delta_24h_pp": 53.4,
+     "volumen_24h": 1767,
+     "slug": "will-core-pce-yoy-be-3pt4-in-november"
     },
     {
-     "opcion": "20-24.9%",
+     "opcion": "≤3.0%",
      "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 325,
-     "slug": "will-argentinas-annual-inflation-in-2026-be-between-20-and-24pt9"
+     "delta_24h_pp": -1.7,
+     "volumen_24h": 768,
+     "slug": "will-core-pce-yoy-be-3pt0-or-less-in-november"
+    },
+    {
+     "opcion": "3.1%",
+     "prob": 0.1,
+     "delta_24h_pp": -0.4,
+     "volumen_24h": 793,
+     "slug": "will-core-pce-yoy-be-3pt1-in-november"
+    },
+    {
+     "opcion": "3.2%",
+     "prob": 0.1,
+     "delta_24h_pp": -2.4,
+     "volumen_24h": 1232,
+     "slug": "will-core-pce-yoy-be-3pt2-in-november"
+    },
+    {
+     "opcion": "3.3%",
+     "prob": 0.1,
+     "delta_24h_pp": -48.4,
+     "volumen_24h": 952,
+     "slug": "will-core-pce-yoy-be-3pt3-in-november"
+    },
+    {
+     "opcion": "3.5%",
+     "prob": 0.1,
+     "delta_24h_pp": -2.5,
+     "volumen_24h": 1309,
+     "slug": "will-core-pce-yoy-be-3pt5-in-november"
     }
    ],
    "shock": false,
@@ -615,386 +644,65 @@
    "evento": "Argentina Monthly Inflation - December",
    "slug": "argentina-monthly-inflation-december",
    "cierre": "2027-01-14T19:00:00Z",
-   "volumen_24h": 7655,
-   "liquidez": 21281,
+   "volumen_24h": 7252,
+   "liquidez": 21097,
    "multiple": true,
    "favorito": {
     "opcion": "1.4 to 1.6%",
-    "prob": 47.5,
-    "delta_24h_pp": 7.0,
-    "volumen_24h": 1292,
+    "prob": 42.0,
+    "delta_24h_pp": -5.5,
+    "volumen_24h": 768,
     "slug": "will-argentinas-monthly-inflation-in-december-2026-be-between-1pt4-and-1pt6"
    },
    "mas_movida": {
-    "opcion": "1.1 to 1.3%",
-    "prob": 7.7,
-    "delta_24h_pp": -11.1,
-    "volumen_24h": 0,
-    "slug": "will-argentinas-monthly-inflation-in-december-2026-be-between-1pt1-and-1pt3"
+    "opcion": "≤0.7%",
+    "prob": 1.1,
+    "delta_24h_pp": -6.1,
+    "volumen_24h": 645,
+    "slug": "will-argentinas-monthly-inflation-in-december-2026-be-less-than-or-equal-to-0pt7"
    },
    "opciones": [
     {
      "opcion": "1.4 to 1.6%",
-     "prob": 47.5,
-     "delta_24h_pp": 7.0,
-     "volumen_24h": 1292,
+     "prob": 42.0,
+     "delta_24h_pp": -5.5,
+     "volumen_24h": 768,
      "slug": "will-argentinas-monthly-inflation-in-december-2026-be-between-1pt4-and-1pt6"
     },
     {
      "opcion": "1.7 to 1.9%",
-     "prob": 38.5,
-     "delta_24h_pp": 10.0,
-     "volumen_24h": 3306,
+     "prob": 36.0,
+     "delta_24h_pp": -6.0,
+     "volumen_24h": 770,
      "slug": "will-argentinas-monthly-inflation-in-december-2026-be-between-1pt7-and-1pt9"
     },
     {
      "opcion": "1.1 to 1.3%",
-     "prob": 7.7,
-     "delta_24h_pp": -11.1,
-     "volumen_24h": 0,
+     "prob": 11.5,
+     "delta_24h_pp": 3.6,
+     "volumen_24h": 1528,
      "slug": "will-argentinas-monthly-inflation-in-december-2026-be-between-1pt1-and-1pt3"
     },
     {
-     "opcion": "≤0.7%",
-     "prob": 4.0,
-     "delta_24h_pp": -8.6,
-     "volumen_24h": 0,
-     "slug": "will-argentinas-monthly-inflation-in-december-2026-be-less-than-or-equal-to-0pt7"
-    },
-    {
      "opcion": "0.8 to 1.0%",
-     "prob": 3.5,
-     "delta_24h_pp": 0.7,
-     "volumen_24h": 0,
+     "prob": 4.0,
+     "delta_24h_pp": 1.1,
+     "volumen_24h": 707,
      "slug": "will-argentinas-monthly-inflation-in-december-2026-be-between-0pt8-and-1pt0"
     },
     {
      "opcion": "2.0 to 2.2%",
-     "prob": 3.5,
-     "delta_24h_pp": -4.5,
-     "volumen_24h": 3057,
+     "prob": 3.0,
+     "delta_24h_pp": 0.8,
+     "volumen_24h": 1426,
      "slug": "will-argentinas-monthly-inflation-in-december-2026-be-between-2pt0-and-2pt2"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Consumer Defensive",
-    "Consumer Cyclical",
-    "Energy",
-    "Industrials"
-   ],
-   "valores_cartera_afectados": [
-    "ABNB",
-    "APA",
-    "CVX",
-    "FDX",
-    "OXY",
-    "TGT"
-   ]
-  },
-  {
-   "categoria": "inflacion_pib",
-   "evento": "China Annual Inflation 2026",
-   "slug": "china-annual-inflation-2026",
-   "cierre": "2027-01-11T04:59:00Z",
-   "volumen_24h": 7453,
-   "liquidez": 59716,
-   "multiple": true,
-   "favorito": {
-    "opcion": "0.1 – 0.5%",
-    "prob": 65.2,
-    "delta_24h_pp": 3.9,
-    "volumen_24h": 2437,
-    "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5"
-   },
-   "mas_movida": {
-    "opcion": "0.6 – 1.0%",
-    "prob": 33.5,
-    "delta_24h_pp": -5.0,
-    "volumen_24h": 3052,
-    "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt6-and-1pt0"
-   },
-   "opciones": [
-    {
-     "opcion": "0.1 – 0.5%",
-     "prob": 65.2,
-     "delta_24h_pp": 3.9,
-     "volumen_24h": 2437,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5"
     },
     {
-     "opcion": "0.6 – 1.0%",
-     "prob": 33.5,
-     "delta_24h_pp": -5.0,
-     "volumen_24h": 3052,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt6-and-1pt0"
-    },
-    {
-     "opcion": "-0.4 – 0.0%",
-     "prob": 0.4,
-     "delta_24h_pp": -0.2,
-     "volumen_24h": 834,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt4-and-0pt0"
-    },
-    {
-     "opcion": "<-1.0%",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 55,
-     "slug": "will-chinas-annual-inflation-in-2026-be-less-than-1pt0"
-    },
-    {
-     "opcion": "-0.9 – -0.5%",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 55,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt9-and-0pt5"
-    },
-    {
-     "opcion": "1.1 – 1.5%",
-     "prob": 0.1,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 855,
-     "slug": "will-chinas-annual-inflation-in-2026-be-between-1pt1-and-1pt5"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Consumer Defensive",
-    "Consumer Cyclical",
-    "Energy",
-    "Industrials"
-   ],
-   "valores_cartera_afectados": [
-    "ABNB",
-    "APA",
-    "CVX",
-    "FDX",
-    "OXY",
-    "TGT"
-   ]
-  },
-  {
-   "categoria": "inflacion_pib",
-   "evento": "How high will inflation get in 2026?",
-   "slug": "how-high-will-inflation-get-in-2026",
-   "cierre": "2027-02-01T04:59:00Z",
-   "volumen_24h": 6997,
-   "liquidez": 103379,
-   "multiple": true,
-   "favorito": {
-    "opcion": "Above 4.5%",
-    "prob": 0.5,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 181,
-    "slug": "will-inflation-reach-more-than-4pt5-in-2026"
-   },
-   "mas_movida": {
-    "opcion": "Above 8%",
-    "prob": 0.5,
-    "delta_24h_pp": -0.1,
-    "volumen_24h": 0,
-    "slug": "will-inflation-reach-more-than-8-in-2026-897-311"
-   },
-   "opciones": [
-    {
-     "opcion": "Above 4.5%",
-     "prob": 0.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 181,
-     "slug": "will-inflation-reach-more-than-4pt5-in-2026"
-    },
-    {
-     "opcion": "Above 8%",
-     "prob": 0.5,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 0,
-     "slug": "will-inflation-reach-more-than-8-in-2026-897-311"
-    },
-    {
-     "opcion": "Above 10%",
-     "prob": 0.5,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 0,
-     "slug": "will-inflation-reach-more-than-10-in-2026-741"
-    },
-    {
-     "opcion": "Above 6%",
-     "prob": 0.4,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 0,
-     "slug": "will-inflation-reach-more-than-6-in-2026-978-634"
-    },
-    {
-     "opcion": "Above 5%",
-     "prob": 0.1,
-     "delta_24h_pp": -0.1,
-     "volumen_24h": 6816,
-     "slug": "will-inflation-reach-more-than-5-in-2026-282-763"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Consumer Defensive",
-    "Consumer Cyclical",
-    "Energy",
-    "Industrials"
-   ],
-   "valores_cartera_afectados": [
-    "ABNB",
-    "APA",
-    "CVX",
-    "FDX",
-    "OXY",
-    "TGT"
-   ]
-  },
-  {
-   "categoria": "inflacion_pib",
-   "evento": "Core CPI MoM - December 2026",
-   "slug": "core-cpi-mom-december-2026",
-   "cierre": "2027-01-13T03:59:00Z",
-   "volumen_24h": 6815,
-   "liquidez": 22337,
-   "multiple": true,
-   "favorito": {
-    "opcion": "0.2%",
-    "prob": 42.0,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 1890,
-    "slug": "will-december-2026-core-cpi-mom-be-0pt2"
-   },
-   "mas_movida": {
-    "opcion": "≤0.0%",
-    "prob": 8.5,
-    "delta_24h_pp": -1.5,
-    "volumen_24h": 310,
-    "slug": "will-december-2026-core-cpi-mom-be-0pt0-or-lower"
-   },
-   "opciones": [
-    {
-     "opcion": "0.2%",
-     "prob": 42.0,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 1890,
-     "slug": "will-december-2026-core-cpi-mom-be-0pt2"
-    },
-    {
-     "opcion": "0.1%",
-     "prob": 24.5,
-     "delta_24h_pp": -1.0,
-     "volumen_24h": 2658,
-     "slug": "will-december-2026-core-cpi-mom-be-0pt1"
-    },
-    {
-     "opcion": "0.3%",
-     "prob": 21.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 1160,
-     "slug": "will-december-2026-core-cpi-mom-be-0pt3"
-    },
-    {
-     "opcion": "≤0.0%",
-     "prob": 8.5,
-     "delta_24h_pp": -1.5,
-     "volumen_24h": 310,
-     "slug": "will-december-2026-core-cpi-mom-be-0pt0-or-lower"
-    },
-    {
-     "opcion": "0.4%",
-     "prob": 1.8,
-     "delta_24h_pp": -1.1,
-     "volumen_24h": 287,
-     "slug": "will-december-2026-core-cpi-mom-be-0pt4"
-    },
-    {
-     "opcion": "0.6%+",
-     "prob": 0.8,
-     "delta_24h_pp": -0.7,
-     "volumen_24h": 257,
-     "slug": "will-december-2026-core-cpi-mom-be-0pt6-or-higher"
-    }
-   ],
-   "shock": false,
-   "sectores_sensibles": [
-    "Consumer Defensive",
-    "Consumer Cyclical",
-    "Energy",
-    "Industrials"
-   ],
-   "valores_cartera_afectados": [
-    "ABNB",
-    "APA",
-    "CVX",
-    "FDX",
-    "OXY",
-    "TGT"
-   ]
-  },
-  {
-   "categoria": "inflacion_pib",
-   "evento": "South Korea Annual Inflation 2026",
-   "slug": "south-korea-annual-inflation-2026",
-   "cierre": "2027-01-01T04:59:00Z",
-   "volumen_24h": 6460,
-   "liquidez": 26943,
-   "multiple": true,
-   "favorito": {
-    "opcion": "2.7% to 2.9%",
-    "prob": 66.0,
-    "delta_24h_pp": 18.8,
-    "volumen_24h": 2330,
-    "slug": "will-south-koreas-2026-annual-inflation-be-between-2pt7-and-2pt9"
-   },
-   "mas_movida": {
-    "opcion": "2.4% to 2.6%",
-    "prob": 19.1,
-    "delta_24h_pp": -28.2,
-    "volumen_24h": 3027,
-    "slug": "will-south-koreas-2026-annual-inflation-be-between-2pt4-and-2pt6"
-   },
-   "opciones": [
-    {
-     "opcion": "2.7% to 2.9%",
-     "prob": 66.0,
-     "delta_24h_pp": 18.8,
-     "volumen_24h": 2330,
-     "slug": "will-south-koreas-2026-annual-inflation-be-between-2pt7-and-2pt9"
-    },
-    {
-     "opcion": "2.4% to 2.6%",
-     "prob": 19.1,
-     "delta_24h_pp": -28.2,
-     "volumen_24h": 3027,
-     "slug": "will-south-koreas-2026-annual-inflation-be-between-2pt4-and-2pt6"
-    },
-    {
-     "opcion": "3.0%+",
-     "prob": 6.8,
-     "delta_24h_pp": 1.4,
-     "volumen_24h": 215,
-     "slug": "will-south-koreas-2026-annual-inflation-be-at-least-3pt0"
-    },
-    {
-     "opcion": "2.1% to 2.3%",
-     "prob": 1.8,
-     "delta_24h_pp": 0.9,
-     "volumen_24h": 223,
-     "slug": "will-south-koreas-2026-annual-inflation-be-between-2pt1-and-2pt3"
-    },
-    {
-     "opcion": "1.8% to 2.0%",
-     "prob": 1.4,
-     "delta_24h_pp": -0.9,
-     "volumen_24h": 215,
-     "slug": "will-south-koreas-2026-annual-inflation-be-between-1pt8-and-2pt0"
-    },
-    {
-     "opcion": "<1.5%",
-     "prob": 0.2,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 220,
-     "slug": "will-south-koreas-2026-annual-inflation-be-less-than-1pt5"
+     "opcion": "≤0.7%",
+     "prob": 1.1,
+     "delta_24h_pp": -6.1,
+     "volumen_24h": 645,
+     "slug": "will-argentinas-monthly-inflation-in-december-2026-be-less-than-or-equal-to-0pt7"
     }
    ],
    "shock": false,
@@ -1014,223 +722,109 @@
    ]
   }
  ],
- "shocks": [
-  {
-   "categoria": "fed_tipos",
-   "evento": "Fed Decision in June?",
-   "slug": "fed-decision-in-june-2027",
-   "cierre": "2027-06-09T23:59:00Z",
-   "volumen_24h": 43077,
-   "liquidez": 626718,
-   "multiple": true,
-   "favorito": {
-    "opcion": "No change",
-    "prob": 60.5,
-    "delta_24h_pp": 0.0,
-    "volumen_24h": 11694,
-    "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting"
-   },
-   "mas_movida": {
-    "opcion": "25 bps increase",
-    "prob": 33.5,
-    "delta_24h_pp": 7.5,
-    "volumen_24h": 17807,
-    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-june-2027-meeting"
-   },
-   "opciones": [
-    {
-     "opcion": "No change",
-     "prob": 60.5,
-     "delta_24h_pp": 0.0,
-     "volumen_24h": 11694,
-     "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting"
-    },
-    {
-     "opcion": "25 bps increase",
-     "prob": 33.5,
-     "delta_24h_pp": 7.5,
-     "volumen_24h": 17807,
-     "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-june-2027-meeting"
-    },
-    {
-     "opcion": "25 bps decrease",
-     "prob": 4.5,
-     "delta_24h_pp": -1.0,
-     "volumen_24h": 5217,
-     "slug": "will-the-fed-decrease-interest-rates-by-25-bps-after-the-june-2027-meeting"
-    },
-    {
-     "opcion": "50+ bps decrease",
-     "prob": 1.8,
-     "delta_24h_pp": -0.4,
-     "volumen_24h": 4481,
-     "slug": "will-the-fed-decrease-interest-rates-by-50-bps-after-the-june-2027-meeting"
-    },
-    {
-     "opcion": "50+ bps increase",
-     "prob": 0.9,
-     "delta_24h_pp": -0.2,
-     "volumen_24h": 3878,
-     "slug": "will-the-fed-increase-interest-rates-by-50-bps-after-the-june-2027-meeting"
-    }
-   ],
-   "shock": true,
-   "sectores_sensibles": [
-    "Financial Services",
-    "Real Estate",
-    "Utilities",
-    "Technology"
-   ],
-   "valores_cartera_afectados": [
-    "AIZ",
-    "ALL",
-    "TRV"
-   ]
-  }
- ],
+ "shocks": [],
  "nota": "Solo contexto (fuente en sombra, peso 0). Shock = 5 puntos o mas en 24 h con 25.000 USD o mas negociados.",
  "hoy": [
   {
-   "id": "fed-decision-in-june-2027",
-   "pregunta": "Fed Decision in June? — No change",
-   "prob": 0.605,
-   "cambio": 0.075,
-   "volumen_24h": 43077,
-   "cierre": "2027-06-09T23:59:00Z",
-   "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting",
-   "categoria": "fed_tipos"
-  },
-  {
    "id": "fed-decision-in-january-20260729233815502",
    "pregunta": "Fed Decision in January? — 25 bps increase",
-   "prob": 0.845,
-   "cambio": -0.002,
-   "volumen_24h": 613776,
+   "prob": 0.865,
+   "cambio": 0.02,
+   "volumen_24h": 760399,
    "cierre": "2027-01-28T04:59:00Z",
    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-january-2027-meeting-20260729233815506",
-   "categoria": "fed_tipos"
-  },
-  {
-   "id": "how-many-fed-rate-cuts-in-2026",
-   "pregunta": "How many Fed rate cuts in 2026? — 0 (0 bps)",
-   "prob": 0.997,
-   "cambio": -0.001,
-   "volumen_24h": 52101,
-   "cierre": "2027-01-01T04:59:00Z",
-   "slug": "will-no-fed-rate-cuts-happen-in-2026",
-   "categoria": "fed_tipos"
-  },
-  {
-   "id": "how-many-fed-rate-hikes-in-2027",
-   "pregunta": "How many Fed rate hikes in 2027? — 2",
-   "prob": 0.385,
-   "cambio": -0.04,
-   "volumen_24h": 29692,
-   "cierre": "2028-01-01T04:59:00Z",
-   "slug": "will-2-fed-rate-hikes-happen-in-2027",
-   "categoria": "fed_tipos"
-  },
-  {
-   "id": "what-will-fed-rate-hit-in-2027",
-   "pregunta": "Fed Funds Rate Hit In 2027? — ↑ 4.5%",
-   "prob": 0.89,
-   "cambio": 0.05,
-   "volumen_24h": 22005,
-   "cierre": "2028-01-01T04:59:00Z",
-   "slug": "will-the-feds-upper-bound-reach-4pt5-or-higher-in-2027",
    "categoria": "fed_tipos"
   },
   {
    "id": "fed-decision-in-march-2027",
    "pregunta": "Fed Decision in March? — 25 bps increase",
    "prob": 0.605,
-   "cambio": 0.01,
-   "volumen_24h": 17342,
+   "cambio": -0.01,
+   "volumen_24h": 19613,
    "cierre": "2027-03-18T03:59:00Z",
    "slug": "will-the-fed-increase-interest-rates-by-25-bps-after-the-march-2027-meeting",
    "categoria": "fed_tipos"
   },
   {
+   "id": "what-will-fed-rate-hit-in-2027",
+   "pregunta": "Fed Funds Rate Hit In 2027? — ↑ 4.5%",
+   "prob": 0.89,
+   "cambio": -0.05,
+   "volumen_24h": 17456,
+   "cierre": "2028-01-01T04:59:00Z",
+   "slug": "will-the-feds-upper-bound-reach-4pt5-or-higher-in-2027",
+   "categoria": "fed_tipos"
+  },
+  {
+   "id": "mexico-annual-inflation-2026",
+   "pregunta": "Mexico Annual Inflation 2026 — 4.50% to 4.99%",
+   "prob": 0.789,
+   "cambio": 0.709,
+   "volumen_24h": 17091,
+   "cierre": "2027-01-09T04:59:00Z",
+   "slug": "will-mexicos-2026-annual-inflation-be-between-4pt50-and-4pt99",
+   "categoria": "inflacion_pib"
+  },
+  {
+   "id": "fed-decision-in-june-2027",
+   "pregunta": "Fed Decision in June? — No change",
+   "prob": 0.605,
+   "cambio": -0.004,
+   "volumen_24h": 12989,
+   "cierre": "2027-06-09T23:59:00Z",
+   "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting",
+   "categoria": "fed_tipos"
+  },
+  {
    "id": "ecb-interest-rates-february-2027",
    "pregunta": "ECB Interest Rates: February 2027 — No Change",
-   "prob": 0.935,
-   "cambio": -0.049,
-   "volumen_24h": 13654,
+   "prob": 0.925,
+   "cambio": -0.015,
+   "volumen_24h": 10494,
    "cierre": "2027-02-04T23:59:00Z",
    "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-february-2027-meeting",
    "categoria": "fed_tipos"
   },
   {
-   "id": "argentina-annual-inflation-2026",
-   "pregunta": "Argentina Annual Inflation 2026 — 30.0-34.9%",
-   "prob": 0.819,
-   "cambio": -0.148,
-   "volumen_24h": 13491,
-   "cierre": "2027-01-11T04:59:00Z",
-   "slug": "will-argentinas-annual-inflation-in-2026-be-between-30-and-34pt9",
+   "id": "us-recession-by-end-of-2026",
+   "pregunta": "US recession by end of 2026?",
+   "prob": 0.011,
+   "cambio": -0.001,
+   "volumen_24h": 8258,
+   "cierre": "2026-12-31T00:00:00Z",
+   "slug": "us-recession-by-end-of-2026",
+   "categoria": "inflacion_pib"
+  },
+  {
+   "id": "nvidia-vp-kimberly-powell-announced-resignation-or-removal-byptptpt",
+   "pregunta": "NVIDIA VP Kimberly Powell announced resignation or removal by...? — March 31, 2027",
+   "prob": 0.59,
+   "cambio": -0.055,
+   "volumen_24h": 7856,
+   "cierre": "2027-04-01T03:59:00Z",
+   "slug": "kimberly-powell-announced-resignation-or-removal-by-march-31-2027",
+   "categoria": "fed_tipos"
+  },
+  {
+   "id": "core-pce-yoy-november-2026",
+   "pregunta": "Core PCE YoY - November 2026 — 3.4%",
+   "prob": 1.0,
+   "cambio": 0.534,
+   "volumen_24h": 7737,
+   "cierre": "2026-12-23T13:30:00Z",
+   "slug": "will-core-pce-yoy-be-3pt4-in-november",
    "categoria": "inflacion_pib"
   },
   {
    "id": "argentina-monthly-inflation-december",
    "pregunta": "Argentina Monthly Inflation - December — 1.4 to 1.6%",
-   "prob": 0.475,
-   "cambio": -0.111,
-   "volumen_24h": 7655,
+   "prob": 0.42,
+   "cambio": -0.061,
+   "volumen_24h": 7252,
    "cierre": "2027-01-14T19:00:00Z",
    "slug": "will-argentinas-monthly-inflation-in-december-2026-be-between-1pt4-and-1pt6",
    "categoria": "inflacion_pib"
-  },
-  {
-   "id": "china-annual-inflation-2026",
-   "pregunta": "China Annual Inflation 2026 — 0.1 – 0.5%",
-   "prob": 0.652,
-   "cambio": -0.05,
-   "volumen_24h": 7453,
-   "cierre": "2027-01-11T04:59:00Z",
-   "slug": "will-chinas-annual-inflation-in-2026-be-between-0pt1-and-0pt5",
-   "categoria": "inflacion_pib"
-  },
-  {
-   "id": "how-high-will-inflation-get-in-2026",
-   "pregunta": "How high will inflation get in 2026? — Above 4.5%",
-   "prob": 0.005,
-   "cambio": -0.001,
-   "volumen_24h": 6997,
-   "cierre": "2027-02-01T04:59:00Z",
-   "slug": "will-inflation-reach-more-than-4pt5-in-2026",
-   "categoria": "inflacion_pib"
-  },
-  {
-   "id": "core-cpi-mom-december-2026",
-   "pregunta": "Core CPI MoM - December 2026 — 0.2%",
-   "prob": 0.42,
-   "cambio": -0.015,
-   "volumen_24h": 6815,
-   "cierre": "2027-01-13T03:59:00Z",
-   "slug": "will-december-2026-core-cpi-mom-be-0pt2",
-   "categoria": "inflacion_pib"
-  },
-  {
-   "id": "south-korea-annual-inflation-2026",
-   "pregunta": "South Korea Annual Inflation 2026 — 2.7% to 2.9%",
-   "prob": 0.66,
-   "cambio": -0.282,
-   "volumen_24h": 6460,
-   "cierre": "2027-01-01T04:59:00Z",
-   "slug": "will-south-koreas-2026-annual-inflation-be-between-2pt7-and-2pt9",
-   "categoria": "inflacion_pib"
   }
  ],
- "saltos": [
-  {
-   "id": "fed-decision-in-june-2027",
-   "pregunta": "Fed Decision in June? — No change",
-   "prob": 0.605,
-   "cambio": 0.075,
-   "volumen_24h": 43077,
-   "cierre": "2027-06-09T23:59:00Z",
-   "slug": "will-there-be-no-change-in-fed-interest-rates-after-the-june-2027-meeting",
-   "categoria": "fed_tipos"
-  }
- ]
+ "saltos": []
 }

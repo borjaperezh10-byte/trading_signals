@@ -89,11 +89,16 @@ jobs:
         continue-on-error: true
         env:
           PYTHONUNBUFFERED: "1"
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python aspirantes.py
       - name: Estado del mercado (cabecera de la web)
         if: steps.toca.outputs.correr == 'si'
         working-directory: engine
         continue-on-error: true
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python regimen_mercado.py
       - name: Radar Polymarket (sombra)
         if: always() && steps.toca.outputs.correr == 'si'

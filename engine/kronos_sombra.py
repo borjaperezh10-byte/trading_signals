@@ -28,6 +28,7 @@ from universo_historico import cargar_composicion, normalizar
 DIR = os.path.dirname(os.path.abspath(__file__))
 RUTA = os.path.join(DIR, "..", "public", "data", "kronos_sombra.json")
 LOOKBACK, HORIZONTE, LOTE = 400, 20, 32
+MAX_POR_EJECUCION = 2   # unos 40 min por sesion; el workflow se corta a los 150
 MIN_PREDICCIONES = 400   # menos que esto no es un dia valido: no se guarda
 
 
@@ -41,6 +42,44 @@ def sesion_completa(crudo):
     completas = pd.concat([crudo[c].notna().mean(axis=1) for c in ("Open", "High", "Low", "Close")],
                           axis=1).min(axis=1) >= 0.9
     return crudo.loc[:completas[completas].index[-1]]
+
+
+def sesiones_pendientes(indice, hechas):
+    """La ultima sesion y las anteriores sin prediccion, entre las diez
+    ultimas y nunca antes de la primera guardada."""
+    primera = min(hechas) if hechas else str(indice[-1].date())
+    faltan = [d for d in indice[-10:] if str(d.date()) >= primera and str(d.date()) not in hechas]
+    return faltan[-MAX_POR_EJECUCION:][::-1]
+
+
+def predecir(predictor, crudo, miembros):
+    dia = crudo.index[-1]
+    futuro = pd.Series(pd.bdate_range(dia + pd.Timedelta(days=1), periods=HORIZONTE))
+    dfs, tks = [], []
+    for t in miembros:
+        try:
+            df = pd.DataFrame({c.lower(): crudo[c][t] for c in
+                               ("Open", "High", "Low", "Close", "Volume")}).dropna()
+        except KeyError:
+            continue
+        if len(df) < LOOKBACK or df.index[-1] != dia:
+            continue
+        df = df.iloc[-LOOKBACK:].copy()
+        df["amount"] = df["close"] * df["volume"]
+        dfs.append(df)
+        tks.append(t)
+    pred = {}
+    for i in range(0, len(dfs), LOTE):
+        lote = dfs[i:i + LOTE]
+        res = predictor.predict_batch(
+            df_list=[d.reset_index(drop=True) for d in lote],
+            x_timestamp_list=[pd.Series(d.index) for d in lote],
+            y_timestamp_list=[futuro] * len(lote),
+            pred_len=HORIZONTE, T=1.0, top_p=0.9, sample_count=1, verbose=False)
+        for t, d, r in zip(tks[i:i + LOTE], lote, res):
+            pred[t] = round(float(r["close"].iloc[-1] / d["close"].iloc[-1] - 1), 5)
+        print(f"  prediccion {min(i + LOTE, len(dfs))}/{len(dfs)}")
+    return pred
 
 
 def main():
@@ -83,39 +122,23 @@ def main():
                                        "n": int(len(real))}
             print(f"  {f}: IC {ic:.3f}")
 
-    # 2) Predicciones de hoy
-    if str(hoy.date()) not in estado["predicciones"]:
+    # 2) Predicciones de la ultima sesion y de las que quedaron sin hacer porque
+    #    Yahoo tardo en dar el cierre. Cada una usa solo velas hasta su fecha.
+    pendientes = sesiones_pendientes(cierres.index, estado["predicciones"])
+    if pendientes:
         tokenizer = KronosTokenizer.from_pretrained("NeoQuasar/Kronos-Tokenizer-base")
         model = Kronos.from_pretrained("NeoQuasar/Kronos-small")
         predictor = KronosPredictor(model, tokenizer, device="cpu", max_context=512)
-        futuro = pd.Series(pd.bdate_range(hoy + pd.Timedelta(days=1), periods=HORIZONTE))
-        dfs, tks = [], []
-        for t in miembros:
-            try:
-                df = pd.DataFrame({c.lower(): crudo[c][t] for c in
-                                   ("Open", "High", "Low", "Close", "Volume")}).dropna()
-            except KeyError:
-                continue
-            if len(df) < LOOKBACK or df.index[-1] != hoy:
-                continue
-            df = df.iloc[-LOOKBACK:].copy()
-            df["amount"] = df["close"] * df["volume"]
-            dfs.append(df)
-            tks.append(t)
-        pred = {}
-        for i in range(0, len(dfs), LOTE):
-            lote = dfs[i:i + LOTE]
-            res = predictor.predict_batch(
-                df_list=[d.reset_index(drop=True) for d in lote],
-                x_timestamp_list=[pd.Series(d.index) for d in lote],
-                y_timestamp_list=[futuro] * len(lote),
-                pred_len=HORIZONTE, T=1.0, top_p=0.9, sample_count=1, verbose=False)
-            for t, d, r in zip(tks[i:i + LOTE], lote, res):
-                pred[t] = round(float(r["close"].iloc[-1] / d["close"].iloc[-1] - 1), 5)
-            print(f"  prediccion {min(i + LOTE, len(dfs))}/{len(dfs)}")
-        if len(pred) < MIN_PREDICCIONES:
-            raise SystemExit(f"Solo {len(pred)} predicciones para {hoy.date()}: no se guarda el dia")
-        estado["predicciones"][str(hoy.date())] = pred
+        for dia in pendientes:
+            print(f"Sesion {dia.date()}")
+            pred = predecir(predictor, crudo.loc[:dia], miembros)
+            if len(pred) >= MIN_PREDICCIONES:
+                estado["predicciones"][str(dia.date())] = pred
+            elif dia == hoy:
+                raise SystemExit(f"Solo {len(pred)} predicciones para {dia.date()}: no se guarda el dia")
+            else:
+                print(f"  solo {len(pred)} predicciones: no se guarda")
+        estado["predicciones"] = dict(sorted(estado["predicciones"].items()))
 
     ev = pd.DataFrame(estado["evaluacion"]).T
     estado["resumen"] = {

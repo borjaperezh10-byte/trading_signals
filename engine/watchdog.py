@@ -19,6 +19,9 @@ Barreras:
   4. Caida desde la compra de mas del 65 % que encaje con un split: bloquea.
   5. Cobertura: si una fuente activa tiene nota en menos del 60 % de los
      valores (p. ej. la SEC no respondio), el ranking no vale: bloquea.
+  6. Ultima sesion completa: SPY, la cartera y los candidatos deben tener
+     cierre ese mismo dia, y al menos el 95 % de los valores (caso del
+     22-dic-2026: Yahoo solo tenia el cierre de un valor).
 """
 import json
 import math
@@ -36,6 +39,7 @@ RATIOS_SPLIT = [2, 3, 4, 5, 8, 10, 15, 20, 25, 30, 50, 0.5, 1 / 3, 0.25, 0.2, 0.
 DIVERGENCIA_MAX = 0.035
 SALTO_MAX = 0.35
 COBERTURA_MIN = 0.60
+CIERRES_MIN = 0.95
 # Yahoo tarda horas en publicar el cierre definitivo (a la 01:00-02:20 UTC aun
 # falta): el proceso diario no se lanza hasta que la sesion lleva 8 h cerrada.
 ESPERA_CIERRE_H = 8
@@ -102,12 +106,16 @@ def precios_alpaca(tickers, cab, sesion=None):
 
 def _cierres_alpaca(tickers, cab, sesion, feed):
     out = {}
+    # El plan gratuito rechaza (403) el SIP si el rango toca los ultimos 15
+    # minutos, y un "end" sin hora vale por el dia entero: se da la hora exacta.
+    fin = min(pd.Timestamp(sesion, tz="UTC") + pd.Timedelta(days=1),
+              pd.Timestamp.now(tz="UTC") - pd.Timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for i in range(0, len(tickers), 50):
         lote = [_sim(t) for t in tickers[i:i + 50]]
         token = None
         while True:
             params = {"symbols": ",".join(lote), "timeframe": "1Day", "start": sesion,
-                      "end": str((pd.Timestamp(sesion) + pd.Timedelta(days=1)).date()),
+                      "end": fin,
                       "feed": feed, "adjustment": "raw", "limit": 1000}
             if token:
                 params["page_token"] = token
@@ -198,12 +206,23 @@ def integridad(ruta_estado, cierres, fecha):
     return criticos, avisos
 
 
-def validar(cierres, candidatos, entradas, ruta_estado=None, cobertura=None):
+def validar(cierres, candidatos, entradas, ruta_estado=None, cobertura=None, de_alpaca=0):
     """cierres: DataFrame diario de Yahoo (columnas = tickers).
     candidatos: valores que se van a comprar, mantener o vender.
     entradas: {ticker: precio de compra guardado}.
-    cobertura: {fuente activa: fraccion de valores con nota}."""
+    cobertura: {fuente activa: fraccion de valores con nota}.
+    de_alpaca: cierres de la ultima sesion que Yahoo no tenia (cierres_respaldo)."""
     criticos, avisos = [], []
+    ultima = cierres.iloc[-1]
+    con_cierre = float(ultima.notna().mean())
+    if con_cierre < CIERRES_MIN:
+        criticos.append(f"Solo el {100 * con_cierre:.0f}% de los valores tiene cierre de la ultima sesion "
+                        f"(minimo {100 * CIERRES_MIN:.0f}%).")
+    sin_cierre = [t for t in sorted(set(candidatos) | {"SPY"}) if pd.isna(ultima.get(t))]
+    if sin_cierre:
+        criticos.append(f"Sin cierre de la ultima sesion: {', '.join(sin_cierre)}.")
+    if de_alpaca:
+        avisos.append(f"{de_alpaca} cierres de la ultima sesion son de Alpaca porque Yahoo aun no los tenia.")
     for f, c in (cobertura or {}).items():
         if c < COBERTURA_MIN:
             criticos.append(f"Fuente {f}: solo el {100 * c:.0f}% de los valores tiene nota "
