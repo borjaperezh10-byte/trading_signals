@@ -126,5 +126,9 @@ Para no esperar a junio de 2027 de brazos cruzados, sin tocar la v4.3:
   v4.3 no han cambiado.
 - El cortafuegos bloquea también si una fuente activa cubre menos del 60 % de
   los valores.
+- Yahoo puede tardar más de 16 horas en dar el cierre (23-dic-2026). La última
+  sesión se completa con el cierre oficial de Alpaca (`cierres_respaldo.py`), y
+  el cortafuegos bloquea si falta el de SPY, la cartera, un candidato o más del
+  5 % de los valores. *Kronos* no usa Alpaca: recupera después esas sesiones.
 - *Versiones* se ejecuta además lunes y jueves para que GitHub no borre las
   cachés, y no publica si faltan las empresas que dejaron de cotizar.
