@@ -106,12 +106,16 @@ def precios_alpaca(tickers, cab, sesion=None):
 
 def _cierres_alpaca(tickers, cab, sesion, feed):
     out = {}
+    # El plan gratuito rechaza (403) el SIP si el rango toca los ultimos 15
+    # minutos, y un "end" sin hora vale por el dia entero: se da la hora exacta.
+    fin = min(pd.Timestamp(sesion, tz="UTC") + pd.Timedelta(days=1),
+              pd.Timestamp.now(tz="UTC") - pd.Timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for i in range(0, len(tickers), 50):
         lote = [_sim(t) for t in tickers[i:i + 50]]
         token = None
         while True:
             params = {"symbols": ",".join(lote), "timeframe": "1Day", "start": sesion,
-                      "end": str((pd.Timestamp(sesion) + pd.Timedelta(days=1)).date()),
+                      "end": fin,
                       "feed": feed, "adjustment": "raw", "limit": 1000}
             if token:
                 params["page_token"] = token

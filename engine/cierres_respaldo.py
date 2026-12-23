@@ -9,10 +9,22 @@ Alpaca, y solo si el cierre de la sesion anterior coincide en las dos fuentes
 decide el cortafuegos).
 """
 import pandas as pd
+import requests
 
 import watchdog
 
 TOLERANCIA = 0.035
+
+
+def _cierres(tickers, cab, sesion):
+    """Por lotes: si Alpaca rechaza uno, los demas siguen sirviendo."""
+    out = {}
+    for i in range(0, len(tickers), 50):
+        try:
+            out.update(watchdog._cierres_alpaca(tickers[i:i + 50], cab, sesion, "sip"))
+        except requests.HTTPError as e:
+            print(f"  Alpaca rechaza un lote del {sesion}: {e.response.status_code} {e.response.text[:200]}")
+    return out
 
 
 def completar(cierres):
@@ -31,8 +43,8 @@ def completar(cierres):
         faltan = [t for t in cierres.columns if pd.isna(hoy.get(t)) and pd.notna(cierres.at[anterior, t])]
         if not faltan:
             return cierres, 0
-        nuevos = watchdog._cierres_alpaca(faltan, cab, sesion, "sip")
-        antes = watchdog._cierres_alpaca(sorted(nuevos), cab, str(anterior.date()), "sip") if nuevos else {}
+        nuevos = _cierres(faltan, cab, sesion)
+        antes = _cierres(sorted(nuevos), cab, str(anterior.date())) if nuevos else {}
     except Exception as e:
         print(f"  Respaldo de cierres no disponible: {type(e).__name__}")
         return cierres, 0
