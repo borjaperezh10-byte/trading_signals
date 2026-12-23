@@ -1,19 +1,19 @@
 {
- "actualizado": "2026-12-22T09:11:12.504365+00:00",
- "datos_hasta": "2026-12-21",
+ "actualizado": "2026-12-23T03:00:02.094384+00:00",
+ "datos_hasta": "2026-12-22",
  "fuente": "Correo diario de Zumitow",
  "peso": 0,
  "llamadas_registradas": 39,
  "resumen": {
   "5": {
-   "n": 20,
+   "n": 21,
    "aciertos": 8,
-   "acierto_pct": 40.0,
-   "p_binomial": 0.8684,
-   "exceso_firmado_medio_pct": -0.49,
-   "t": -0.41,
+   "acierto_pct": 38.1,
+   "p_binomial": 0.9054,
+   "exceso_firmado_medio_pct": -0.84,
+   "t": -0.71,
    "alcistas": 9,
-   "bajistas": 11
+   "bajistas": 12
   },
   "20": {
    "n": 0
@@ -196,14 +196,14 @@
   },
   "Tech": {
    "5": {
-    "n": 5,
+    "n": 6,
     "aciertos": 2,
-    "acierto_pct": 40.0,
-    "p_binomial": 0.8125,
-    "exceso_firmado_medio_pct": -2.53,
-    "t": -1.03,
+    "acierto_pct": 33.3,
+    "p_binomial": 0.8906,
+    "exceso_firmado_medio_pct": -3.42,
+    "t": -1.56,
     "alcistas": 2,
-    "bajistas": 3
+    "bajistas": 4
    },
    "20": {
     "n": 0
@@ -400,7 +400,12 @@
    "titular": "Te voy a **********",
    "correo": "2026-12-11T08:01:32Z",
    "url": "https://zumitow.beehiiv.com/p/te-voy-a",
-   "entrada": "2026-12-11"
+   "entrada": "2026-12-11",
+   "r5": 0.1019,
+   "x5": 0.0788,
+   "acierto5": false,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "LRCX",
@@ -695,7 +700,7 @@
    "titular": "El escaparate",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n",
-   "entrada": null
+   "entrada": "2026-12-22"
   },
   {
    "ticker": "NVDA",
@@ -704,7 +709,7 @@
    "titular": "El centro y el internet",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n",
-   "entrada": null
+   "entrada": "2026-12-22"
   },
   {
    "ticker": "KBE",
@@ -713,7 +718,7 @@
    "titular": "Al cajón",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n",
-   "entrada": null
+   "entrada": "2026-12-22"
   },
   {
    "ticker": "MSTR",
@@ -722,7 +727,7 @@
    "titular": "Unas soluciones",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n",
-   "entrada": null
+   "entrada": "2026-12-22"
   }
  ]
 }
