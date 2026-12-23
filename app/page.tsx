@@ -16,6 +16,7 @@ import {
   IconoInicio, IconoCartera, IconoSenales, IconoCalendario, IconoHistorial, IconoRayo,
 } from "./iconos";
 import type { Resultados } from "../lib/tipos";
+import { esHabil } from "../lib/bolsa";
 
 const r = datos as unknown as Resultados;
 
@@ -31,7 +32,7 @@ const clase = (n: number) => (n >= 0 ? "positivo" : "negativo");
 
 /* ------------------------------------------------------------------ */
 /*  Estado de la bolsa de Nueva York (abierta / cerrada), según la     */
-/*  hora de Nueva York. No tiene en cuenta festivos.                   */
+/*  hora de Nueva York, con festivos.                                  */
 /* ------------------------------------------------------------------ */
 
 function useBolsaAbierta(): boolean | null {
@@ -39,9 +40,8 @@ function useBolsaAbierta(): boolean | null {
   useEffect(() => {
     const calcular = () => {
       const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
-      const dia = ny.getDay();
       const min = ny.getHours() * 60 + ny.getMinutes();
-      setAbierta(dia >= 1 && dia <= 5 && min >= 570 && min < 960);
+      setAbierta(esHabil(ny) && min >= 570 && min < 960);
     };
     calcular();
     const t = setInterval(calcular, 60000);
@@ -165,7 +165,7 @@ function Pagina() {
       <footer className="pie">
         <p>
           Actualizado el {new Date(r.generado).toLocaleString("es-ES")}. El motor se ejecuta
-          de lunes a viernes a las 22:30, tras el cierre del mercado americano.
+          solo de martes a sábado por la mañana, con el cierre de la sesión anterior.
         </p>
         <p style={{ marginTop: 10 }}>
           Herramienta de uso personal. No es asesoramiento financiero. Los resultados históricos

@@ -3,6 +3,7 @@
 import { Termino as T } from "./glosario";
 import { useState } from "react";
 import alp from "../public/data/alpaca_paper.json";
+import { esHabil } from "../lib/bolsa";
 import {
   datosMF as mf, DetalleSenal, MiniCalendario, Activo, PastillaSenal, sector, eur, cls,
   filasCompletas, type Fila,
@@ -30,8 +31,7 @@ function habilesHasta(f: Date) {
   let n = 0;
   while (d < f) {
     d.setDate(d.getDate() + 1);
-    const w = d.getDay();
-    if (w !== 0 && w !== 6 && d <= f) n++;
+    if (esHabil(d) && d <= f) n++;
   }
   return n;
 }
@@ -40,7 +40,7 @@ function habilesHasta(f: Date) {
 function proximoRebalanceo() {
   const h = new Date();
   const f = new Date(h.getFullYear(), h.getMonth() + 1, 1, 12);
-  while (f.getDay() === 0 || f.getDay() === 6) f.setDate(f.getDate() + 1);
+  while (!esHabil(f)) f.setDate(f.getDate() + 1);
   return f;
 }
 
