@@ -250,7 +250,8 @@ def main():
     sectores = {f["ticker"]: f.get("sector", "Desconocido") for f in filas}
     tickers = sorted(sectores)
     crudo = yf.download(tickers + ["SPY"], period="420d", auto_adjust=True, progress=False, threads=True)
-    cierres = crudo["Close"].dropna(how="all")
+    import cierres_respaldo
+    cierres, _ = cierres_respaldo.completar(crudo["Close"].dropna(how="all"))
     fecha = cierres.index[-1]
     if str(fecha.date()) != ranking["fecha_datos"]:
         print(f"Precios de {fecha.date()} y ranking de {ranking['fecha_datos']}: no cuadran, no se actualiza.")

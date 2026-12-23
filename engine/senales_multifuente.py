@@ -149,7 +149,8 @@ def main():
 
     crudo = yf.download(miembros + ["SPY"], period="420d", auto_adjust=True,
                         progress=False, threads=True)
-    cierres = crudo["Close"].dropna(how="all")
+    import cierres_respaldo
+    cierres, de_alpaca = cierres_respaldo.completar(crudo["Close"].dropna(how="all"))
     if "Volume" in crudo:
         L.VOLUMENES = crudo["Volume"]
     cierres = cierres.loc[:, cierres.notna().sum() > 260]
@@ -193,7 +194,7 @@ def main():
             entradas[o["ticker"]] = float(o["precio"])
     candidatos = sorted(set(top) | set(combinada.sort_values(ascending=False).index[:20]) | set(actuales))
     cobertura = {f: float(notas[f].notna().mean()) for f in L.PESOS}
-    salud = watchdog.validar(cierres, candidatos, entradas, RUTA, cobertura)
+    salud = watchdog.validar(cierres, candidatos, entradas, RUTA, cobertura, de_alpaca)
     if not salud["ok"]:
         print("Cortafuegos BLOQUEADO: no se actualiza la cartera, ni el registro, ni Alpaca.")
         sys.exit(3)
@@ -305,8 +306,10 @@ def main():
         "ranking": detalle,
         "precios_posiciones": {t: round(float(px[t]), 4) for t in estado["posiciones"] if pd.notna(px.get(t, np.nan))},
     })
+    # allow_nan=False: un NaN no es JSON valido y rompe la web; mejor fallar sin escribir
+    texto = json.dumps(estado, indent=1, ensure_ascii=False, default=str, allow_nan=False)
     with open(RUTA, "w") as f:
-        json.dump(estado, f, indent=1, ensure_ascii=False, default=str)
+        f.write(texto)
     print(f"Equity {equity:.2f} EUR | guardado {RUTA}")
     guardar_ranking_completo(combinada, notas, sectores, estado, w, cfg, proximos, fecha)
     registrar_senales(top30[:10], combinada, cierres, fecha)

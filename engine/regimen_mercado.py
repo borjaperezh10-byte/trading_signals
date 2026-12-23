@@ -32,6 +32,8 @@ def main():
     # sin ajustar por dividendos: es el precio que se ve en cualquier grafico
     d = yf.download(["SPY"], period="420d", auto_adjust=False, progress=False)["Close"]["SPY"]
     d.index = pd.to_datetime(d.index).tz_localize(None)
+    import cierres_respaldo
+    d = cierres_respaldo.completar(d.dropna().to_frame("SPY"))[0]["SPY"]
     try:
         regimen = calcular(d, fecha)
     except ValueError as e:
