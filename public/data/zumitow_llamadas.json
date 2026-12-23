@@ -347,6 +347,38 @@
    "titular": "Unas soluciones",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n"
+  },
+  {
+   "ticker": "AVGO",
+   "direccion": -1,
+   "seccion": "Análisis",
+   "titular": "Antes de lo que se piensa",
+   "correo": "2026-12-23T08:01:55Z",
+   "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa"
+  },
+  {
+   "ticker": "NVDA",
+   "direccion": -1,
+   "seccion": "Tech",
+   "titular": "A recuperarlo todo",
+   "correo": "2026-12-23T08:01:55Z",
+   "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa"
+  },
+  {
+   "ticker": "NKE",
+   "direccion": 0,
+   "seccion": "Retail",
+   "titular": "Títeres sin cabeza",
+   "correo": "2026-12-23T08:01:55Z",
+   "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa"
+  },
+  {
+   "ticker": "CRCL",
+   "direccion": 1,
+   "seccion": "Cryptoland",
+   "titular": "Por el trading",
+   "correo": "2026-12-23T08:01:55Z",
+   "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa"
   }
  ]
 }
