@@ -1,19 +1,19 @@
 {
- "actualizado": "2026-12-23T08:55:12.380026+00:00",
- "datos_hasta": "2026-12-22",
+ "actualizado": "2026-12-24T02:58:40.631015+00:00",
+ "datos_hasta": "2026-12-23",
  "fuente": "Correo diario de Zumitow",
  "peso": 0,
  "llamadas_registradas": 43,
  "resumen": {
   "5": {
-   "n": 21,
-   "aciertos": 8,
-   "acierto_pct": 38.1,
-   "p_binomial": 0.9054,
-   "exceso_firmado_medio_pct": -0.84,
-   "t": -0.71,
+   "n": 26,
+   "aciertos": 11,
+   "acierto_pct": 42.3,
+   "p_binomial": 0.8365,
+   "exceso_firmado_medio_pct": -0.49,
+   "t": -0.46,
    "alcistas": 9,
-   "bajistas": 12
+   "bajistas": 17
   },
   "20": {
    "n": 0
@@ -26,7 +26,14 @@
  "por_seccion": {
   "Aerolíneas": {
    "5": {
-    "n": 0
+    "n": 1,
+    "aciertos": 1,
+    "acierto_pct": 100.0,
+    "p_binomial": 0.5,
+    "exceso_firmado_medio_pct": 3.83,
+    "t": null,
+    "alcistas": 0,
+    "bajistas": 1
    },
    "20": {
     "n": 0
@@ -37,14 +44,14 @@
   },
   "Análisis": {
    "5": {
-    "n": 4,
-    "aciertos": 1,
-    "acierto_pct": 25.0,
-    "p_binomial": 0.9375,
-    "exceso_firmado_medio_pct": -1.44,
-    "t": -0.64,
+    "n": 6,
+    "aciertos": 2,
+    "acierto_pct": 33.3,
+    "p_binomial": 0.8906,
+    "exceso_firmado_medio_pct": -1.25,
+    "t": -0.66,
     "alcistas": 2,
-    "bajistas": 2
+    "bajistas": 4
    },
    "20": {
     "n": 0
@@ -55,7 +62,14 @@
   },
   "Análisis/Macro": {
    "5": {
-    "n": 0
+    "n": 1,
+    "aciertos": 0,
+    "acierto_pct": 0.0,
+    "p_binomial": 1.0,
+    "exceso_firmado_medio_pct": -4.53,
+    "t": null,
+    "alcistas": 0,
+    "bajistas": 1
    },
    "20": {
     "n": 0
@@ -196,14 +210,14 @@
   },
   "Tech": {
    "5": {
-    "n": 6,
-    "aciertos": 2,
-    "acierto_pct": 33.3,
-    "p_binomial": 0.8906,
-    "exceso_firmado_medio_pct": -3.42,
-    "t": -1.56,
+    "n": 7,
+    "aciertos": 3,
+    "acierto_pct": 42.9,
+    "p_binomial": 0.7734,
+    "exceso_firmado_medio_pct": -1.86,
+    "t": -0.77,
     "alcistas": 2,
-    "bajistas": 4
+    "bajistas": 5
    },
    "20": {
     "n": 0
@@ -569,7 +583,9 @@
    "correo": "2026-12-16T08:02:57Z",
    "url": "https://zumitow.beehiiv.com/p/sequ-simos",
    "entrada": "2026-12-16",
-   "r5": null,
+   "r5": 0.0566,
+   "x5": 0.0,
+   "acierto5": false,
    "r20": null,
    "r60": null
   },
@@ -580,7 +596,12 @@
    "titular": "Lío en el aire",
    "correo": "2026-12-16T08:02:57Z",
    "url": "https://zumitow.beehiiv.com/p/sequ-simos",
-   "entrada": "2026-12-16"
+   "entrada": "2026-12-16",
+   "r5": 0.0184,
+   "x5": -0.0383,
+   "acierto5": true,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "MU",
@@ -590,7 +611,9 @@
    "correo": "2026-12-16T08:02:57Z",
    "url": "https://zumitow.beehiiv.com/p/sequ-simos",
    "entrada": "2026-12-16",
-   "r5": null,
+   "r5": -0.0184,
+   "x5": -0.075,
+   "acierto5": true,
    "r20": null,
    "r60": null
   },
@@ -602,7 +625,9 @@
    "correo": "2026-12-17T08:05:44Z",
    "url": "https://zumitow.beehiiv.com/p/lo-tienen-claro",
    "entrada": "2026-12-17",
-   "r5": null,
+   "r5": 0.0453,
+   "x5": 0.0,
+   "acierto5": false,
    "r20": null,
    "r60": null
   },
@@ -614,7 +639,9 @@
    "correo": "2026-12-17T08:05:44Z",
    "url": "https://zumitow.beehiiv.com/p/lo-tienen-claro",
    "entrada": "2026-12-17",
-   "r5": null,
+   "r5": 0.0059,
+   "x5": -0.0393,
+   "acierto5": true,
    "r20": null,
    "r60": null
   },
@@ -697,7 +724,10 @@
    "titular": "El escaparate",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n",
-   "entrada": "2026-12-22"
+   "entrada": "2026-12-22",
+   "r5": null,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "NVDA",
@@ -706,7 +736,10 @@
    "titular": "El centro y el internet",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n",
-   "entrada": "2026-12-22"
+   "entrada": "2026-12-22",
+   "r5": null,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "KBE",
@@ -715,7 +748,10 @@
    "titular": "Al cajón",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n",
-   "entrada": "2026-12-22"
+   "entrada": "2026-12-22",
+   "r5": null,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "MSTR",
@@ -724,7 +760,10 @@
    "titular": "Unas soluciones",
    "correo": "2026-12-22T08:02:10Z",
    "url": "https://zumitow.beehiiv.com/p/al-caj-n",
-   "entrada": "2026-12-22"
+   "entrada": "2026-12-22",
+   "r5": null,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "AVGO",
@@ -733,7 +772,10 @@
    "titular": "Antes de lo que se piensa",
    "correo": "2026-12-23T08:01:55Z",
    "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa",
-   "entrada": null
+   "entrada": "2026-12-23",
+   "r5": null,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "NVDA",
@@ -742,7 +784,10 @@
    "titular": "A recuperarlo todo",
    "correo": "2026-12-23T08:01:55Z",
    "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa",
-   "entrada": null
+   "entrada": "2026-12-23",
+   "r5": null,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "NKE",
@@ -751,7 +796,10 @@
    "titular": "Títeres sin cabeza",
    "correo": "2026-12-23T08:01:55Z",
    "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa",
-   "entrada": null
+   "entrada": "2026-12-23",
+   "r5": null,
+   "r20": null,
+   "r60": null
   },
   {
    "ticker": "CRCL",
@@ -760,7 +808,7 @@
    "titular": "Por el trading",
    "correo": "2026-12-23T08:01:55Z",
    "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa",
-   "entrada": null
+   "entrada": "2026-12-23"
   }
  ]
 }
