@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-23T13:33:27.893816+00:00",
- "datos_hasta": "2026-12-22",
- "ultima_sesion_cerrada": "2026-12-22",
+ "actualizado": "2026-12-24T07:29:16.391178+00:00",
+ "datos_hasta": "2026-12-23",
+ "ultima_sesion_cerrada": "2026-12-23",
  "bolsa_abierta": false,
  "ok": true,
- "revisados": 22,
- "contrastados_alpaca": 22,
+ "revisados": 21,
+ "contrastados_alpaca": 21,
  "criticos": [],
  "avisos": [
-  "503 cierres de la ultima sesion son de Alpaca porque Yahoo aun no los tenia.",
+  "1 cierres de la ultima sesion son de Alpaca porque Yahoo aun no los tenia.",
   "Efectivo negativo en la cartera fantasma (-7.50 EUR): las comisiones se pagaron sin colchon; el proximo rebalanceo deja margen."
  ]
 }

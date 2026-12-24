@@ -809,6 +809,96 @@
    "precio": 52.37,
    "spy": 728.7,
    "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 1,
+   "ticker": "APA",
+   "nota": 0.647,
+   "precio": 41.57,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 2,
+   "ticker": "EOG",
+   "nota": 0.554,
+   "precio": 146.37,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 3,
+   "ticker": "TGT",
+   "nota": 0.551,
+   "precio": 160.39,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 4,
+   "ticker": "CVX",
+   "nota": 0.518,
+   "precio": 208.5,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 5,
+   "ticker": "ALL",
+   "nota": 0.516,
+   "precio": 260.9,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 6,
+   "ticker": "VTRS",
+   "nota": 0.472,
+   "precio": 19.52,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 7,
+   "ticker": "OKTA",
+   "nota": 0.465,
+   "precio": 231.07,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 8,
+   "ticker": "TRV",
+   "nota": 0.435,
+   "precio": 383.15,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 9,
+   "ticker": "OXY",
+   "nota": 0.423,
+   "precio": 51.93,
+   "spy": 734.44,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-23",
+   "puesto": 10,
+   "ticker": "COP",
+   "nota": 0.42,
+   "precio": 135.37,
+   "spy": 734.44,
+   "resultado": {}
   }
  ],
  "resumen": {
@@ -824,7 +914,7 @@
    "n": 0
   }
  },
- "actualizado": "2026-12-23T13:33:34.688890+00:00",
+ "actualizado": "2026-12-24T07:29:20.578833+00:00",
  "deciles": {},
  "lotes": [
   {
