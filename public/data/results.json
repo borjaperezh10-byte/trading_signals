@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-24T07:29:44.051501+00:00",
-  "fecha_datos": "2026-12-23",
+  "generado": "2026-12-25T02:53:02.984992+00:00",
+  "fecha_datos": "2026-12-24",
   "es_demo": false,
   "regimen": {
-    "alcista": false,
-    "spy": 734.44,
-    "sma200": 736.72,
-    "distancia_pct": -0.31
+    "alcista": true,
+    "spy": 740.23,
+    "sma200": 737.04,
+    "distancia_pct": 0.43
   },
   "senales": [],
   "parametros_pullback": {
