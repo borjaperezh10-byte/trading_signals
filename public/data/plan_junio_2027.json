@@ -107,14 +107,14 @@
    "texto": "Lotes sellados: 2, 0 con la huella rota; último cortafuegos: OK"
   },
   "fidelidad": {
-   "valor": 0.05,
+   "valor": 0.06,
    "ok": true,
-   "texto": "Diferencia de pesos fantasma/Alpaca: 0,05 % (límite 0,5 %)"
+   "texto": "Diferencia de pesos fantasma/Alpaca: 0,06 % (límite 0,5 %)"
   },
   "rentabilidad": {
    "ok": null,
-   "sesiones": 13,
-   "texto": "Modelo -4,0 % frente a SPY +1,8 % desde 2026-12-07 (provisional: menos de 20 sesiones)"
+   "sesiones": 14,
+   "texto": "Modelo -3,5 % frente a SPY +2,6 % desde 2026-12-07 (provisional: menos de 20 sesiones)"
   },
   "caida": {
    "ok": null,
@@ -125,5 +125,5 @@
    "texto": "Top 10 frente al SPY a 20 sesiones: sin datos todavía; frente a los 10 peores: sin datos todavía"
   }
  },
- "estado_actualizado": "2026-12-24T07:30:22.341045+00:00"
+ "estado_actualizado": "2026-12-25T02:53:39.784204+00:00"
 }

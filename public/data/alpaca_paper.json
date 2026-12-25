@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-24T07:30:21.531975+00:00",
+ "actualizado": "2026-12-25T02:53:38.934591+00:00",
  "solo_paper": true,
- "equity_usd": 99824.88,
+ "equity_usd": 99850.69,
  "cash_usd": 95024.47,
  "gestionados": [
   "ABNB",
@@ -19,62 +19,62 @@
   {
    "ticker": "ABNB",
    "acciones": 1.743667,
-   "valor_usd": 319.980331,
-   "pyg_usd": -6.608498
+   "valor_usd": 322.578395,
+   "pyg_usd": -4.010434
   },
   {
    "ticker": "AIZ",
    "acciones": 2.108884,
-   "valor_usd": 640.636782,
-   "pyg_usd": -24.463054
+   "valor_usd": 644.074262,
+   "pyg_usd": -21.025574
   },
   {
    "ticker": "ALL",
    "acciones": 1.922828,
-   "valor_usd": 503.973219,
-   "pyg_usd": -6.845267
+   "valor_usd": 508.145756,
+   "pyg_usd": -2.67273
   },
   {
    "ticker": "APA",
    "acciones": 7.427868,
-   "valor_usd": 308.627915,
-   "pyg_usd": -23.590523
+   "valor_usd": 309.452409,
+   "pyg_usd": -22.766029
   },
   {
    "ticker": "CVX",
    "acciones": 2.71011,
-   "valor_usd": 564.814025,
-   "pyg_usd": -11.116373
+   "valor_usd": 569.38842,
+   "pyg_usd": -6.541978
   },
   {
    "ticker": "FDX",
    "acciones": 1.647253,
-   "valor_usd": 509.725968,
-   "pyg_usd": 2.289681
+   "valor_usd": 513.284035,
+   "pyg_usd": 5.847748
   },
   {
    "ticker": "OXY",
    "acciones": 7.85074,
-   "valor_usd": 406.825347,
-   "pyg_usd": -19.079834
+   "valor_usd": 413.105939,
+   "pyg_usd": -12.799242
   },
   {
    "ticker": "TGT",
    "acciones": 2.43634,
-   "valor_usd": 391.203114,
-   "pyg_usd": -30.528614
+   "valor_usd": 384.636447,
+   "pyg_usd": -37.095281
   },
   {
    "ticker": "TRV",
    "acciones": 1.749588,
-   "valor_usd": 670.354642,
-   "pyg_usd": -40.800392
+   "valor_usd": 675.305976,
+   "pyg_usd": -35.849058
   },
   {
    "ticker": "VTRS",
    "acciones": 24.808754,
-   "valor_usd": 484.266878,
-   "pyg_usd": -14.350996
+   "valor_usd": 486.251578,
+   "pyg_usd": -12.366296
   }
  ],
  "ordenes_hoy": [],
@@ -122,6 +122,10 @@
   {
    "fecha": "2026-12-23",
    "valor_gestionado_usd": 4800.41
+  },
+  {
+   "fecha": "2026-12-24",
+   "valor_gestionado_usd": 4826.22
   }
  ]
 }
