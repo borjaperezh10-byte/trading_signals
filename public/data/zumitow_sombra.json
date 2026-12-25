@@ -1,18 +1,18 @@
 {
- "actualizado": "2026-12-24T02:58:40.631015+00:00",
- "datos_hasta": "2026-12-23",
+ "actualizado": "2026-12-25T02:51:11.603065+00:00",
+ "datos_hasta": "2026-12-24",
  "fuente": "Correo diario de Zumitow",
  "peso": 0,
  "llamadas_registradas": 43,
  "resumen": {
   "5": {
-   "n": 26,
-   "aciertos": 11,
-   "acierto_pct": 42.3,
-   "p_binomial": 0.8365,
-   "exceso_firmado_medio_pct": -0.49,
-   "t": -0.46,
-   "alcistas": 9,
+   "n": 29,
+   "aciertos": 12,
+   "acierto_pct": 41.4,
+   "p_binomial": 0.8675,
+   "exceso_firmado_medio_pct": -0.54,
+   "t": -0.56,
+   "alcistas": 12,
    "bajistas": 17
   },
   "20": {
@@ -44,13 +44,13 @@
   },
   "Análisis": {
    "5": {
-    "n": 6,
-    "aciertos": 2,
-    "acierto_pct": 33.3,
-    "p_binomial": 0.8906,
-    "exceso_firmado_medio_pct": -1.25,
-    "t": -0.66,
-    "alcistas": 2,
+    "n": 7,
+    "aciertos": 3,
+    "acierto_pct": 42.9,
+    "p_binomial": 0.7734,
+    "exceso_firmado_medio_pct": -0.61,
+    "t": -0.35,
+    "alcistas": 3,
     "bajistas": 4
    },
    "20": {
@@ -170,7 +170,14 @@
   },
   "Private Equity": {
    "5": {
-    "n": 0
+    "n": 2,
+    "aciertos": 0,
+    "acierto_pct": 0.0,
+    "p_binomial": 1.0,
+    "exceso_firmado_medio_pct": -3.13,
+    "t": -104.33,
+    "alcistas": 2,
+    "bajistas": 0
    },
    "20": {
     "n": 0
@@ -653,7 +660,9 @@
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero",
    "entrada": "2026-12-18",
-   "r5": null,
+   "r5": 0.0324,
+   "x5": 0.0,
+   "acierto5": true,
    "r20": null,
    "r60": null
   },
@@ -665,7 +674,9 @@
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero",
    "entrada": "2026-12-18",
-   "r5": null,
+   "r5": 0.0015,
+   "x5": -0.031,
+   "acierto5": false,
    "r20": null,
    "r60": null
   },
@@ -677,7 +688,9 @@
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero",
    "entrada": "2026-12-18",
-   "r5": null,
+   "r5": 0.0008,
+   "x5": -0.0316,
+   "acierto5": false,
    "r20": null,
    "r60": null
   },
@@ -689,7 +702,9 @@
    "correo": "2026-12-18T08:01:31Z",
    "url": "https://zumitow.beehiiv.com/p/va-a-entrar-dinero",
    "entrada": "2026-12-18",
-   "r5": null,
+   "r5": 0.0309,
+   "x5": -0.0016,
+   "acierto5": null,
    "r20": null,
    "r60": null
   },
@@ -808,7 +823,10 @@
    "titular": "Por el trading",
    "correo": "2026-12-23T08:01:55Z",
    "url": "https://zumitow.beehiiv.com/p/antes-de-lo-que-se-piensa",
-   "entrada": "2026-12-23"
+   "entrada": "2026-12-23",
+   "r5": null,
+   "r20": null,
+   "r60": null
   }
  ]
 }
