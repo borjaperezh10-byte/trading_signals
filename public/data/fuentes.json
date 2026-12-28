@@ -640,6 +640,16 @@
    "aporta": "Favorece las empresas que reducen su número de acciones (recompran) y penaliza las que lo aumentan (amplían capital o pagan mucho en acciones). Se calcula con la variación a 12 meses de las acciones en circulación que la empresa declara a la SEC, en la fecha en que lo presenta.",
    "motivo": "Anomalía publicada (Daniel y Titman 2006; Pontiff y Woodgate 2008) y replicada en Open Source Asset Pricing. Chen y Welch (2026) la sitúan entre las pocas que siguen dando algo en acciones grandes después de 2005, aunque poco tras ajustar por selección, y MSCI (2025) ve que las empresas que diluyen poco baten a las que diluyen mucho en EE. UU. Datos gratis de la SEC. No está en calidad ni en valoración. Cálculo diario en sombra desde el 18-dic-2026 (emision_neta_sombra.json): ajusta splits, suma clases de acciones, descarta cambios de más del 50 % sin split y contrasta con las acciones medias diluidas; IC a 20 y 60 sesiones.",
    "origen": "búsqueda semanal 2026-12-14"
+  },
+  {
+   "nombre": "Cambios de texto en los informes anuales («Lazy Prices», SEC 10-K)",
+   "url": "https://www.nber.org/papers/w25084",
+   "tipo": "Señal",
+   "estado": "descartada",
+   "peso": "0 %",
+   "aporta": "Penalizaría a las empresas que cambian mucho la redacción de su informe anual de un año a otro y favorecería a las que apenas lo cambian. Datos gratis de la SEC con fecha de presentación.",
+   "motivo": "Publicada (Cohen, Malloy y Nguyen 2020), pero no funciona en acciones grandes: un estudio de 2026 en el JFQA (datos 1996-2017) solo ve el efecto en pequeñas, y una réplica independiente con el S&P 100 (2009-2026, sin revisar) da un alfa anual de -0,9 %, no significativo. Se reabriría solo con evidencia nueva en acciones grandes.",
+   "origen": "búsqueda semanal 2026-12-28"
   }
  ]
 }
