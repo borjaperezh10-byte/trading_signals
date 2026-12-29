@@ -1,19 +1,19 @@
 {
- "actualizado": "2026-12-26T02:42:04.804825+00:00",
- "datos_hasta": "2026-12-24",
+ "actualizado": "2026-12-29T04:30:42.100953+00:00",
+ "datos_hasta": "2026-12-28",
  "fuente": "Correo diario de Zumitow",
  "peso": 0,
  "llamadas_registradas": 43,
  "resumen": {
   "5": {
-   "n": 29,
-   "aciertos": 12,
-   "acierto_pct": 41.4,
-   "p_binomial": 0.8675,
-   "exceso_firmado_medio_pct": -0.54,
-   "t": -0.56,
+   "n": 28,
+   "aciertos": 11,
+   "acierto_pct": 39.3,
+   "p_binomial": 0.9075,
+   "exceso_firmado_medio_pct": -0.89,
+   "t": -0.96,
    "alcistas": 12,
-   "bajistas": 17
+   "bajistas": 16
   },
   "20": {
    "n": 0
@@ -152,14 +152,14 @@
   },
   "Pharma": {
    "5": {
-    "n": 2,
-    "aciertos": 2,
+    "n": 1,
+    "aciertos": 1,
     "acierto_pct": 100.0,
-    "p_binomial": 0.25,
-    "exceso_firmado_medio_pct": 5.95,
-    "t": 1.74,
+    "p_binomial": 0.5,
+    "exceso_firmado_medio_pct": 2.53,
+    "t": null,
     "alcistas": 0,
-    "bajistas": 2
+    "bajistas": 1
    },
    "20": {
     "n": 0
@@ -309,12 +309,7 @@
    "titular": "Se viene frenazo",
    "correo": "2026-12-09T08:02:46Z",
    "url": "https://zumitow.beehiiv.com/p/el-dip-no-es-sexy",
-   "entrada": "2026-12-09",
-   "r5": -0.1403,
-   "x5": -0.0937,
-   "acierto5": true,
-   "r20": null,
-   "r60": null
+   "entrada": "2026-12-09"
   },
   {
    "ticker": "BLK",
@@ -716,7 +711,9 @@
    "correo": "2026-12-20T14:30:56Z",
    "url": "https://zumitow.beehiiv.com/p/es-un-insider",
    "entrada": "2026-12-21",
-   "r5": null,
+   "r5": -0.002,
+   "x5": -0.0119,
+   "acierto5": null,
    "r20": null,
    "r60": null
   },
@@ -728,7 +725,9 @@
    "correo": "2026-12-21T08:01:53Z",
    "url": "https://zumitow.beehiiv.com/p/por-los-tuyos",
    "entrada": "2026-12-21",
-   "r5": null,
+   "r5": -0.0103,
+   "x5": -0.0202,
+   "acierto5": null,
    "r20": null,
    "r60": null
   },
