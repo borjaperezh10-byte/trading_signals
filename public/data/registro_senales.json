@@ -607,7 +607,13 @@
    "nota": 0.557,
    "precio": 141.44,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 4.91,
+     "spy": 1.54,
+     "extra": 3.38
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -616,7 +622,13 @@
    "nota": 0.532,
    "precio": 200.57,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 6.3,
+     "spy": 1.54,
+     "extra": 4.76
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -625,7 +637,13 @@
    "nota": 0.518,
    "precio": 50.14,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 5.82,
+     "spy": 1.54,
+     "extra": 4.29
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -634,7 +652,13 @@
    "nota": 0.512,
    "precio": 806.37,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -7.45,
+     "spy": 1.54,
+     "extra": -8.99
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -643,7 +667,13 @@
    "nota": 0.509,
    "precio": 166.83,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -2.79,
+     "spy": 1.54,
+     "extra": -4.33
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -652,7 +682,13 @@
    "nota": 0.489,
    "precio": 256.24,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 2.93,
+     "spy": 1.54,
+     "extra": 1.39
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -661,7 +697,13 @@
    "nota": 0.463,
    "precio": 19.74,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -1.82,
+     "spy": 1.54,
+     "extra": -3.36
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -670,7 +712,13 @@
    "nota": 0.445,
    "precio": 184.37,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": -1.05,
+     "spy": 1.54,
+     "extra": -2.59
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -679,7 +727,13 @@
    "nota": 0.427,
    "precio": 380.27,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 1.68,
+     "spy": 1.54,
+     "extra": 0.14
+    }
+   }
   },
   {
    "fecha": "2026-12-18",
@@ -688,7 +742,13 @@
    "nota": 0.417,
    "precio": 129.81,
    "spy": 727.39,
-   "resultado": {}
+   "resultado": {
+    "5": {
+     "accion": 6.02,
+     "spy": 1.54,
+     "extra": 4.49
+    }
+   }
   },
   {
    "fecha": "2026-12-21",
@@ -1049,13 +1109,103 @@
    "precio": 52.54,
    "spy": 740.23,
    "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 1,
+   "ticker": "APA",
+   "nota": 0.648,
+   "precio": 42.4,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 2,
+   "ticker": "EOG",
+   "nota": 0.555,
+   "precio": 148.39,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 3,
+   "ticker": "TGT",
+   "nota": 0.552,
+   "precio": 162.17,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 4,
+   "ticker": "ALL",
+   "nota": 0.527,
+   "precio": 263.74,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 5,
+   "ticker": "CVX",
+   "nota": 0.516,
+   "precio": 213.21,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 6,
+   "ticker": "VTRS",
+   "nota": 0.47,
+   "precio": 19.38,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 7,
+   "ticker": "OKTA",
+   "nota": 0.463,
+   "precio": 230.97,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 8,
+   "ticker": "TRV",
+   "nota": 0.439,
+   "precio": 386.66,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 9,
+   "ticker": "COP",
+   "nota": 0.431,
+   "precio": 137.63,
+   "spy": 738.58,
+   "resultado": {}
+  },
+  {
+   "fecha": "2026-12-28",
+   "puesto": 10,
+   "ticker": "BBY",
+   "nota": 0.43,
+   "precio": 94.98,
+   "spy": 738.58,
+   "resultado": {}
   }
  ],
  "resumen": {
   "5": {
-   "n": 40,
-   "extra_medio": -3.02,
-   "baten_spy_pct": 17.5
+   "n": 50,
+   "extra_medio": -2.43,
+   "baten_spy_pct": 26.0
   },
   "20": {
    "n": 0
@@ -1064,7 +1214,7 @@
    "n": 0
   }
  },
- "actualizado": "2026-12-25T02:52:36.114663+00:00",
+ "actualizado": "2026-12-29T08:37:38.342152+00:00",
  "deciles": {},
  "lotes": [
   {
@@ -2075,10 +2225,529 @@
     }
    ],
    "sha256": "2b9580a96ad5afc86b7c5ae8576a55759d107220011f50fa89a53bc891bd8208"
+  },
+  {
+   "id": "2026-12-28_v4.3",
+   "fecha_senal": "2026-12-28",
+   "modelo_version": "4.3",
+   "spy_base": 738.58,
+   "senales": [
+    {
+     "ticker": "APA",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 1,
+     "en_cartera": true,
+     "peso_objetivo": 0.0657,
+     "nota": 0.6483,
+     "fuentes": {
+      "tendencia": 0.964,
+      "calidad": 0.2949,
+      "resultados": 0.3876,
+      "valoracion": 0.9466
+     },
+     "precio_base": 42.4,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "EOG",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 2,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.5551,
+     "fuentes": {
+      "tendencia": 0.88,
+      "calidad": 0.447,
+      "resultados": 0.1807,
+      "valoracion": 0.7129
+     },
+     "precio_base": 148.39,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "TGT",
+     "sector": "Consumer Defensive",
+     "cubo": "top10",
+     "puesto": 3,
+     "en_cartera": true,
+     "peso_objetivo": 0.0819,
+     "nota": 0.5518,
+     "fuentes": {
+      "tendencia": 0.988,
+      "calidad": -0.09,
+      "resultados": 0.8862,
+      "valoracion": 0.423
+     },
+     "precio_base": 162.17,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "ALL",
+     "sector": "Financial Services",
+     "cubo": "top10",
+     "puesto": 4,
+     "en_cartera": true,
+     "peso_objetivo": 0.1101,
+     "nota": 0.5273,
+     "fuentes": {
+      "tendencia": 0.74,
+      "calidad": -0.4641,
+      "resultados": 0.9184,
+      "valoracion": 0.915
+     },
+     "precio_base": 263.74,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "CVX",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 5,
+     "en_cartera": true,
+     "peso_objetivo": 0.1066,
+     "nota": 0.5161,
+     "fuentes": {
+      "tendencia": 0.928,
+      "calidad": 0.5983,
+      "resultados": 0.5139,
+      "valoracion": 0.0243
+     },
+     "precio_base": 213.21,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "VTRS",
+     "sector": "Healthcare",
+     "cubo": "top10",
+     "puesto": 6,
+     "en_cartera": true,
+     "peso_objetivo": 0.096,
+     "nota": 0.4702,
+     "fuentes": {
+      "tendencia": 0.968,
+      "calidad": 0.0932,
+      "resultados": 0.25,
+      "valoracion": 0.5698
+     },
+     "precio_base": 19.38,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "OKTA",
+     "sector": "Technology",
+     "cubo": "top10",
+     "puesto": 7,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.4633,
+     "fuentes": {
+      "tendencia": 0.92,
+      "calidad": 0.6862,
+      "resultados": 0.247,
+      "valoracion": null
+     },
+     "precio_base": 230.97,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "TRV",
+     "sector": "Financial Services",
+     "cubo": "top10",
+     "puesto": 8,
+     "en_cartera": true,
+     "peso_objetivo": 0.134,
+     "nota": 0.4391,
+     "fuentes": {
+      "tendencia": 0.944,
+      "calidad": -0.3592,
+      "resultados": 0.3936,
+      "valoracion": 0.7781
+     },
+     "precio_base": 386.66,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "COP",
+     "sector": "Energy",
+     "cubo": "top10",
+     "puesto": 9,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.4315,
+     "fuentes": {
+      "tendencia": 0.912,
+      "calidad": 0.6456,
+      "resultados": -0.3631,
+      "valoracion": 0.5314
+     },
+     "precio_base": 137.63,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "BBY",
+     "sector": "Consumer Cyclical",
+     "cubo": "top10",
+     "puesto": 10,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.4301,
+     "fuentes": {
+      "tendencia": 0.816,
+      "calidad": 0.2307,
+      "resultados": 0.1606,
+      "valoracion": 0.5129
+     },
+     "precio_base": 94.98,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "OXY",
+     "sector": "Energy",
+     "cubo": "retencion_11_20",
+     "puesto": 11,
+     "en_cartera": true,
+     "peso_objetivo": 0.0884,
+     "nota": 0.4216,
+     "fuentes": {
+      "tendencia": -0.25,
+      "calidad": 0.591,
+      "resultados": 0.4277,
+      "valoracion": 0.9176
+     },
+     "precio_base": 53.06,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "HST",
+     "sector": "Real Estate",
+     "cubo": "retencion_11_20",
+     "puesto": 12,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.4151,
+     "fuentes": {
+      "tendencia": 0.952,
+      "calidad": 0.2402,
+      "resultados": 0.0924,
+      "valoracion": 0.376
+     },
+     "precio_base": 24.21,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "PSX",
+     "sector": "Energy",
+     "cubo": "retencion_11_20",
+     "puesto": 13,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.4128,
+     "fuentes": {
+      "tendencia": 0.992,
+      "calidad": -0.0708,
+      "resultados": 0.7168,
+      "valoracion": 0.0133
+     },
+     "precio_base": 253.96,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "ABNB",
+     "sector": "Consumer Cyclical",
+     "cubo": "retencion_11_20",
+     "puesto": 14,
+     "en_cartera": true,
+     "peso_objetivo": 0.0698,
+     "nota": 0.3973,
+     "fuentes": {
+      "tendencia": 0.344,
+      "calidad": 0.5445,
+      "resultados": 0.7005,
+      "valoracion": null
+     },
+     "precio_base": 182.44,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "CNC",
+     "sector": "Healthcare",
+     "cubo": "retencion_11_20",
+     "puesto": 15,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.3873,
+     "fuentes": {
+      "tendencia": 0.82,
+      "calidad": 0.3106,
+      "resultados": 0.4869,
+      "valoracion": -0.0683
+     },
+     "precio_base": 64.35,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "VZ",
+     "sector": "Communication Services",
+     "cubo": "retencion_11_20",
+     "puesto": 16,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.3836,
+     "fuentes": {
+      "tendencia": 0.552,
+      "calidad": -0.0621,
+      "resultados": 0.2067,
+      "valoracion": 0.8379
+     },
+     "precio_base": 51.33,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "CLX",
+     "sector": "Consumer Defensive",
+     "cubo": "retencion_11_20",
+     "puesto": 17,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.373,
+     "fuentes": {
+      "tendencia": 0.236,
+      "calidad": -0.1424,
+      "resultados": 0.9284,
+      "valoracion": 0.4702
+     },
+     "precio_base": 103.88,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "FDX",
+     "sector": "Industrials",
+     "cubo": "retencion_11_20",
+     "puesto": 18,
+     "en_cartera": true,
+     "peso_objetivo": 0.1103,
+     "nota": 0.3722,
+     "fuentes": {
+      "tendencia": 0.632,
+      "calidad": -0.0056,
+      "resultados": 0.2229,
+      "valoracion": 0.6394
+     },
+     "precio_base": 315.96,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "AIZ",
+     "sector": "Financial Services",
+     "cubo": "retencion_11_20",
+     "puesto": 19,
+     "en_cartera": true,
+     "peso_objetivo": 0.1372,
+     "nota": 0.3677,
+     "fuentes": {
+      "tendencia": 0.9,
+      "calidad": -0.5077,
+      "resultados": 0.4398,
+      "valoracion": 0.6386
+     },
+     "precio_base": 305.68,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "CINF",
+     "sector": "Financial Services",
+     "cubo": "retencion_11_20",
+     "puesto": 20,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": 0.3522,
+     "fuentes": {
+      "tendencia": 0.484,
+      "calidad": -0.2637,
+      "resultados": 0.4498,
+      "valoracion": 0.7389
+     },
+     "precio_base": 181.18,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "WFC",
+     "sector": "Financial Services",
+     "cubo": "bottom10",
+     "puesto": 491,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.4634,
+     "fuentes": {
+      "tendencia": -1.0,
+      "calidad": -0.8521,
+      "resultados": 0.0601,
+      "valoracion": -0.0617
+     },
+     "precio_base": 79.61,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "HBAN",
+     "sector": "Financial Services",
+     "cubo": "bottom10",
+     "puesto": 492,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.4667,
+     "fuentes": {
+      "tendencia": -1.0,
+      "calidad": -0.788,
+      "resultados": -0.7158,
+      "valoracion": 0.6368
+     },
+     "precio_base": 13.48,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "MS",
+     "sector": "Financial Services",
+     "cubo": "bottom10",
+     "puesto": 493,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.4734,
+     "fuentes": {
+      "tendencia": -0.782,
+      "calidad": -0.8593,
+      "resultados": -0.0954,
+      "valoracion": -0.157
+     },
+     "precio_base": 167.95,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "AJG",
+     "sector": "Financial Services",
+     "cubo": "bottom10",
+     "puesto": 494,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.4973,
+     "fuentes": {
+      "tendencia": 0.076,
+      "calidad": -0.553,
+      "resultados": -0.7878,
+      "valoracion": -0.7245
+     },
+     "precio_base": 287.76,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "BAC",
+     "sector": "Financial Services",
+     "cubo": "bottom10",
+     "puesto": 495,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.5257,
+     "fuentes": {
+      "tendencia": -1.0,
+      "calidad": -0.8257,
+      "resultados": -0.4699,
+      "valoracion": 0.1929
+     },
+     "precio_base": 47.23,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "JPM",
+     "sector": "Financial Services",
+     "cubo": "bottom10",
+     "puesto": 496,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.5283,
+     "fuentes": {
+      "tendencia": -0.694,
+      "calidad": -0.8689,
+      "resultados": -0.4157,
+      "valoracion": -0.1347
+     },
+     "precio_base": 311.42,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "KKR",
+     "sector": "Financial Services",
+     "cubo": "bottom10",
+     "puesto": 497,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.5375,
+     "fuentes": {
+      "tendencia": -1.0,
+      "calidad": -0.7685,
+      "resultados": 0.2811,
+      "valoracion": -0.6626
+     },
+     "precio_base": 93.94,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "FIS",
+     "sector": "Technology",
+     "cubo": "bottom10",
+     "puesto": 498,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.5401,
+     "fuentes": {
+      "tendencia": -1.0,
+      "calidad": -0.0764,
+      "resultados": -0.8062,
+      "valoracion": -0.278
+     },
+     "precio_base": 25.16,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "AXON",
+     "sector": "Industrials",
+     "cubo": "bottom10",
+     "puesto": 499,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.6029,
+     "fuentes": {
+      "tendencia": -1.0,
+      "calidad": -0.0389,
+      "resultados": -0.4538,
+      "valoracion": -0.9189
+     },
+     "precio_base": 432.0,
+     "evaluacion": {}
+    },
+    {
+     "ticker": "BA",
+     "sector": "Industrials",
+     "cubo": "bottom10",
+     "puesto": 500,
+     "en_cartera": false,
+     "peso_objetivo": 0.0,
+     "nota": -0.7837,
+     "fuentes": {
+      "tendencia": -1.0,
+      "calidad": -0.797,
+      "resultados": -0.492,
+      "valoracion": -0.846
+     },
+     "precio_base": 161.74,
+     "evaluacion": {}
+    }
+   ],
+   "sha256": "f2754a2e70398343d98fa4adbebca9ad13f34a24bbbd8c1ca3f8c95623e645e8"
   }
  ],
  "resumen_lotes": {
-  "lotes": 2,
+  "lotes": 3,
   "maduros": {
    "5": 1,
    "20": 0,
