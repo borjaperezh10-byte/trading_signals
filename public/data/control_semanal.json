@@ -1,68 +1,66 @@
 {
- "actualizado": "2026-12-25T02:53:39.763989+00:00",
+ "actualizado": "2026-12-29T08:38:49.639725+00:00",
  "ultimo": {
-  "semana": "2026-S52",
-  "fecha": "2026-12-25",
-  "lotes": 2,
+  "semana": "2026-S53",
+  "fecha": "2026-12-29",
+  "lotes": 3,
   "lotes_rotos": 0,
   "lotes_rotos_ids": [],
-  "diferencia_pesos_%": 0.06,
+  "diferencia_pesos_%": 0.07,
   "umbral_%": 0.5,
   "ok": true,
   "problemas": [],
-  "avisos": [
-   "En cartera pero fuera de los 20 primeros del último lote: ['FDX'] (se venderán en el próximo rebalanceo)"
-  ],
+  "avisos": [],
   "pesos": [
    {
     "ticker": "ABNB",
-    "fantasma_%": 6.67,
-    "alpaca_%": 6.68
+    "fantasma_%": 6.56,
+    "alpaca_%": 6.56
    },
    {
     "ticker": "AIZ",
-    "fantasma_%": 13.35,
-    "alpaca_%": 13.35
+    "fantasma_%": 13.29,
+    "alpaca_%": 13.29
    },
    {
     "ticker": "ALL",
-    "fantasma_%": 10.53,
-    "alpaca_%": 10.53
+    "fantasma_%": 10.45,
+    "alpaca_%": 10.45
    },
    {
     "ticker": "APA",
-    "fantasma_%": 6.45,
-    "alpaca_%": 6.41
+    "fantasma_%": 6.49,
+    "alpaca_%": 6.45
    },
    {
     "ticker": "CVX",
-    "fantasma_%": 11.78,
-    "alpaca_%": 11.8
+    "fantasma_%": 11.91,
+    "alpaca_%": 11.91
    },
    {
     "ticker": "FDX",
-    "fantasma_%": 10.63,
-    "alpaca_%": 10.64
+    "fantasma_%": 10.73,
+    "alpaca_%": 10.73
    },
    {
     "ticker": "OXY",
-    "fantasma_%": 8.55,
-    "alpaca_%": 8.56
+    "fantasma_%": 8.59,
+    "alpaca_%": 8.6
    },
    {
     "ticker": "TGT",
-    "fantasma_%": 7.98,
-    "alpaca_%": 7.97
+    "fantasma_%": 8.14,
+    "alpaca_%": 8.19
    },
    {
     "ticker": "TRV",
-    "fantasma_%": 14.0,
-    "alpaca_%": 13.99
+    "fantasma_%": 13.94,
+    "alpaca_%": 13.95
    },
    {
     "ticker": "VTRS",
-    "fantasma_%": 10.07,
-    "alpaca_%": 10.08
+    "fantasma_%": 9.91,
+    "alpaca_%": 9.87
    }
   ]
  },
@@ -151,6 +149,18 @@
    "avisos": [
     "En cartera pero fuera de los 20 primeros del último lote: ['FDX'] (se venderán en el próximo rebalanceo)"
    ]
+  },
+  {
+   "semana": "2026-S53",
+   "fecha": "2026-12-29",
+   "lotes": 3,
+   "lotes_rotos": 0,
+   "lotes_rotos_ids": [],
+   "diferencia_pesos_%": 0.07,
+   "umbral_%": 0.5,
+   "ok": true,
+   "problemas": [],
+   "avisos": []
   }
  ]
 }
