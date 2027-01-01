@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-31T08:10:12.654930+00:00",
- "datos_hasta": "2026-12-30",
- "ultima_sesion_cerrada": "2026-12-30",
+ "actualizado": "2027-01-01T08:24:20.812564+00:00",
+ "datos_hasta": "2026-12-31",
+ "ultima_sesion_cerrada": "2026-12-31",
  "bolsa_abierta": false,
  "ok": true,
- "revisados": 21,
- "contrastados_alpaca": 21,
+ "revisados": 22,
+ "contrastados_alpaca": 22,
  "criticos": [],
  "avisos": [
   "Efectivo negativo en la cartera fantasma (-7.50 EUR): las comisiones se pagaron sin colchon; el proximo rebalanceo deja margen."
